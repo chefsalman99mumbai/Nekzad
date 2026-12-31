@@ -3,49 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nekzad Restaurant — Est. 1968 · Neo-Noir European Salon · Mumbai</title>
-  <meta name="description" content="Nekzad Restaurant (Est. 1968) — 185/187 Bariya Building, P.B. Marg, Mumbai - 400005. Avant-garde European dining salon in #0A0C12, #023661, #3F3A42, #76828E & #DB5227." />
+  <title>Nekzad Restaurant — Est. 1968 · Botanical Avant-Garde Salon · Mumbai</title>
+  <meta name="description" content="Nekzad Restaurant (Est. 1968) — 185/187 Bariya Building, P.B. Marg, Mumbai - 400005. Modern European-Indian botanical fine dining in pistachio, moss, pine & cream." />
 
-  <!-- Google Fonts: Editorial Didone + Modern Neo-Noir Sans -->
+  <!-- Google Fonts: Avant-Garde Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- GSAP Core + Plugins -->
+  <!-- GSAP Core + ScrollTrigger + ScrollToPlugin -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
 
   <style>
     /* ==========================================
-       STRICT 5-COLOR NEO-NOIR PALETTE
-       1. #0A0C12 (10, 12, 18)  — Obsidian
-       2. #023661 (2, 54, 97)   — Sapphire
-       3. #3F3A42 (63, 58, 66)  — Velvet Slate
-       4. #76828E (118, 130, 142) — Steel Pewter
-       5. #DB5227 (219, 82, 39) — Vermilion Lens
+       EXACT 6-COLOR PISTACHIO BOTANICAL PALETTE
+       1. #CFCC61 — Pistachio Chartreuse
+       2. #3C6202 — Shell Moss Green
+       3. #192701 — Deep Pine Husk
+       4. #010000 — Pitch Carbon Void
+       5. #3E2C04 — Roasted Shell Umber
+       6. #EDD8A0 — Nut Cream Alabaster
        ========================================== */
     :root {
-      --obsidian: #0A0C12;
-      --sapphire: #023661;
-      --slate: #3F3A42;
-      --pewter: #76828E;
-      --vermilion: #DB5227;
+      --pistachio: #CFCC61;
+      --moss: #3C6202;
+      --pine: #192701;
+      --void: #010000;
+      --umber: #3E2C04;
+      --cream: #EDD8A0;
 
-      --obsidian-rgb: 10, 12, 18;
-      --sapphire-rgb: 2, 54, 97;
-      --slate-rgb: 63, 58, 66;
-      --pewter-rgb: 118, 130, 142;
-      --vermilion-rgb: 219, 82, 39;
+      --pistachio-rgb: 207, 204, 97;
+      --moss-rgb: 60, 98, 2;
+      --pine-rgb: 25, 39, 1;
+      --void-rgb: 1, 0, 0;
+      --umber-rgb: 62, 44, 4;
+      --cream-rgb: 237, 216, 160;
 
-      --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+      /* Dynamic Theme Variables (switched live by Palette Lab) */
+      --bg: #010000;
+      --bg-alt: #192701;
+      --surface: #3E2C04;
+      --ink: #EDD8A0;
+      --accent: #CFCC61;
+      --moss-accent: #3C6202;
+      --line: rgba(var(--cream-rgb), 0.2);
 
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --nav-h: 82px;
-      --hairline: rgba(var(--pewter-rgb), 0.22);
-      --hairline-strong: rgba(var(--pewter-rgb), 0.45);
+      --font-display: 'Syne', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -55,42 +65,48 @@
     }
 
     html {
-      background-color: var(--obsidian);
-      color: var(--pewter);
-      font-size: 16px;
-      scroll-behavior: auto;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     body {
-      font-family: var(--font-sans);
-      background-color: var(--obsidian);
-      color: var(--pewter);
+      background: var(--bg);
+      color: var(--ink);
       overflow-x: hidden;
-      line-height: 1.6;
+      transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
     }
 
     ::selection {
-      background: var(--vermilion);
-      color: var(--obsidian);
+      background: var(--pistachio);
+      color: var(--void);
     }
 
     ::-webkit-scrollbar {
-      width: 6px;
+      width: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: var(--obsidian);
+      background: var(--void);
     }
     ::-webkit-scrollbar-thumb {
-      background: var(--sapphire);
+      background: var(--moss);
       border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--vermilion);
     }
 
     button, input, select, textarea {
       font-family: inherit;
+    }
+
+    /* Film Grain Overlay for Tactile Editorial Feel */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .svg-defs {
@@ -98,1208 +114,1028 @@
       width: 0;
       height: 0;
       overflow: hidden;
-      pointer-events: none;
-    }
-
-    /* ==========================================
-       PRELOADER
-       ========================================== */
-    #preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: var(--obsidian);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 2.5rem;
-      color: var(--vermilion);
-      border: 1px solid rgba(var(--vermilion-rgb), 0.3);
-    }
-
-    .pre-top,
-    .pre-bottom {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.7rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--pewter);
-    }
-
-    .pre-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.2rem;
-    }
-
-    .pre-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 6vw, 4.6rem);
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--vermilion);
-    }
-
-    .pre-bar-wrap {
-      width: min(320px, 72vw);
-      height: 1px;
-      background: var(--slate);
-      overflow: hidden;
-    }
-
-    #pre-bar {
-      width: 0%;
-      height: 100%;
-      background: var(--vermilion);
     }
 
     /* ==========================================
        CUSTOM CURSOR
        ========================================== */
     .cursor-dot,
-    .cursor-ring {
+    .cursor-label {
       position: fixed;
       top: 0;
       left: 0;
       pointer-events: none;
-      z-index: 9998;
-      border-radius: 50%;
+      z-index: 9999;
       transform: translate(-50%, -50%);
       display: none;
     }
 
     @media (pointer: fine) {
-      .cursor-dot, .cursor-ring { display: block; }
+      .cursor-dot, .cursor-label { display: grid; }
     }
 
     .cursor-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--vermilion);
+      width: 12px;
+      height: 12px;
+      background: var(--pistachio);
+      border-radius: 50%;
+      place-items: center;
+      mix-blend-mode: difference;
+      transition: width 0.3s var(--ease), height 0.3s var(--ease);
     }
 
-    .cursor-ring {
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--vermilion);
-      transition: width 0.3s var(--ease), height 0.3s var(--ease), background-color 0.3s;
+    .cursor-dot.hover {
+      width: 72px;
+      height: 72px;
     }
 
-    .cursor-ring.is-hover {
-      width: 70px;
-      height: 70px;
-      background: rgba(var(--vermilion-rgb), 0.16);
-      border-color: var(--vermilion);
+    .cursor-label {
+      width: 72px;
+      height: 72px;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--void);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .cursor-label.show {
+      opacity: 1;
     }
 
     /* ==========================================
-       HEADER / NAVBAR
+       PRELOADER (Typography & Clip Reveal)
        ========================================== */
-    .site-header {
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: var(--void);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+    }
+
+    .loader-top, .loader-bot {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pistachio);
+    }
+
+    .loader-mid {
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .loader-word {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 11vw, 9rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+
+    .loader-bar {
+      height: 2px;
+      background: rgba(var(--cream-rgb), 0.2);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #loader-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pistachio);
+    }
+
+    /* ==========================================
+       FIXED NAVIGATION HUD
+       ========================================== */
+    .hud-nav {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: var(--nav-h);
-      z-index: 1000;
-      display: flex;
+      z-index: 900;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(1.25rem, 4vw, 3.5rem);
-      background: rgba(var(--obsidian-rgb), 0.88);
+      padding: 1rem clamp(1.2rem, 3.5vw, 3rem);
+      background: rgba(var(--void-rgb), 0.72);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(var(--vermilion-rgb), 0.28);
-      box-shadow: 0 10px 35px rgba(var(--obsidian-rgb), 0.8);
+      border-bottom: 1px solid var(--line);
     }
 
-    /* Brand Logo - Optical Frame, Never Crops */
-    .brand-link {
+    /* Logo Container — Zero Crop, Perfect Containment */
+    .nav-brand {
       display: inline-flex;
       align-items: center;
+      gap: 0.75rem;
       text-decoration: none;
-      color: var(--vermilion);
-      height: 48px;
-      max-width: 220px;
-      padding: 0.25rem 0.85rem;
-      border: 1px solid var(--slate);
-      background: linear-gradient(135deg, rgba(var(--sapphire-rgb), 0.55), rgba(var(--obsidian-rgb), 0.9));
-      transition: border-color 0.3s;
+      color: var(--ink);
+      height: 44px;
+      padding: 0.2rem 0.75rem;
+      border: 1px solid var(--line);
+      background: rgba(var(--pine-rgb), 0.55);
     }
 
-    .brand-link:hover {
-      border-color: var(--vermilion);
-    }
-
-    .logo-frame {
-      height: 38px;
-      width: auto;
-      max-width: 180px;
+    .logo-box {
+      height: 34px;
+      max-width: 150px;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
     }
 
-    .brand-logo-img {
+    .logo-img {
       height: 100%;
       width: auto;
       max-width: 100%;
       object-fit: contain;
       object-position: left center;
       display: block;
-      filter: url(#nekzad-noir-filter);
+      filter: url(#pistachio-duotone);
     }
 
     .logo-fallback {
       display: none;
       align-items: center;
-      gap: 0.7rem;
-    }
-
-    .brand-logo-img.is-fallback {
-      display: none;
-    }
-    .brand-logo-img.is-fallback + .logo-fallback {
-      display: inline-flex;
-    }
-
-    .logo-monogram {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--vermilion);
-      color: var(--obsidian);
-      display: grid;
-      place-items: center;
+      gap: 0.5rem;
       font-family: var(--font-display);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
-    }
-
-    .logo-wordmark {
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
-    }
-
-    .logo-wordmark strong {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      letter-spacing: 0.22em;
-      font-weight: 400;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--vermilion);
+      color: var(--pistachio);
     }
 
-    .logo-wordmark span {
-      font-size: 0.5rem;
-      letter-spacing: 0.26em;
-      color: var(--pewter);
-      margin-top: 4px;
-      text-transform: uppercase;
-    }
+    .logo-img.is-fallback { display: none; }
+    .logo-img.is-fallback + .logo-fallback { display: inline-flex; }
 
-    /* Navigation Links */
-    .nav-links {
+    .nav-center {
+      justify-self: center;
       display: flex;
-      align-items: center;
-      gap: clamp(1.3rem, 2.6vw, 2.6rem);
+      gap: 2rem;
       list-style: none;
     }
 
-    .nav-link {
-      background: none;
-      border: none;
-      color: var(--pewter);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding: 0.5rem 0;
-      position: relative;
-      transition: color 0.3s;
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0%;
-      height: 2px;
-      background: var(--vermilion);
-      transition: width 0.35s var(--ease);
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--vermilion);
-    }
-
-    .nav-link.active::after,
-    .nav-link:hover::after {
-      width: 100%;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      padding: 0.75rem 1.35rem;
-      border: 1px solid var(--vermilion);
-      background: transparent;
-      color: var(--vermilion);
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
+    .nav-center a {
       text-decoration: none;
-      transition: color 0.35s;
-    }
-
-    .btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--vermilion);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.45s var(--ease);
-      z-index: 0;
-    }
-
-    .btn:hover {
-      color: var(--obsidian);
-    }
-
-    .btn:hover::before {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-
-    .btn > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .btn.solid {
-      background: var(--vermilion);
-      color: var(--obsidian);
-    }
-
-    .btn.solid::before {
-      background: var(--pewter);
-    }
-
-    .btn.solid:hover {
-      color: var(--obsidian);
-    }
-
-    .selection-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 0.9rem;
-      border: 1px solid var(--slate);
-      background: rgba(var(--sapphire-rgb), 0.45);
-      color: var(--pewter);
-      font-size: 0.68rem;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.25s, color 0.25s;
+    }
+
+    .nav-center a:hover {
+      opacity: 1;
+      color: var(--pistachio);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .tray-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.55rem 0.85rem;
       cursor: pointer;
-      transition: border-color 0.25s, color 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 0.25s;
     }
 
-    .selection-pill:hover {
-      border-color: var(--vermilion);
-      color: var(--vermilion);
+    .tray-btn:hover {
+      border-color: var(--pistachio);
     }
 
-    .selection-count {
-      display: inline-grid;
-      place-items: center;
+    .tray-badge {
       width: 18px;
       height: 18px;
-      background: var(--vermilion);
-      color: var(--obsidian);
-      font-weight: 600;
-      font-size: 0.68rem;
       border-radius: 50%;
+      background: var(--pistachio);
+      color: var(--void);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-size: 0.65rem;
     }
 
-    /* Mobile Toggle */
-    .mobile-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      background: var(--slate);
-      border: 1px solid var(--vermilion);
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-    }
-
-    .mobile-toggle span {
-      width: 18px;
-      height: 1px;
-      background: var(--vermilion);
-    }
-
-    /* ==========================================
-       MOBILE DRAWER
-       ========================================== */
-    .mobile-drawer {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: linear-gradient(180deg, var(--obsidian) 0%, var(--sapphire) 100%);
-      padding: calc(var(--nav-h) + 2rem) 2rem 2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transform: translateY(-100%);
-      transition: transform 0.55s var(--ease);
-      border-bottom: 2px solid var(--vermilion);
-    }
-
-    .mobile-drawer.open {
-      transform: translateY(0);
-    }
-
-    .drawer-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-      list-style: none;
-    }
-
-    .drawer-link {
-      width: 100%;
-      background: none;
+    .cta-pill {
+      background: var(--pistachio);
+      color: var(--void);
       border: none;
-      border-bottom: 1px solid var(--slate);
-      padding-bottom: 0.75rem;
+      padding: 0.65rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease), background 0.3s;
+    }
+
+    .cta-pill:hover {
+      background: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================
+       HERO — ASYMMETRIC AVANT-GARDE EDITORIAL
+       ========================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 7.5rem clamp(1.2rem, 3.5vw, 3rem) 2rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-rows: 1fr auto;
+      gap: 1.5rem;
+      background: var(--bg);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .hero-meta-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      font-family: var(--font-display);
-      font-size: 2rem;
-      color: var(--vermilion);
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .drawer-link span {
-      font-family: var(--font-sans);
+      font-family: var(--font-mono);
       font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      color: var(--pewter);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pistachio);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.85rem;
     }
 
-    /* ==========================================
-       PAGE SYSTEM
-       ========================================== */
-    #app {
-      padding-top: var(--nav-h);
-      min-height: 100vh;
+    .hero-headline-wrap {
+      margin: 2rem 0;
     }
 
-    .page-view {
-      display: none;
-      opacity: 0;
-    }
-
-    .page-view.active {
+    .hero-eyebrow {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+      color: var(--pistachio);
+      margin-bottom: 0.4rem;
       display: block;
-      opacity: 1;
     }
 
-    /* ==========================================
-       PAGE 1: HOME / NEO-NOIR EDITORIAL HERO
-       ========================================== */
-    .hero-section {
+    .hero-giant {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(4.2rem, 13vw, 11.5rem);
+      line-height: 0.82;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .hero-giant .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--pistachio);
+    }
+
+    .hero-desc {
+      max-width: 42ch;
+      font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+      line-height: 1.65;
+      color: rgba(var(--cream-rgb), 0.82);
+      margin-top: 1.2rem;
+    }
+
+    /* Right Asymmetric Visual Stage */
+    .hero-right {
       position: relative;
-      min-height: calc(100vh - var(--nav-h));
       display: flex;
-      align-items: flex-end;
-      padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
-      overflow: hidden;
-      border-bottom: 1px solid var(--hairline);
-      background: var(--sapphire);
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 460px;
+      border-left: 1px solid var(--line);
+      padding-left: 1.5rem;
     }
 
-    .hero-bg-wrap {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
+    .hero-media-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
       overflow: hidden;
-      background: linear-gradient(135deg, var(--sapphire) 0%, var(--obsidian) 70%);
+      border: 1px solid var(--line);
+      background: var(--pine);
+      clip-path: inset(12% 0 0 0);
     }
 
-    .hero-bg-img {
+    .hero-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: url(#nekzad-noir-filter) contrast(1.1);
-      transform: scale(1.08);
+      filter: url(#pistachio-duotone) contrast(1.08);
+      transform: scale(1.12);
       will-change: transform;
-      opacity: 0.75;
     }
 
-    .hero-bg-wrap::after {
+    .hero-media-frame::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(var(--obsidian-rgb), 0.38) 0%,
-        rgba(var(--sapphire-rgb), 0.45) 48%,
-        rgba(var(--obsidian-rgb), 0.96) 100%
-      );
+      background: linear-gradient(180deg, rgba(var(--void-rgb), 0.15) 0%, rgba(var(--pine-rgb), 0.65) 100%);
     }
 
-    .hero-folio {
+    /* Rotating Circular Stamp over Hero Image */
+    .hero-seal {
       position: absolute;
-      top: 2.5rem;
-      right: clamp(1.5rem, 4vw, 3.5rem);
-      z-index: 2;
-      writing-mode: vertical-rl;
-      font-size: 0.65rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--vermilion);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1340px;
-      margin: 0 auto;
+      top: 2.2rem;
+      right: 1.5rem;
+      z-index: 3;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--pistachio);
+      color: var(--void);
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 2.2rem;
-      align-items: end;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.9rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.28em;
+      place-items: center;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--vermilion);
-      margin-bottom: 1.2rem;
+      padding: 0.6rem;
+      box-shadow: 0 14px 30px rgba(var(--void-rgb), 0.55);
     }
 
-    .hero-kicker::before {
-      content: '';
-      width: 42px;
-      height: 2px;
-      background: var(--vermilion);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(2.85rem, 7.8vw, 7.4rem);
-      line-height: 0.95;
-      letter-spacing: -0.01em;
-      color: var(--pewter);
-      max-width: 12ch;
-      margin-bottom: 1.4rem;
-    }
-
-    .hero-title em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 300;
-      color: var(--vermilion);
-    }
-
-    .hero-subline {
-      max-width: 48ch;
-      font-family: var(--font-serif);
-      font-size: clamp(1.1rem, 1.45vw, 1.3rem);
-      font-weight: 300;
-      color: var(--pewter);
-      opacity: 0.92;
-      line-height: 1.72;
-    }
-
-    .hero-meta-card {
-      background: rgba(var(--obsidian-rgb), 0.86);
-      border: 1px solid var(--vermilion);
-      backdrop-filter: blur(12px);
-      padding: 1.5rem 1.75rem;
+    .hero-caption-card {
+      position: absolute;
+      left: 2.2rem;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      z-index: 3;
+      background: rgba(var(--void-rgb), 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(var(--pistachio-rgb), 0.45);
+      padding: 1.1rem 1.25rem;
       display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-      box-shadow: 0 22px 50px rgba(var(--obsidian-rgb), 0.8);
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid var(--slate);
-      padding-bottom: 0.65rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-    }
-
-    .meta-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .meta-label {
-      color: var(--pewter);
-    }
-
-    .meta-val {
-      color: var(--vermilion);
-      font-weight: 500;
-      text-align: right;
-    }
-
-    /* Marquee Strip */
-    .marquee-strip {
-      background: var(--vermilion);
-      color: var(--obsidian);
-      padding: 0.85rem 0;
-      overflow: hidden;
-      white-space: nowrap;
-      border-bottom: 1px solid var(--obsidian);
-    }
-
-    .marquee-track {
-      display: inline-flex;
-      gap: 3.5rem;
-      will-change: transform;
-    }
-
-    .marquee-item {
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--obsidian);
-      display: inline-flex;
-      align-items: center;
-      gap: 3.5rem;
-    }
-
-    .marquee-item::after {
-      content: '●';
-      font-size: 0.55rem;
-    }
-
-    /* ==========================================
-       EDITORIAL SECTION & 5-COLOR SWATCH STACK
-       ========================================== */
-    .editorial-section {
-      padding: clamp(4rem, 8.5vw, 8rem) clamp(1.25rem, 4vw, 3.5rem);
-      position: relative;
-    }
-
-    .container-wide {
-      max-width: 1340px;
-      margin: 0 auto;
-    }
-
-    .editorial-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.12fr;
-      gap: clamp(2.5rem, 6vw, 5.5rem);
-      align-items: center;
-    }
-
-    .section-tag {
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--vermilion);
-      margin-bottom: 1.1rem;
-      display: block;
-    }
-
-    .editorial-heading {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4.1vw, 3.5rem);
-      font-weight: 400;
-      line-height: 1.12;
-      color: var(--pewter);
-      margin-bottom: 1.4rem;
-    }
-
-    .editorial-heading em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      color: var(--vermilion);
-    }
-
-    .editorial-body p {
-      font-family: var(--font-serif);
-      font-size: clamp(1.08rem, 1.45vw, 1.28rem);
-      font-weight: 300;
-      line-height: 1.8;
-      color: var(--pewter);
-      opacity: 0.92;
-      margin-bottom: 1.2rem;
-    }
-
-    .drop-cap::first-letter {
-      font-family: var(--font-display);
-      float: left;
-      font-size: 4.2rem;
-      line-height: 0.78;
-      padding-right: 0.65rem;
-      padding-top: 0.18rem;
-      color: var(--vermilion);
-    }
-
-    /* Vertical Swatch Stack matching reference image */
-    .noir-stack {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-      padding: 1.25rem;
-      background: var(--sapphire);
-      border: 1px solid var(--slate);
-      box-shadow: 0 24px 60px rgba(var(--obsidian-rgb), 0.75);
-    }
-
-    .swatch-card {
-      padding: 1.2rem 1.5rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1px solid rgba(var(--pewter-rgb), 0.25);
-      transition: transform 0.35s var(--ease), border-color 0.3s;
-    }
-
-    .swatch-card:hover {
-      transform: translateX(10px);
-      border-color: var(--vermilion);
-    }
-
-    .swatch-hex {
-      font-family: var(--font-sans);
-      font-size: 1rem;
-      letter-spacing: 0.22em;
-      font-weight: 500;
-    }
-
-    .swatch-name {
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      opacity: 0.78;
-    }
-
-    /* ==========================================
-       SIGNATURES & DISH CARDS
-       ========================================== */
-    .signatures-section {
-      background: linear-gradient(180deg, var(--sapphire) 0%, var(--obsidian) 100%);
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 3.5rem);
-    }
-
-    .section-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: clamp(2.2rem, 5vw, 4rem);
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .dish-card {
-      background: var(--slate);
-      border: 1px solid var(--pewter);
-      padding: 2rem 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 310px;
-      cursor: pointer;
-      transition: transform 0.4s var(--ease), border-color 0.35s, background 0.35s;
-    }
-
-    .dish-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--vermilion);
-      background: linear-gradient(155deg, var(--slate), var(--sapphire));
-    }
-
-    .dish-number {
-      font-size: 0.68rem;
-      letter-spacing: 0.25em;
-      color: var(--vermilion);
-      margin-bottom: 1.1rem;
-      display: block;
-    }
-
-    .dish-title {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: var(--pewter);
-      margin-bottom: 0.75rem;
-    }
-
-    .dish-desc {
-      font-family: var(--font-serif);
-      font-size: 1.06rem;
-      color: var(--pewter);
-      opacity: 0.85;
-      line-height: 1.62;
-      margin-bottom: 1.4rem;
-    }
-
-    .dish-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid rgba(var(--pewter-rgb), 0.3);
-      padding-top: 1rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.15em;
-      color: var(--vermilion);
-    }
-
-    /* ==========================================
-       INNER PAGE BANNERS
-       ========================================== */
-    .page-hero-banner {
-      padding: clamp(3.2rem, 6.5vw, 5.8rem) clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
-      border-bottom: 1px solid var(--hairline);
-      background: linear-gradient(180deg, var(--sapphire) 0%, var(--obsidian) 100%);
-    }
-
-    /* ==========================================
-       PAGE 2: LA CARTE & FILTERS
-       ========================================== */
-    .menu-toolbar {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      margin: 2.2rem 0 3rem;
     }
 
-    .menu-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
+    .hero-caption-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      color: var(--pistachio);
+      margin-bottom: 0.2rem;
     }
 
-    .filter-btn {
-      background: var(--slate);
-      border: 1px solid var(--pewter);
-      color: var(--pewter);
-      padding: 0.65rem 1.25rem;
+    .hero-caption-card span {
+      font-family: var(--font-mono);
       font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s;
+      color: var(--cream);
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      border-color: var(--vermilion);
-      color: var(--obsidian);
-      background: var(--vermilion);
-    }
-
-    .menu-list {
+    .hero-bottom-strip {
+      grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.8rem 3.5rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
-    .menu-item {
-      border-bottom: 1px solid var(--slate);
-      padding: 0.85rem 0 1.4rem;
+    .strip-cell small {
+      display: block;
+      color: rgba(var(--cream-rgb), 0.55);
+      font-size: 0.6rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .strip-cell span {
+      color: var(--pistachio);
+    }
+
+    /* ==========================================
+       KINETIC TICKER
+       ========================================== */
+    .ticker {
+      background: var(--pistachio);
+      color: var(--void);
+      padding: 0.85rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid var(--void);
+      border-bottom: 1px solid var(--void);
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 3rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================
+       HORIZONTAL PINNED SHOWCASE (GSAP PINNED)
+       ========================================== */
+    .horizontal-section {
+      position: relative;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .horizontal-track {
+      display: flex;
+      align-items: stretch;
+      height: 100vh;
+      min-height: 620px;
+      will-change: transform;
+    }
+
+    .h-panel {
+      flex: 0 0 42vw;
+      min-width: 420px;
+      height: 100%;
+      padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.8rem, 4vw, 3.5rem);
+      border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      cursor: pointer;
-      transition: border-color 0.25s, transform 0.25s;
+      justify-content: space-between;
+      position: relative;
+      background: var(--bg-alt);
     }
 
-    .menu-item:hover {
-      border-color: var(--vermilion);
-      transform: translateX(5px);
+    .h-panel.intro {
+      flex: 0 0 36vw;
+      background: var(--pine);
     }
 
-    .menu-item-top {
+    .h-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--pistachio);
+      text-transform: uppercase;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 0.8rem;
     }
 
-    .menu-item-name {
+    .h-title {
       font-family: var(--font-display);
-      font-size: 1.32rem;
-      color: var(--pewter);
+      font-weight: 800;
+      font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 1.5rem 0;
     }
 
-    .menu-item-dots {
-      flex: 1;
-      border-bottom: 1px dotted var(--pewter);
-    }
-
-    .menu-item-price {
-      font-size: 0.85rem;
-      letter-spacing: 0.12em;
-      color: var(--vermilion);
-    }
-
-    .menu-item-desc {
+    .h-title em {
       font-family: var(--font-serif);
-      font-size: 1.03rem;
-      color: var(--pewter);
-      opacity: 0.8;
       font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      color: var(--pistachio);
     }
 
-    .menu-item-action {
-      margin-top: 0.35rem;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--vermilion);
+    .h-desc {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+      line-height: 1.45;
+      color: rgba(var(--cream-rgb), 0.88);
+      max-width: 34ch;
     }
 
-    /* ==========================================
-       PAGE 3: HERITAGE 1968
-       ========================================== */
-    .timeline-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      margin-top: 2.5rem;
+    .h-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.2rem;
     }
 
-    .timeline-card {
-      background: var(--slate);
-      border: 1px solid var(--pewter);
-      padding: 2.2rem;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-
-    .timeline-card:hover {
-      border-color: var(--vermilion);
-      transform: translateY(-4px);
-    }
-
-    .timeline-year {
+    .h-price {
       font-family: var(--font-display);
-      font-size: 2.8rem;
-      color: var(--vermilion);
-      line-height: 1;
-      margin-bottom: 0.7rem;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--pistachio);
     }
 
-    .timeline-title {
-      font-size: 0.74rem;
-      letter-spacing: 0.24em;
+    .h-add-btn {
+      background: transparent;
+      border: 1px solid var(--pistachio);
+      color: var(--pistachio);
+      padding: 0.7rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--pewter);
-      margin-bottom: 0.9rem;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .h-add-btn:hover {
+      background: var(--pistachio);
+      color: var(--void);
+    }
+
+    .h-orb {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--moss);
+      border: 1px solid var(--pistachio);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
     }
 
     /* ==========================================
-       PAGE 4: RESERVATIONS
+       INTERACTIVE PALETTE LAB & THEME SHIFTER
        ========================================== */
-    .reserve-layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: clamp(2rem, 5vw, 4.5rem);
+    .palette-lab {
+      padding: clamp(4.5rem, 9vw, 8.5rem) clamp(1.2rem, 3.5vw, 3rem);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
     }
 
-    .salon-picker {
+    .lab-head {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.8rem;
-      margin-bottom: 1.6rem;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+      align-items: end;
     }
 
-    .salon-btn {
-      border: 1px solid var(--pewter);
-      background: var(--slate);
-      color: var(--pewter);
-      padding: 0.9rem 0.85rem;
-      text-align: left;
+    .lab-head h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5.5vw, 5.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .lab-head h2 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      color: var(--pistachio);
+    }
+
+    .lab-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.7;
+      color: rgba(var(--cream-rgb), 0.75);
+      border-left: 2px solid var(--pistachio);
+      padding-left: 1.2rem;
+    }
+
+    /* 6-Swatch Interactive Bar Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+    }
+
+    .swatch-tile {
+      height: 210px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid rgba(var(--cream-rgb), 0.16);
+      transition: transform 0.35s var(--ease);
+    }
+
+    .swatch-tile:hover {
+      transform: translateY(-8px);
+    }
+
+    .swatch-tile .hex {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+    }
+
+    .swatch-tile .role {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* Theme Mode Buttons */
+    .theme-bar {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 0.65rem 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       cursor: pointer;
       transition: all 0.25s;
     }
 
-    .salon-btn strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 400;
-      margin-bottom: 0.2rem;
+    .theme-btn.active,
+    .theme-btn:hover {
+      background: var(--pistachio);
+      color: var(--void);
+      border-color: var(--pistachio);
     }
 
-    .salon-btn span {
-      font-size: 0.64rem;
-      letter-spacing: 0.1em;
+    /* ==========================================
+       SPLIT-VIEW INTERACTIVE LA CARTE
+       ========================================== */
+    .carte-section {
+      padding: clamp(4.5rem, 9vw, 8.5rem) clamp(1.2rem, 3.5vw, 3rem);
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .carte-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1.6rem 0 2.2rem;
+    }
+
+    .filter-pill {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 0.55rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      opacity: 0.75;
+      cursor: pointer;
+      transition: all 0.25s;
     }
 
-    .salon-btn.active {
-      border-color: var(--vermilion);
-      background: var(--sapphire);
-      color: var(--vermilion);
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--pistachio);
+      color: var(--void);
+      border-color: var(--pistachio);
+    }
+
+    .dish-row {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 1.2rem;
+      align-items: baseline;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: padding-left 0.3s var(--ease), background 0.3s;
+    }
+
+    .dish-row:hover,
+    .dish-row.active {
+      padding-left: 1rem;
+      background: rgba(var(--moss-rgb), 0.16);
+    }
+
+    .dish-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--pistachio);
+    }
+
+    .dish-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .dish-sub {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: rgba(var(--cream-rgb), 0.75);
+    }
+
+    .dish-cost {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--pistachio);
+    }
+
+    /* Sticky Plate Inspector */
+    .inspector-card {
+      position: sticky;
+      top: 96px;
+      background: var(--pine);
+      border: 1px solid var(--pistachio);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .inspector-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--pistachio);
+    }
+
+    .inspector-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.85rem;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .inspector-notes {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: rgba(var(--cream-rgb), 0.88);
+    }
+
+    .inspector-add {
+      background: var(--pistachio);
+      color: var(--void);
+      border: none;
+      padding: 0.95rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .inspector-add:hover {
+      background: var(--cream);
+    }
+
+    /* ==========================================
+       RESERVATION ATELIER
+       ========================================== */
+    .reserve-section {
+      padding: clamp(4.5rem, 9vw, 8.5rem) clamp(1.2rem, 3.5vw, 3rem);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .reserve-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
     }
 
     .reserve-form {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.4rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2rem;
     }
 
-    .field-group {
+    .field {
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
     }
 
-    .field-group.full {
-      grid-column: 1 / -1;
-    }
+    .field.full { grid-column: 1 / -1; }
 
-    .field-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.22em;
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--pewter);
+      color: var(--pistachio);
     }
 
-    .field-input,
-    .field-select,
-    .field-textarea {
-      background: var(--slate);
-      border: 1px solid var(--pewter);
-      padding: 0.92rem 1rem;
-      color: var(--pewter);
-      font-size: 0.9rem;
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      padding: 0.9rem 1rem;
+      color: var(--ink);
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.3s, background 0.3s;
+      transition: border-color 0.25s;
     }
 
-    .field-input:focus,
-    .field-select:focus,
-    .field-textarea:focus {
-      border-color: var(--vermilion);
-      background: var(--obsidian);
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--pistachio);
     }
 
-    .field-select option {
-      background: var(--obsidian);
-      color: var(--pewter);
+    .field select option {
+      background: var(--void);
+      color: var(--cream);
     }
 
-    .address-card {
-      background: linear-gradient(160deg, var(--sapphire), var(--slate));
-      border: 1px solid var(--vermilion);
+    .address-plate {
+      background: var(--surface);
+      border: 1px solid var(--pistachio);
       padding: 2.2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.8rem;
+      gap: 2rem;
     }
 
-    .address-block {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      line-height: 1.7;
-      color: var(--pewter);
+    .addr-big {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+      line-height: 1.2;
+      color: var(--cream);
     }
 
     /* ==========================================
-       FOOTER WITH OPTICAL LENS LOGO PLINTH
+       ARCHITECTURAL FOOTER WITH LOGO ARCH
        ========================================== */
     .site-footer {
-      background: var(--obsidian);
-      border-top: 2px solid var(--vermilion);
-      padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
+      background: var(--void);
+      color: var(--cream);
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.2rem, 3.5vw, 3rem) 2.5rem;
       position: relative;
       overflow: hidden;
     }
 
-    .footer-plinth {
+    .footer-arch {
+      max-width: 720px;
+      margin: 0 auto 4rem;
+      padding: 3rem 2rem 2.2rem;
+      text-align: center;
+      border: 1px solid var(--pistachio);
+      border-radius: 360px 360px 0 0;
+      background: linear-gradient(180deg, rgba(var(--moss-rgb), 0.35), rgba(var(--pine-rgb), 0.9));
       position: relative;
-      border: 1px solid var(--pewter);
-      background: linear-gradient(90deg, var(--sapphire) 0%, var(--obsidian) 50%, var(--slate) 100%);
-      padding: clamp(2rem, 4vw, 3.2rem);
-      margin-bottom: 3.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-      overflow: hidden;
     }
 
-    .footer-plinth::before {
-      content: 'NEKZAD';
-      position: absolute;
-      right: -0.8rem;
-      bottom: -2.4rem;
-      font-family: var(--font-display);
-      font-size: clamp(5rem, 14vw, 12rem);
-      letter-spacing: 0.1em;
-      color: rgba(var(--vermilion-rgb), 0.12);
-      pointer-events: none;
-      line-height: 1;
-      user-select: none;
-    }
-
-    .footer-logo-stage {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-      padding: 0.85rem 1.4rem;
-      background: var(--obsidian);
-      border: 1px solid var(--vermilion);
-      border-left: 4px solid var(--vermilion);
+    .footer-logo-wrap {
+      height: 58px;
+      max-width: 240px;
+      margin: 0 auto 1.2rem;
+      padding: 0.45rem 1.2rem;
+      border: 1px solid var(--pistachio);
       border-radius: 999px;
+      background: var(--void);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .footer-logo-img {
-      height: 48px;
+      height: 100%;
       width: auto;
-      max-width: 220px;
+      max-width: 100%;
       object-fit: contain;
-      object-position: center;
       display: block;
-      filter: url(#nekzad-noir-filter);
+      filter: url(#pistachio-duotone);
     }
 
     .footer-logo-fallback {
       display: none;
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-weight: 800;
+      font-size: 1.1rem;
       letter-spacing: 0.2em;
-      color: var(--vermilion);
+      color: var(--pistachio);
     }
 
-    .footer-logo-img.is-fallback {
-      display: none;
-    }
-    .footer-logo-img.is-fallback + .footer-logo-fallback {
-      display: block;
-    }
+    .footer-logo-img.is-fallback { display: none; }
+    .footer-logo-img.is-fallback + .footer-logo-fallback { display: block; }
 
-    .footer-plinth-caption {
-      position: relative;
-      z-index: 2;
-      max-width: 40ch;
+    .footer-arch p {
       font-family: var(--font-serif);
-      font-size: 1.12rem;
-      color: var(--pewter);
       font-style: italic;
+      font-size: 1.2rem;
+      color: var(--cream);
     }
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr 0.9fr 1fr;
-      gap: 2.5rem;
-      max-width: 1340px;
-      margin: 0 auto 2.8rem;
-      padding-bottom: 2.8rem;
-      border-bottom: 1px solid var(--slate);
-    }
-
-    .footer-col h4 {
-      font-size: 0.7rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--vermilion);
-      margin-bottom: 1.1rem;
-      font-weight: 500;
-    }
-
-    .footer-col p,
-    .footer-col button {
-      display: block;
-      color: var(--pewter);
-      background: none;
-      border: none;
-      font-size: 0.9rem;
-      margin-bottom: 0.6rem;
-      cursor: pointer;
-      text-align: left;
-      transition: color 0.25s, transform 0.25s;
-    }
-
-    .footer-col button:hover {
-      color: var(--vermilion);
-      transform: translateX(4px);
-    }
-
-    .footer-bottom {
+    .footer-meta {
       max-width: 1340px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(var(--cream-rgb), 0.18);
+      font-size: 0.88rem;
+    }
+
+    .footer-meta h5 {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pistachio);
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-meta p {
+      color: rgba(var(--cream-rgb), 0.8);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-base {
+      max-width: 1340px;
+      margin: 1.8rem auto 0;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--pewter);
+      color: rgba(var(--cream-rgb), 0.62);
     }
 
     /* ==========================================
-       MODALS & TOAST
+       TASTING TRAY / VOUCHER MODAL
        ========================================== */
-    .modal-backdrop {
+    .modal {
       position: fixed;
       inset: 0;
       z-index: 9500;
-      background: rgba(var(--obsidian-rgb), 0.9);
-      backdrop-filter: blur(10px);
+      background: rgba(var(--void-rgb), 0.86);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1309,23 +1145,18 @@
       transition: opacity 0.35s var(--ease);
     }
 
-    .modal-backdrop.open {
+    .modal.open {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .modal-panel {
+    .modal-box {
       width: min(620px, 100%);
-      background: linear-gradient(160deg, var(--slate), var(--obsidian));
-      border: 1px solid var(--vermilion);
+      background: var(--pine);
+      border: 1px solid var(--pistachio);
       padding: clamp(1.8rem, 4vw, 2.8rem);
       position: relative;
-      transform: translateY(24px);
-      transition: transform 0.4s var(--ease);
-    }
-
-    .modal-backdrop.open .modal-panel {
-      transform: translateY(0);
+      color: var(--cream);
     }
 
     .modal-close {
@@ -1334,1160 +1165,971 @@
       right: 1rem;
       width: 36px;
       height: 36px;
-      border: 1px solid var(--pewter);
+      border: 1px solid var(--pistachio);
       background: transparent;
-      color: var(--vermilion);
+      color: var(--pistachio);
       cursor: pointer;
-      font-size: 1.1rem;
-      display: grid;
-      place-items: center;
     }
 
-    .modal-close:hover {
-      background: var(--vermilion);
-      color: var(--obsidian);
-    }
-
-    .voucher-box {
-      border: 1px dashed var(--vermilion);
+    .voucher-slip {
+      border: 1px dashed var(--pistachio);
       padding: 1.4rem;
       margin: 1.4rem 0;
-      background: rgba(var(--sapphire-rgb), 0.45);
       font-family: var(--font-serif);
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--pewter);
+      font-size: 1.15rem;
+      line-height: 1.75;
+      background: rgba(var(--void-rgb), 0.45);
     }
 
     #toast {
       position: fixed;
-      bottom: 1.8rem;
-      right: 1.8rem;
-      z-index: 9997;
-      background: var(--vermilion);
-      color: var(--obsidian);
-      padding: 0.85rem 1.4rem;
-      font-size: 0.72rem;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9995;
+      background: var(--pistachio);
+      color: var(--void);
+      padding: 0.8rem 1.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      transform: translateY(140%);
-      transition: transform 0.4s var(--ease);
+      transform: translateY(150%);
+      transition: transform 0.35s var(--ease);
       pointer-events: none;
     }
 
-    #toast.show {
-      transform: translateY(0);
-    }
+    #toast.show { transform: translateY(0); }
 
     /* ==========================================
-       RESPONSIVE DESIGN
+       RESPONSIVE BREAKPOINTS
        ========================================== */
     @media (max-width: 1024px) {
-      .hero-content,
-      .editorial-grid,
-      .reserve-layout {
+      .hero,
+      .lab-head,
+      .carte-layout,
+      .reserve-grid {
         grid-template-columns: 1fr;
       }
-      .cards-3 {
-        grid-template-columns: 1fr;
+      .hero-right {
+        border-left: none;
+        padding-left: 0;
       }
-      .footer-grid {
+      .swatch-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .footer-meta {
         grid-template-columns: repeat(2, 1fr);
       }
-      .salon-picker {
-        grid-template-columns: 1fr;
+      .h-panel {
+        flex: 0 0 82vw;
+        min-width: 320px;
       }
     }
 
     @media (max-width: 768px) {
-      :root {
-        --nav-h: 68px;
-      }
-      .nav-links,
-      .nav-actions .btn,
-      .selection-pill {
+      .nav-center {
         display: none;
       }
-      .mobile-toggle {
-        display: flex;
+      .hero-bottom-strip {
+        grid-template-columns: repeat(2, 1fr);
       }
-      .hero-folio {
-        display: none;
+      .swatch-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      .menu-list,
-      .timeline-grid,
       .reserve-form {
         grid-template-columns: 1fr;
       }
-      .footer-grid {
+      .footer-meta {
         grid-template-columns: 1fr;
       }
-      .footer-logo-img {
-        height: 38px;
+      .horizontal-track {
+        height: auto;
+        flex-direction: column;
+      }
+      .h-panel {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 3-Stop Neo-Noir SVG Filter:
-       #0A0C12 (Obsidian) -> #023661 (Sapphire) -> #DB5227 (Vermilion) -->
+  <!-- Exact Palette Duotone Filter: #192701 -> #3C6202 -> #CFCC61 / #EDD8A0 -->
   <svg class="svg-defs" aria-hidden="true">
     <defs>
-      <filter id="nekzad-noir-filter" color-interpolation-filters="sRGB">
+      <filter id="pistachio-duotone" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="
           0.2126 0.7152 0.0722 0 0
           0.2126 0.7152 0.0722 0 0
           0.2126 0.7152 0.0722 0 0
           0 0 0 1 0" result="gray"/>
-        <feComponentTransfer in="gray" result="noir">
-          <feFuncR type="table" tableValues="0.039 0.008 0.859"/>
-          <feFuncG type="table" tableValues="0.047 0.212 0.322"/>
-          <feFuncB type="table" tableValues="0.071 0.380 0.153"/>
+        <feComponentTransfer in="gray" result="duo">
+          <feFuncR type="table" tableValues="0.098 0.235 0.812"/>
+          <feFuncG type="table" tableValues="0.153 0.384 0.800"/>
+          <feFuncB type="table" tableValues="0.004 0.008 0.380"/>
         </feComponentTransfer>
       </filter>
     </defs>
   </svg>
 
+  <div class="grain" aria-hidden="true"></div>
+
   <!-- PRELOADER -->
-  <div id="preloader">
-    <div class="pre-top">
-      <span>Maison Nekzad · Neo-Noir Editorial</span>
-      <span>Est. MCMLXVIII</span>
+  <div id="loader">
+    <div class="loader-top">
+      <span>Nekzad Restaurant · Est. 1968</span>
+      <span>P.B. Marg · Mumbai 400005</span>
     </div>
-    <div class="pre-center">
-      <div class="pre-title">NEKZAD</div>
-      <div class="pre-bar-wrap">
-        <div id="pre-bar"></div>
-      </div>
+    <div class="loader-mid">
+      <div class="loader-word">NEKZAD</div>
     </div>
-    <div class="pre-bottom">
-      <span>185/187 Bariya Building · P.B. Marg</span>
-      <span id="pre-count">00%</span>
+    <div class="loader-bar">
+      <div id="loader-fill"></div>
+    </div>
+    <div class="loader-bot">
+      <span>185/187 Bariya Building</span>
+      <span id="loader-pct">00%</span>
     </div>
   </div>
 
   <!-- CUSTOM CURSOR -->
   <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-ring" id="cursor-ring"></div>
+  <div class="cursor-label" id="cursor-label">VIEW</div>
 
-  <!-- FIXED HEADER -->
-  <header class="site-header" id="site-header">
-    <a href="#home" class="brand-link" data-nav="home" aria-label="Nekzad Restaurant Home">
-      <div class="logo-frame">
+  <!-- FIXED HUD NAVBAR -->
+  <header class="hud-nav">
+    <a href="#top" class="nav-brand" aria-label="Nekzad Restaurant Home">
+      <div class="logo-box">
         <img
           src="nekzad_logo.png"
           alt="Nekzad Restaurant Logo"
-          class="brand-logo-img"
+          class="logo-img"
           onerror="this.classList.add('is-fallback')"
         />
         <div class="logo-fallback" aria-hidden="true">
-          <span class="logo-monogram">N</span>
-          <span class="logo-wordmark">
-            <strong>Nekzad</strong>
-            <span>Est. 1968 · Mumbai</span>
-          </span>
+          <span>NEKZAD · 1968</span>
         </div>
       </div>
     </a>
 
-    <ul class="nav-links">
-      <li><button class="nav-link active" data-nav="home">01 · Journal</button></li>
-      <li><button class="nav-link" data-nav="menu">02 · La Carte</button></li>
-      <li><button class="nav-link" data-nav="heritage">03 · Heritage 1968</button></li>
-      <li><button class="nav-link" data-nav="reserve">04 · Réservations</button></li>
+    <ul class="nav-center">
+      <li><a href="#folio">01 · Horizontal Folio</a></li>
+      <li><a href="#palette">02 · Botanical Lab</a></li>
+      <li><a href="#carte">03 · La Carte</a></li>
+      <li><a href="#reserve">04 · Réservations</a></li>
     </ul>
 
-    <div class="nav-actions">
-      <button class="selection-pill" id="open-tasting-btn" data-nav="menu" title="View Tasting Selection">
-        <span>Tasting</span>
-        <span class="selection-count" id="tasting-count">0</span>
+    <div class="nav-right">
+      <button class="tray-btn" id="open-tray-btn">
+        <span>Tasting Tray</span>
+        <span class="tray-badge" id="tray-count">0</span>
       </button>
-
-      <button class="btn solid magnetic-btn" data-nav="reserve">
-        <span>Reserve Table</span>
-      </button>
-
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
-        <span></span>
-        <span></span>
-      </button>
+      <a href="#reserve" class="cta-pill">Book Table</a>
     </div>
   </header>
 
-  <!-- MOBILE DRAWER -->
-  <div class="mobile-drawer" id="mobile-drawer">
-    <ul class="drawer-nav">
-      <li><button class="drawer-link" data-nav="home">Journal <span>01</span></button></li>
-      <li><button class="drawer-link" data-nav="menu">La Carte <span>02</span></button></li>
-      <li><button class="drawer-link" data-nav="heritage">Heritage 1968 <span>03</span></button></li>
-      <li><button class="drawer-link" data-nav="reserve">Réservations <span>04</span></button></li>
-    </ul>
-    <div style="font-size: 0.74rem; letter-spacing: 0.18em; color: var(--vermilion);">
-      185/187 Bariya Building, P.B. Marg, Mumbai - 400005
+  <!-- HERO SECTION -->
+  <section class="hero" id="top">
+    <div class="hero-left">
+      <div class="hero-meta-top">
+        <span>Est. 1968 · Bombay</span>
+        <span id="mumbai-clock">IST 00:00:00</span>
+      </div>
+
+      <div class="hero-headline-wrap">
+        <span class="hero-eyebrow">Botanical European-Indian Fine Dining</span>
+        <h1 class="hero-giant">
+          NEK<span class="outline">ZAD</span>
+        </h1>
+        <p class="hero-desc">
+          A radical culinary sanctuary at 185/187 Bariya Building, P.B. Marg, Mumbai - 400005.
+          Five decades of quiet craft, reimagined in pistachio shell, wild moss, and dark pine lacquer.
+        </p>
+      </div>
+
+      <div class="hero-meta-top" style="border-bottom: none; border-top: 1px solid var(--line); padding-top: 0.85rem; padding-bottom: 0;">
+        <span>Scroll to explore horizontal folio →</span>
+        <span>Mumbai · 400005</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-seal">
+        <span>EST.<br>1968<br>✦<br>BOMBAY</span>
+      </div>
+
+      <div class="hero-media-frame" id="hero-frame">
+        <img
+          src="hero_nekzad.jpg"
+          alt="Nekzad Restaurant architecture and interior"
+          class="hero-img"
+          id="hero-parallax"
+        />
+      </div>
+
+      <div class="hero-caption-card">
+        <div>
+          <strong>185/187 BARIYA BUILDING · P.B. MARG</strong>
+          <span>Tuesday — Sunday · 19:00 to 01:00</span>
+        </div>
+        <span style="color: var(--pistachio); font-family: var(--font-mono);">N° 68</span>
+      </div>
+    </div>
+
+    <div class="hero-bottom-strip">
+      <div class="strip-cell">
+        <small>Location</small>
+        <span>P.B. Marg, Mumbai - 400005</span>
+      </div>
+      <div class="strip-cell">
+        <small>Established</small>
+        <span>1968 · 58th Season</span>
+      </div>
+      <div class="strip-cell">
+        <small>Palette Lock</small>
+        <span>#CFCC61 · #3C6202 · #192701</span>
+      </div>
+      <div class="strip-cell">
+        <small>Service</small>
+        <span>Dinner 19:00 — 01:00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- KINETIC TICKER -->
+  <div class="ticker">
+    <div class="ticker-track" id="ticker-track">
+      <span>NEKZAD RESTAURANT · EST. 1968</span>
+      <span>✦</span>
+      <span>185/187 BARIYA BUILDING · P.B. MARG · MUMBAI 400005</span>
+      <span>✦</span>
+      <span>#CFCC61 PISTACHIO · #3C6202 MOSS · #192701 PINE · #EDD8A0 CREAM</span>
+      <span>✦</span>
+      <span>BOTANICAL EUROPEAN-INDIAN SALON</span>
+      <span>✦</span>
     </div>
   </div>
 
-  <!-- MAIN MULTI-PAGE APP -->
-  <main id="app">
-
-    <!-- ==========================================
-         PAGE 1: HOME / NEO-NOIR HERO COVER
-         ========================================== -->
-    <section class="page-view active" id="page-home">
-      <div class="hero-section">
-        <div class="hero-bg-wrap">
-          <img
-            src="hero_nekzad.jpg"
-            alt="Nekzad Restaurant atmospheric interior"
-            class="hero-bg-img"
-            id="hero-parallax-img"
-          />
+  <!-- PINNED HORIZONTAL SCROLL FOLIO -->
+  <section class="horizontal-section" id="folio">
+    <div class="horizontal-track" id="h-track">
+      <div class="h-panel intro">
+        <div class="h-index">
+          <span>01 / HORIZONTAL FOLIO</span>
+          <span>SCROLL ↓</span>
         </div>
-
-        <div class="hero-folio">Issue N° 56 · P.B. Marg, Bombay</div>
-
-        <div class="hero-content">
-          <div>
-            <div class="hero-kicker">Established 1968 · Neo-Noir European Salon</div>
-            <h1 class="hero-title">
-              The Art of <em>Nocturnal</em> Dining.
-            </h1>
-            <p class="hero-subline">
-              Suspended between Prussian sapphire and fiery vermilion optics, Nekzad Restaurant
-              curates avant-garde European-Indian culinary salons at 185/187 Bariya Building, P.B. Marg, since 1968.
-            </p>
-          </div>
-
-          <div class="hero-meta-card">
-            <div class="meta-row">
-              <span class="meta-label">Location</span>
-              <span class="meta-val">P.B. Marg · Mumbai 400005</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-label">Maison Since</span>
-              <span class="meta-val">1968</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-label">Dinner Service</span>
-              <span class="meta-val">19:00 — 01:00</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-label">Signature Lens</span>
-              <span class="meta-val">#DB5227 · #023661</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- MARQUEE TICKER -->
-      <div class="marquee-strip">
-        <div class="marquee-track" id="marquee-track">
-          <span class="marquee-item">Est. 1968</span>
-          <span class="marquee-item">185/187 Bariya Building · P.B. Marg</span>
-          <span class="marquee-item">#0A0C12 Obsidian</span>
-          <span class="marquee-item">#023661 Sapphire</span>
-          <span class="marquee-item">#3F3A42 Velvet Slate</span>
-          <span class="marquee-item">#76828E Steel Pewter</span>
-          <span class="marquee-item">#DB5227 Vermilion Lens</span>
-        </div>
-      </div>
-
-      <!-- 5-SWATCH NEO-NOIR STACK (HOMAGE TO REFERENCE IMAGE) -->
-      <section class="editorial-section">
-        <div class="container-wide editorial-grid">
-          <div class="editorial-body reveal-up">
-            <span class="section-tag">01 · Optical Chromatic Study</span>
-            <h2 class="editorial-heading">
-              Midnight <em>Prussian</em> & Vermilion Fire.
-            </h2>
-            <p class="drop-cap">
-              Every space at Nekzad Restaurant is calibrated to five exact neo-noir swatches:
-              Midnight Obsidian, Prussian Sapphire, Velvet Slate, Steel Pewter, and a single
-              burning Vermilion Lens inspired by oversized optical glasses.
-            </p>
-            <p>
-              Tap any swatch card to copy its exact HEX value to your clipboard.
-            </p>
-          </div>
-
-          <div class="noir-stack reveal-stagger">
-            <div class="swatch-card" style="background:#0A0C12; color:#76828E;" data-hex="#0A0C12">
-              <span class="swatch-hex">#0A0C12</span>
-              <span class="swatch-name">Midnight Obsidian</span>
-            </div>
-            <div class="swatch-card" style="background:#023661; color:#76828E;" data-hex="#023661">
-              <span class="swatch-hex">#023661</span>
-              <span class="swatch-name">Prussian Sapphire</span>
-            </div>
-            <div class="swatch-card" style="background:#3F3A42; color:#76828E;" data-hex="#3F3A42">
-              <span class="swatch-hex">#3F3A42</span>
-              <span class="swatch-name">Velvet Slate</span>
-            </div>
-            <div class="swatch-card" style="background:#76828E; color:#0A0C12;" data-hex="#76828E">
-              <span class="swatch-hex">#76828E</span>
-              <span class="swatch-name">Steel Pewter</span>
-            </div>
-            <div class="swatch-card" style="background:#DB5227; color:#0A0C12;" data-hex="#DB5227">
-              <span class="swatch-hex">#DB5227</span>
-              <span class="swatch-name">Vermilion Lens</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SIGNATURE DISHES -->
-      <section class="signatures-section">
-        <div class="container-wide">
-          <div class="section-header-row reveal-up">
-            <div>
-              <span class="section-tag">02 · Chef's Curated Plates</span>
-              <h2 class="editorial-heading" style="margin-bottom: 0;">
-                Five decades of <em>nocturnal indulgence.</em>
-              </h2>
-            </div>
-            <button class="btn magnetic-btn" data-nav="menu">
-              <span>Explore Full La Carte</span>
-            </button>
-          </div>
-
-          <div class="cards-3 reveal-stagger">
-            <article class="dish-card" data-open-dish="Vermilion Smoked Duck à l'Orange" data-price="1850" data-desc="Aged duck breast, burnt Seville orange reduction, wild pine juniper, and celeriac silk.">
-              <div>
-                <span class="dish-number">PLATE N° 01</span>
-                <h3 class="dish-title">Vermilion Smoked Duck à l'Orange</h3>
-                <p class="dish-desc">
-                  Aged duck breast, burnt Seville orange reduction, wild pine juniper, and celeriac silk.
-                </p>
-              </div>
-              <div class="dish-footer">
-                <span>Signature Since 1974</span>
-                <span>₹ 1,850</span>
-              </div>
-            </article>
-
-            <article class="dish-card" data-open-dish="Sapphire Caviar & Saffron Risotto" data-price="2400" data-desc="Carnaroli aged in Parmigiano rinds, Kashmiri saffron mist, and chilled Oscietra caviar pearls.">
-              <div>
-                <span class="dish-number">PLATE N° 02</span>
-                <h3 class="dish-title">Sapphire Caviar & Saffron Risotto</h3>
-                <p class="dish-desc">
-                  Carnaroli aged in Parmigiano rinds, Kashmiri saffron mist, and chilled Oscietra caviar pearls.
-                </p>
-              </div>
-              <div class="dish-footer">
-                <span>Maison Reserve</span>
-                <span>₹ 2,400</span>
-              </div>
-            </article>
-
-            <article class="dish-card" data-open-dish="Obsidian Truffle Chelo Kebab" data-price="1650" data-desc="Charcoal-kissed saffron chicken, black Périgord truffle butter, and caramelised shallot emulsion.">
-              <div>
-                <span class="dish-number">PLATE N° 03</span>
-                <h3 class="dish-title">Obsidian Truffle Chelo Kebab</h3>
-                <p class="dish-desc">
-                  Charcoal-kissed saffron chicken, black Périgord truffle butter, and caramelised shallot emulsion.
-                </p>
-              </div>
-              <div class="dish-footer">
-                <span>1968 Heritage Recipe</span>
-                <span>₹ 1,650</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-    </section>
-
-    <!-- ==========================================
-         PAGE 2: LA CARTE / MENU
-         ========================================== -->
-    <section class="page-view" id="page-menu">
-      <div class="page-hero-banner">
-        <div class="container-wide">
-          <span class="section-tag">02 · Gastronomic Folio</span>
-          <h1 class="editorial-heading" style="max-width: 16ch;">
-            La Carte <em>Nekzad.</em>
-          </h1>
-          <p class="hero-subline">
-            Click any plate to inspect its composition and add it to your live tasting
-            selection for your table at 185/187 Bariya Building, P.B. Marg.
+        <div>
+          <h2 class="h-title">FOUR <em>Plates</em> IN MOTION</h2>
+          <p class="h-desc">
+            Our kitchen treats flavor like architecture—layering smoke, acid, and botanical oils
+            across four signature compositions.
           </p>
         </div>
+        <div class="h-footer">
+          <div class="h-orb">HORIZONTAL<br>FOLIO</div>
+          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--pistachio);">PINNED GSAP</span>
+        </div>
       </div>
 
-      <section class="editorial-section" style="padding-top: 1.5rem;">
-        <div class="container-wide">
-          <div class="menu-toolbar">
-            <div class="menu-filter-bar" id="menu-filters">
-              <button class="filter-btn active" data-filter="all">All Courses</button>
-              <button class="filter-btn" data-filter="entree">Entrées</button>
-              <button class="filter-btn" data-filter="main">Plats Principaux</button>
-              <button class="filter-btn" data-filter="dessert">Desserts & Cellar</button>
-            </div>
-
-            <button class="btn" id="view-selection-btn">
-              <span>Review Tasting Selection (<span id="tasting-count-2">0</span>)</span>
-            </button>
-          </div>
-
-          <div class="menu-list" id="menu-list">
-            <div class="menu-item" data-category="entree" data-name="Truffled Mushroom Velouté" data-price="780" data-desc="Forest chanterelles, chestnut cream, chive oil, brioche soldiers.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">Truffled Mushroom Velouté</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 780</span>
-              </div>
-              <p class="menu-item-desc">Forest chanterelles, chestnut cream, chive oil, brioche soldiers.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-
-            <div class="menu-item" data-category="entree" data-name="Burrata & Black Fig Salad" data-price="920" data-desc="Apulian burrata, compressed figs, aged balsamic, toasted hazelnuts.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">Burrata & Black Fig Salad</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 920</span>
-              </div>
-              <p class="menu-item-desc">Apulian burrata, compressed figs, aged balsamic, toasted hazelnuts.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-
-            <div class="menu-item" data-category="entree" data-name="Parsi-Style Mutton Cutlet Tartlet" data-price="890" data-desc="Slow-braised mutton mince, sourdough tartlet, mint-coriander oil.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">Parsi-Style Mutton Cutlet Tartlet</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 890</span>
-              </div>
-              <p class="menu-item-desc">Slow-braised mutton mince, sourdough tartlet, mint-coriander oil.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-
-            <div class="menu-item" data-category="main" data-name="Vermilion Smoked Duck à l'Orange" data-price="1850" data-desc="Aged duck breast, burnt Seville orange glaze, celeriac purée.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">Vermilion Smoked Duck à l'Orange</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 1,850</span>
-              </div>
-              <p class="menu-item-desc">Aged duck breast, burnt Seville orange glaze, celeriac purée.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-
-            <div class="menu-item" data-category="main" data-name="Sapphire Caviar & Saffron Risotto" data-price="2400" data-desc="Aged Carnaroli, 24k saffron broth, Oscietra caviar.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">Sapphire Caviar & Saffron Risotto</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 2,400</span>
-              </div>
-              <p class="menu-item-desc">Aged Carnaroli, 24k saffron broth, Oscietra caviar.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-
-            <div class="menu-item" data-category="main" data-name="Obsidian Truffle Chelo Kebab" data-price="1650" data-desc="Charcoal saffron chicken, Périgord truffle butter, smoked tomato.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">Obsidian Truffle Chelo Kebab</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 1,650</span>
-              </div>
-              <p class="menu-item-desc">Charcoal saffron chicken, Périgord truffle butter, smoked tomato.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-
-            <div class="menu-item" data-category="main" data-name="Line-Caught Sea Bass en Papillote" data-price="1780" data-desc="Fennel pollen, Kaffir lime beurre blanc, samphire.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">Line-Caught Sea Bass en Papillote</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 1,780</span>
-              </div>
-              <p class="menu-item-desc">Fennel pollen, Kaffir lime beurre blanc, samphire.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-
-            <div class="menu-item" data-category="dessert" data-name="1968 Obsidian Dark Chocolate Soufflé" data-price="680" data-desc="70% Valrhona ganache, vanilla bean crème anglaise.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">1968 Obsidian Dark Chocolate Soufflé</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 680</span>
-              </div>
-              <p class="menu-item-desc">70% Valrhona ganache, vanilla bean crème anglaise.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-
-            <div class="menu-item" data-category="dessert" data-name="Cardamom Crème Brûlée" data-price="620" data-desc="Green Kerala cardamom, burnt sugar glass, rose tuile.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">Cardamom Crème Brûlée</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 620</span>
-              </div>
-              <p class="menu-item-desc">Green Kerala cardamom, burnt sugar glass, rose tuile.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-
-            <div class="menu-item" data-category="dessert" data-name="Sommelier's Reserve Pairing" data-price="3200" data-desc="Four curated pours from Burgundy, Tuscany, and Nashik Highlands.">
-              <div class="menu-item-top">
-                <span class="menu-item-name">Sommelier's Reserve Pairing</span>
-                <span class="menu-item-dots"></span>
-                <span class="menu-item-price">₹ 3,200</span>
-              </div>
-              <p class="menu-item-desc">Four curated pours from Burgundy, Tuscany, and Nashik Highlands.</p>
-              <span class="menu-item-action">+ Add to Tasting Selection</span>
-            </div>
-          </div>
+      <article class="h-panel">
+        <div class="h-index">
+          <span>PLATE 01</span>
+          <span>#CFCC61</span>
         </div>
-      </section>
-    </section>
-
-    <!-- ==========================================
-         PAGE 3: HERITAGE 1968
-         ========================================== -->
-    <section class="page-view" id="page-heritage">
-      <div class="page-hero-banner">
-        <div class="container-wide">
-          <span class="section-tag">03 · Maison Chronicle</span>
-          <h1 class="editorial-heading" style="max-width: 16ch;">
-            Fifty-six years on <em>P.B. Marg.</em>
-          </h1>
-          <p class="hero-subline">
-            Established in 1968 inside the historic Bariya Building, Nekzad has remained
-            a sanctuary for poets, architects, and discerning travellers.
+        <div>
+          <h3 class="h-title">PISTACHIO <em>Crusted</em> DUCK</h3>
+          <p class="h-desc">
+            Aged duck breast encrusted with roasted pistachio & Chartreuse reduction,
+            burnt Seville orange, wild pine juniper.
           </p>
         </div>
-      </div>
-
-      <section class="editorial-section">
-        <div class="container-wide">
-          <div class="timeline-grid reveal-stagger">
-            <div class="timeline-card">
-              <div class="timeline-year">1968</div>
-              <div class="timeline-title">The Founding</div>
-              <p class="editorial-body" style="font-size: 1.08rem;">
-                Nekzad opens its doors at 185/187 Bariya Building, P.B. Marg, introducing
-                Bombay to an intimate European-Iranian supper salon.
-              </p>
-            </div>
-
-            <div class="timeline-card">
-              <div class="timeline-year">1974</div>
-              <div class="timeline-title">The Smoked Duck Era</div>
-              <p class="editorial-body" style="font-size: 1.08rem;">
-                Our signature Vermilion Smoked Duck à l'Orange is added to the carte and
-                remains unchanged in spirit for five decades.
-              </p>
-            </div>
-
-            <div class="timeline-card">
-              <div class="timeline-year">1992</div>
-              <div class="timeline-title">The Sapphire Cellar & Optical Lounge</div>
-              <p class="editorial-body" style="font-size: 1.08rem;">
-                The mezzanine wine cellar and monochrome reading lounge are unveiled in
-                Velvet Slate and Prussian Sapphire.
-              </p>
-            </div>
-
-            <div class="timeline-card">
-              <div class="timeline-year">2026</div>
-              <div class="timeline-title">The Neo-Noir Revival</div>
-              <p class="editorial-body" style="font-size: 1.08rem;">
-                A bold restoration preserves the 1968 soul while locking the entire
-                maison to its five optical neo-noir swatches.
-              </p>
-            </div>
-          </div>
+        <div class="h-footer">
+          <span class="h-price">₹ 1,850</span>
+          <button class="h-add-btn" data-add-name="Pistachio Crusted Duck" data-add-price="1850" data-add-desc="Aged duck breast, pistachio crust, Chartreuse reduction, pine juniper.">+ Add to Tray</button>
         </div>
-      </section>
-    </section>
+      </article>
 
-    <!-- ==========================================
-         PAGE 4: RESERVATIONS & ADDRESS
-         ========================================== -->
-    <section class="page-view" id="page-reserve">
-      <div class="page-hero-banner">
-        <div class="container-wide">
-          <span class="section-tag">04 · Table Enquiry</span>
-          <h1 class="editorial-heading" style="max-width: 16ch;">
-            Les <em>Réservations.</em>
-          </h1>
-          <p class="hero-subline">
-            For evening service and private salon bookings at 185/187 Bariya Building,
-            P.B. Marg, Mumbai - 400005.
+      <article class="h-panel">
+        <div class="h-index">
+          <span>PLATE 02</span>
+          <span>#3C6202</span>
+        </div>
+        <div>
+          <h3 class="h-title">WILD MOSS <em>Caviar</em> RISOTTO</h3>
+          <p class="h-desc">
+            Acquerello rice folded with nettle-moss emulsion, 24k saffron mist,
+            chilled Oscietra caviar pearls.
           </p>
         </div>
+        <div class="h-footer">
+          <span class="h-price">₹ 2,400</span>
+          <button class="h-add-btn" data-add-name="Wild Moss Caviar Risotto" data-add-price="2400" data-add-desc="Acquerello rice, nettle-moss emulsion, saffron mist, Oscietra caviar.">+ Add to Tray</button>
+        </div>
+      </article>
+
+      <article class="h-panel">
+        <div class="h-index">
+          <span>PLATE 03</span>
+          <span>#3E2C04</span>
+        </div>
+        <div>
+          <h3 class="h-title">ROASTED SHELL <em>Truffle</em> KEBAB</h3>
+          <p class="h-desc">
+            Charcoal-kissed saffron chicken, Périgord black truffle butter,
+            caramelised shallot & roasted shell umber jus.
+          </p>
+        </div>
+        <div class="h-footer">
+          <span class="h-price">₹ 1,650</span>
+          <button class="h-add-btn" data-add-name="Roasted Shell Truffle Kebab" data-add-price="1650" data-add-desc="Charcoal saffron chicken, Périgord truffle butter, shallot umber jus.">+ Add to Tray</button>
+        </div>
+      </article>
+
+      <article class="h-panel">
+        <div class="h-index">
+          <span>PLATE 04</span>
+          <span>#EDD8A0</span>
+        </div>
+        <div>
+          <h3 class="h-title">CREAM & <em>Saffron</em> SOUFFLÉ</h3>
+          <p class="h-desc">
+            Airy soufflé infused with green Kerala cardamom, nut cream crème anglaise,
+            and crisp pistachio tuile.
+          </p>
+        </div>
+        <div class="h-footer">
+          <span class="h-price">₹ 680</span>
+          <button class="h-add-btn" data-add-name="Cream & Saffron Soufflé" data-add-price="680" data-add-desc="Cardamom soufflé, nut cream crème anglaise, pistachio tuile.">+ Add to Tray</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PALETTE LAB & THEME SHIFTER -->
+  <section class="palette-lab" id="palette">
+    <div class="lab-head">
+      <h2>BOTANICAL <em>Chromatic</em> LAB</h2>
+      <p class="lab-note">
+        Click any of the 6 exact macro-pistachio swatches to copy its HEX code.
+        Use the theme buttons below to morph the entire website architecture live via GSAP.
+      </p>
+    </div>
+
+    <div class="swatch-grid">
+      <div class="swatch-tile" style="background:#CFCC61; color:#010000;" data-copy="#CFCC61">
+        <span class="hex">#CFCC61</span>
+        <span class="role">Pistachio<br>Chartreuse</span>
       </div>
+      <div class="swatch-tile" style="background:#3C6202; color:#EDD8A0;" data-copy="#3C6202">
+        <span class="hex">#3C6202</span>
+        <span class="role">Shell Moss<br>Green</span>
+      </div>
+      <div class="swatch-tile" style="background:#192701; color:#EDD8A0;" data-copy="#192701">
+        <span class="hex">#192701</span>
+        <span class="role">Deep Pine<br>Husk</span>
+      </div>
+      <div class="swatch-tile" style="background:#010000; color:#CFCC61;" data-copy="#010000">
+        <span class="hex">#010000</span>
+        <span class="role">Pitch<br>Carbon Void</span>
+      </div>
+      <div class="swatch-tile" style="background:#3E2C04; color:#EDD8A0;" data-copy="#3E2C04">
+        <span class="hex">#3E2C04</span>
+        <span class="role">Roasted Shell<br>Umber</span>
+      </div>
+      <div class="swatch-tile" style="background:#EDD8A0; color:#010000;" data-copy="#EDD8A0">
+        <span class="hex">#EDD8A0</span>
+        <span class="role">Nut Cream<br>Alabaster</span>
+      </div>
+    </div>
 
-      <section class="editorial-section">
-        <div class="container-wide reserve-layout">
-          <div>
-            <div class="salon-picker" id="salon-picker">
-              <button type="button" class="salon-btn active" data-salon="Main Salon">
-                <strong>Main Salon</strong>
-                <span>Optical Gallery · 2–4 Guests</span>
-              </button>
-              <button type="button" class="salon-btn" data-salon="Sapphire Cellar">
-                <strong>Sapphire Cellar</strong>
-                <span>Private Wine Vault</span>
-              </button>
-              <button type="button" class="salon-btn" data-salon="Chef's Counter">
-                <strong>Chef's Counter</strong>
-                <span>Front-Row Culinary Theatre</span>
-              </button>
+    <div class="theme-bar">
+      <span style="font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pistachio);">LIVE THEME MORPH:</span>
+      <button class="theme-btn active" data-theme="void">Pitch Void</button>
+      <button class="theme-btn" data-theme="pine">Deep Pine</button>
+      <button class="theme-btn" data-theme="umber">Roasted Umber</button>
+      <button class="theme-btn" data-theme="cream">Cream Editorial</button>
+    </div>
+  </section>
+
+  <!-- SPLIT-VIEW INTERACTIVE LA CARTE -->
+  <section class="carte-section" id="carte">
+    <div class="lab-head">
+      <h2>LA <em>Carte</em> 1968</h2>
+      <p class="lab-note">
+        Select any plate to inspect its botanical composition on the right, or add it directly
+        to your live Tasting Tray.
+      </p>
+    </div>
+
+    <div class="carte-layout">
+      <div>
+        <div class="filter-row" id="carte-filters">
+          <button class="filter-pill active" data-filter="all">All Courses</button>
+          <button class="filter-pill" data-filter="entree">Entrées</button>
+          <button class="filter-pill" data-filter="main">Plats Principaux</button>
+          <button class="filter-pill" data-filter="dessert">Desserts & Cellar</button>
+        </div>
+
+        <div id="carte-list">
+          <div class="dish-row active" data-cat="entree" data-name="Truffled Mushroom Velouté" data-price="780" data-desc="Forest chanterelles, roasted chestnut cream, chive oil, sourdough brioche soldiers.">
+            <span class="dish-num">01</span>
+            <div>
+              <div class="dish-name">Truffled Mushroom Velouté</div>
+              <div class="dish-sub">Forest chanterelles, roasted chestnut cream, chive oil, brioche soldiers.</div>
             </div>
-
-            <form class="reserve-form" id="reservation-form">
-              <div class="field-group">
-                <label class="field-label" for="res-name">Guest Name</label>
-                <input class="field-input" id="res-name" type="text" placeholder="Aarav Mehta" required />
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="res-phone">Telephone</label>
-                <input class="field-input" id="res-phone" type="tel" placeholder="+91 98200 00000" required />
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="res-date">Date</label>
-                <input class="field-input" id="res-date" type="date" required />
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="res-time">Seating Time</label>
-                <select class="field-select" id="res-time">
-                  <option value="19:00">19:00 · First Seating</option>
-                  <option value="20:30">20:30 · Prime Evening</option>
-                  <option value="22:30">22:30 · Late Salon</option>
-                </select>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="res-guests">Party Size</label>
-                <select class="field-select" id="res-guests">
-                  <option value="2">2 Guests · Intimate Table</option>
-                  <option value="4">4 Guests · Salon Booth</option>
-                  <option value="6">6 Guests · Cellar Alcove</option>
-                  <option value="8">8+ Guests · Private Room</option>
-                </select>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="res-occasion">Occasion</label>
-                <input class="field-input" id="res-occasion" type="text" placeholder="Anniversary / Business" />
-              </div>
-
-              <div class="field-group full">
-                <label class="field-label" for="res-notes">Dietary Notes or Tasting Pre-Order</label>
-                <textarea class="field-textarea" id="res-notes" rows="3" placeholder="Quiet corner preferred; vegetarian tasting menu..."></textarea>
-              </div>
-
-              <div class="field-group full">
-                <button type="submit" class="btn solid magnetic-btn" style="width: 100%; padding: 1.05rem;">
-                  <span>Request Reservation Voucher</span>
-                </button>
-              </div>
-            </form>
+            <span class="dish-cost">₹ 780</span>
           </div>
 
-          <aside class="address-card">
+          <div class="dish-row" data-cat="entree" data-name="Burrata & Black Fig Salad" data-price="920" data-desc="Apulian burrata, compressed black figs, aged balsamic, toasted pistachio dust.">
+            <span class="dish-num">02</span>
             <div>
-              <span class="section-tag">Maison Address</span>
-              <p class="address-block">
-                185/187 Bariya Building,<br />
-                P.B. Marg,<br />
-                Mumbai - 400005
-              </p>
+              <div class="dish-name">Burrata & Black Fig Salad</div>
+              <div class="dish-sub">Apulian burrata, compressed black figs, aged balsamic, toasted pistachio dust.</div>
             </div>
+            <span class="dish-cost">₹ 920</span>
+          </div>
 
+          <div class="dish-row" data-cat="entree" data-name="Parsi-Style Mutton Cutlet Tartlet" data-price="890" data-desc="Slow-braised mutton mince, crisp sourdough tartlet, mint-coriander emulsion.">
+            <span class="dish-num">03</span>
             <div>
-              <span class="section-tag">Salon Hours</span>
-              <p class="address-block" style="font-size: 1.08rem;">
-                Tuesday — Sunday · 12:30 to 15:00<br />
-                Dinner · 19:00 to 01:00<br />
-                Monday · Private Events Only
-              </p>
+              <div class="dish-name">Parsi-Style Mutton Cutlet Tartlet</div>
+              <div class="dish-sub">Slow-braised mutton mince, crisp sourdough tartlet, mint-coriander emulsion.</div>
             </div>
+            <span class="dish-cost">₹ 890</span>
+          </div>
 
+          <div class="dish-row" data-cat="main" data-name="Pistachio Crusted Duck" data-price="1850" data-desc="Aged duck breast encrusted with roasted pistachio, Chartreuse reduction, burnt Seville orange.">
+            <span class="dish-num">04</span>
             <div>
-              <span class="section-tag">Concierge</span>
-              <p class="address-block" style="font-size: 1.08rem;">
-                reservations@nekzad1968.in<br />
-                +91 22 4000 1968
-              </p>
+              <div class="dish-name">Pistachio Crusted Duck</div>
+              <div class="dish-sub">Aged duck breast, roasted pistachio crust, Chartreuse reduction, burnt orange.</div>
             </div>
-          </aside>
+            <span class="dish-cost">₹ 1,850</span>
+          </div>
+
+          <div class="dish-row" data-cat="main" data-name="Wild Moss Caviar Risotto" data-price="2400" data-desc="Aged Acquerello rice, nettle-moss emulsion, 24k saffron mist, chilled Oscietra caviar.">
+            <span class="dish-num">05</span>
+            <div>
+              <div class="dish-name">Wild Moss Caviar Risotto</div>
+              <div class="dish-sub">Aged Acquerello rice, nettle-moss emulsion, 24k saffron mist, Oscietra caviar.</div>
+            </div>
+            <span class="dish-cost">₹ 2,400</span>
+          </div>
+
+          <div class="dish-row" data-cat="main" data-name="Roasted Shell Truffle Kebab" data-price="1650" data-desc="Charcoal-kissed saffron chicken, Périgord truffle butter, roasted shell umber jus.">
+            <span class="dish-num">06</span>
+            <div>
+              <div class="dish-name">Roasted Shell Truffle Kebab</div>
+              <div class="dish-sub">Charcoal saffron chicken, Périgord truffle butter, roasted shell umber jus.</div>
+            </div>
+            <span class="dish-cost">₹ 1,650</span>
+          </div>
+
+          <div class="dish-row" data-cat="dessert" data-name="Cream & Saffron Soufflé" data-price="680" data-desc="Warm soufflé infused with green Kerala cardamom, nut cream crème anglaise.">
+            <span class="dish-num">07</span>
+            <div>
+              <div class="dish-name">Cream & Saffron Soufflé</div>
+              <div class="dish-sub">Warm soufflé infused with green Kerala cardamom, nut cream crème anglaise.</div>
+            </div>
+            <span class="dish-cost">₹ 680</span>
+          </div>
+
+          <div class="dish-row" data-cat="dessert" data-name="Cardamom Crème Brûlée" data-price="620" data-desc="Kerala cardamom custard, burnt sugar glass, rose tuile.">
+            <span class="dish-num">08</span>
+            <div>
+              <div class="dish-name">Cardamom Crème Brûlée</div>
+              <div class="dish-sub">Kerala cardamom custard, burnt sugar glass, rose tuile.</div>
+            </div>
+            <span class="dish-cost">₹ 620</span>
+          </div>
         </div>
-      </section>
-    </section>
+      </div>
 
-  </main>
+      <aside class="inspector-card" id="inspector-card">
+        <span class="inspector-tag">LIVE PLATE INSPECTOR</span>
+        <h3 class="inspector-title" id="insp-title">Truffled Mushroom Velouté</h3>
+        <p class="inspector-notes" id="insp-desc">
+          Forest chanterelles, roasted chestnut cream, chive oil, sourdough brioche soldiers.
+        </p>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:1rem;">
+          <span style="font-family: var(--font-mono); font-size:0.72rem; color: var(--pistachio);">TARIFF</span>
+          <strong id="insp-price" style="font-family: var(--font-display); font-size:1.6rem; color: var(--pistachio);">₹ 780</strong>
+        </div>
+        <button class="inspector-add" id="insp-add-btn">+ Add Current Plate to Tasting Tray</button>
+      </aside>
+    </div>
+  </section>
 
-  <!-- FOOTER WITH OPTICAL LENS LOGO PLINTH -->
+  <!-- RESERVATION ATELIER -->
+  <section class="reserve-section" id="reserve">
+    <div class="lab-head">
+      <h2>RESERVE A <em>Table</em> AT P.B. MARG</h2>
+      <p class="lab-note">
+        185/187 Bariya Building, P.B. Marg, Mumbai - 400005.
+        Instant voucher code generated upon confirmation.
+      </p>
+    </div>
+
+    <div class="reserve-grid">
+      <form class="reserve-form" id="res-form">
+        <div class="field">
+          <label for="f-name">Guest Name</label>
+          <input id="f-name" type="text" placeholder="Aarav Mehta" required />
+        </div>
+        <div class="field">
+          <label for="f-phone">Telephone</label>
+          <input id="f-phone" type="tel" placeholder="+91 98200 00000" required />
+        </div>
+        <div class="field">
+          <label for="f-date">Date</label>
+          <input id="f-date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="f-time">Seating</label>
+          <select id="f-time">
+            <option value="19:00">19:00 · First Seating</option>
+            <option value="20:30">20:30 · Prime Evening</option>
+            <option value="22:30">22:30 · Late Botanical Salon</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-guests">Party Size</label>
+          <select id="f-guests">
+            <option value="2">2 Guests · Intimate Table</option>
+            <option value="4">4 Guests · Salon Booth</option>
+            <option value="6">6 Guests · Cellar Alcove</option>
+            <option value="8">8+ Guests · Private Room</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-salon">Preferred Salon</label>
+          <select id="f-salon">
+            <option value="Pistachio Main Gallery">Pistachio Main Gallery</option>
+            <option value="Wild Moss Cellar">Wild Moss Cellar</option>
+            <option value="Chef's Botanical Counter">Chef's Botanical Counter</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="f-notes">Dietary Notes / Occasion</label>
+          <textarea id="f-notes" rows="2" placeholder="Quiet corner; vegetarian tasting menu..."></textarea>
+        </div>
+        <div class="field full">
+          <button type="submit" class="cta-pill" style="width:100%; padding:1rem;">Generate Reservation Voucher</button>
+        </div>
+      </form>
+
+      <aside class="address-plate">
+        <div>
+          <span style="font-family: var(--font-mono); font-size:0.68rem; letter-spacing:0.18em; color:var(--pistachio); text-transform:uppercase;">Maison Address</span>
+          <p class="addr-big" style="margin-top:0.6rem;">
+            185/187 Bariya Building,<br />
+            P.B. Marg,<br />
+            Mumbai - 400005
+          </p>
+        </div>
+        <div>
+          <span style="font-family: var(--font-mono); font-size:0.68rem; letter-spacing:0.18em; color:var(--pistachio); text-transform:uppercase;">Hours</span>
+          <p class="addr-big" style="font-size:1.15rem; margin-top:0.5rem;">
+            Tuesday — Sunday · 12:30–15:00<br />
+            Dinner · 19:00–01:00 · Monday Private
+          </p>
+        </div>
+        <div>
+          <span style="font-family: var(--font-mono); font-size:0.68rem; letter-spacing:0.18em; color:var(--pistachio); text-transform:uppercase;">Concierge</span>
+          <p class="addr-big" style="font-size:1.15rem; margin-top:0.5rem;">
+            reservations@nekzad1968.in<br />
+            +91 22 4000 1968
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER WITH ARCHWAY LOGO SHRINE -->
   <footer class="site-footer">
-    <div class="footer-plinth">
-      <div class="footer-logo-stage">
+    <div class="footer-arch">
+      <div class="footer-logo-wrap">
         <img
           src="nekzad_logo.png"
-          alt="Nekzad Restaurant Official Crest"
+          alt="Nekzad Restaurant Crest"
           class="footer-logo-img"
           onerror="this.classList.add('is-fallback')"
         />
         <div class="footer-logo-fallback">NEKZAD · 1968</div>
       </div>
-      <p class="footer-plinth-caption">
-        “Est. 1968 · #0A0C12 Obsidian · #023661 Sapphire · #3F3A42 Velvet Slate · #76828E Pewter · #DB5227 Vermilion.”
-      </p>
+      <p>“Botanical precision, 1968 Bombay soul, and five decades of quiet indulgence.”</p>
     </div>
 
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>Maison Nekzad</h4>
-        <p>
-          185/187 Bariya Building,<br />
-          P.B. Marg, Mumbai - 400005<br />
-          Established 1968
-        </p>
+    <div class="footer-meta">
+      <div>
+        <h5>Maison Nekzad</h5>
+        <p>185/187 Bariya Building,</p>
+        <p>P.B. Marg, Mumbai - 400005</p>
+        <p>Established 1968</p>
       </div>
-
-      <div class="footer-col">
-        <h4>Journal</h4>
-        <button data-nav="home">Home Cover</button>
-        <button data-nav="menu">La Carte</button>
-        <button data-nav="heritage">Heritage 1968</button>
-        <button data-nav="reserve">Réservations</button>
+      <div>
+        <h5>Folio</h5>
+        <p><a href="#folio" style="color:inherit;text-decoration:none;">Horizontal Plates</a></p>
+        <p><a href="#palette" style="color:inherit;text-decoration:none;">Chromatic Lab</a></p>
+        <p><a href="#carte" style="color:inherit;text-decoration:none;">La Carte</a></p>
       </div>
-
-      <div class="footer-col">
-        <h4>5-Color Noir Lock</h4>
-        <p>#0A0C12 · Midnight Obsidian</p>
-        <p>#023661 · Prussian Sapphire</p>
-        <p>#3F3A42 · Velvet Slate</p>
-        <p>#76828E · Steel Pewter</p>
-        <p>#DB5227 · Vermilion Lens</p>
+      <div>
+        <h5>Pistachio Palette Lock</h5>
+        <p>#CFCC61 · Chartreuse</p>
+        <p>#3C6202 · Shell Moss</p>
+        <p>#192701 · Deep Pine</p>
+        <p>#010000 · Carbon Void</p>
+        <p>#3E2C04 · Shell Umber</p>
+        <p>#EDD8A0 · Nut Cream</p>
       </div>
-
-      <div class="footer-col">
-        <h4>Service</h4>
+      <div>
+        <h5>Concierge</h5>
         <p>Dinner: 19:00 — 01:00</p>
-        <p>Lunch: 12:30 — 15:00</p>
         <p>+91 22 4000 1968</p>
+        <p>reservations@nekzad1968.in</p>
       </div>
     </div>
 
-    <div class="footer-bottom">
+    <div class="footer-base">
       <span>© 1968–2026 Nekzad Restaurant · Mumbai</span>
-      <span>Folio N° 68 · Neo-Noir Optical Edition</span>
+      <span>Botanical Avant-Garde Folio N° 68</span>
     </div>
   </footer>
 
-  <!-- DISH MODAL -->
-  <div class="modal-backdrop" id="dish-modal">
-    <div class="modal-panel">
-      <button class="modal-close" id="dish-modal-close" aria-label="Close">✕</button>
-      <span class="section-tag">Maison Selection</span>
-      <h3 class="editorial-heading" id="modal-dish-title" style="margin-bottom: 0.8rem;"></h3>
-      <p class="editorial-body" id="modal-dish-desc" style="font-family: var(--font-serif); font-size: 1.15rem;"></p>
-      <div class="meta-row" style="margin: 1.4rem 0;">
-        <span class="meta-label">Plate Tariff</span>
-        <span class="meta-val" id="modal-dish-price"></span>
-      </div>
-      <button class="btn solid" id="modal-add-btn" style="width: 100%;">
-        <span>Add Dish to Tasting Tray</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- RESERVATION VOUCHER / TASTING TRAY MODAL -->
-  <div class="modal-backdrop" id="voucher-modal">
-    <div class="modal-panel">
-      <button class="modal-close" id="voucher-modal-close" aria-label="Close">✕</button>
-      <span class="section-tag" id="voucher-tag">Réservation Confirmation</span>
-      <h3 class="editorial-heading" id="voucher-title" style="margin-bottom: 0.6rem;">Table Requested</h3>
-      <div class="voucher-box" id="voucher-body"></div>
-      <button class="btn" id="voucher-ok-btn" style="width: 100%;">
-        <span>Close Voucher</span>
-      </button>
+  <!-- TASTING TRAY / VOUCHER MODAL -->
+  <div class="modal" id="tray-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="close-modal" aria-label="Close">✕</button>
+      <span style="font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.18em; color:var(--pistachio); text-transform:uppercase;" id="modal-tag">TASTING TRAY</span>
+      <h3 style="font-family:var(--font-display); font-weight:800; font-size:2rem; margin-top:0.4rem;" id="modal-title">Your Selection</h3>
+      <div class="voucher-slip" id="modal-body"></div>
+      <button class="cta-pill" id="modal-ok" style="width:100%;">Close</button>
     </div>
   </div>
 
   <div id="toast">Copied</div>
 
   <!-- ==========================================
-       GSAP & RESTAURANT LOGIC
+       GSAP CORE CHOREOGRAPHY & INTERACTIONS
        ========================================== -->
   <script>
     gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-    /* TOAST */
+    /* 0. TOAST */
     const toastEl = document.getElementById('toast');
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
-      gsap.fromTo(toastEl, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        gsap.to(toastEl, { y: 40, opacity: 0, duration: 0.3, onComplete: () => toastEl.classList.remove('show') });
-      }, 2200);
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toastEl.classList.remove('show'), 2200);
     }
 
-    /* PRELOADER */
-    const preloader = document.getElementById('preloader');
-    const preBar = document.getElementById('pre-bar');
-    const preCount = document.getElementById('pre-count');
-    const preObj = { v: 0 };
+    /* 1. PRELOADER & HERO ENTRANCE */
+    const loaderFill = document.getElementById('loader-fill');
+    const loaderPct = document.getElementById('loader-pct');
+    const loaderObj = { v: 0 };
 
     gsap.timeline()
-      .to(preObj, {
+      .to(loaderObj, {
         v: 100,
-        duration: 1.2,
+        duration: 1.15,
         ease: 'power2.inOut',
         onUpdate: () => {
-          const p = Math.round(preObj.v);
-          preBar.style.width = p + '%';
-          preCount.textContent = String(p).padStart(2, '0') + '%';
+          const p = Math.round(loaderObj.v);
+          loaderFill.style.width = p + '%';
+          loaderPct.textContent = String(p).padStart(2, '0') + '%';
         }
       })
-      .to(preloader, {
+      .to('#loader', {
         yPercent: -100,
         duration: 0.85,
         ease: 'power4.inOut',
         onComplete: () => {
-          preloader.style.display = 'none';
-          initPageAnimations('home');
+          document.getElementById('loader').style.display = 'none';
+          playHeroIntro();
         }
       });
 
-    /* CUSTOM CURSOR & MAGNETIC BUTTONS */
-    const cursorDot = document.getElementById('cursor-dot');
-    const cursorRing = document.getElementById('cursor-ring');
+    function playHeroIntro() {
+      gsap.timeline()
+        .to('#hero-frame', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.15, ease: 'power4.out' })
+        .from('.hero-giant', { yPercent: 40, opacity: 0, duration: 1, ease: 'power4.out' }, '-=0.85')
+        .from('.hero-eyebrow', { y: 18, opacity: 0, duration: 0.65, ease: 'power3.out' }, '-=0.7')
+        .from('.hero-desc', { y: 20, opacity: 0, duration: 0.65, ease: 'power3.out' }, '-=0.5')
+        .from('.hero-seal', { scale: 0, rotate: -90, duration: 0.8, ease: 'back.out(1.7)' }, '-=0.5')
+        .from('.hero-bottom-strip .strip-cell', { y: 16, opacity: 0, stagger: 0.08, duration: 0.5 }, '-=0.4');
+    }
+
+    /* 2. CUSTOM CURSOR */
+    const cDot = document.getElementById('cursor-dot');
+    const cLabel = document.getElementById('cursor-label');
 
     if (window.matchMedia('(pointer: fine)').matches) {
-      let mx = 0, my = 0, rx = 0, ry = 0;
+      let mx = 0, my = 0, dx = 0, dy = 0;
       window.addEventListener('mousemove', (e) => {
         mx = e.clientX;
         my = e.clientY;
-        gsap.set(cursorDot, { x: mx, y: my });
+        gsap.set(cLabel, { x: mx, y: my });
       });
       gsap.ticker.add(() => {
-        rx += (mx - rx) * 0.16;
-        ry += (my - ry) * 0.16;
-        gsap.set(cursorRing, { x: rx, y: ry });
+        dx += (mx - dx) * 0.2;
+        dy += (my - dy) * 0.2;
+        gsap.set(cDot, { x: dx, y: dy });
       });
 
-      document.querySelectorAll('button, a, .dish-card, .menu-item, .swatch-card').forEach((el) => {
-        el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hover'));
-        el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hover'));
-      });
-
-      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
-        btn.addEventListener('mousemove', (e) => {
-          const rect = btn.getBoundingClientRect();
-          const x = e.clientX - rect.left - rect.width / 2;
-          const y = e.clientY - rect.top - rect.height / 2;
-          gsap.to(btn, { x: x * 0.22, y: y * 0.22, duration: 0.3, ease: 'power2.out' });
+      document.querySelectorAll('button, a, .swatch-tile, .dish-row, .h-panel').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cDot.classList.add('hover');
+          cLabel.classList.add('show');
         });
-        btn.addEventListener('mouseleave', () => {
-          gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, 0.4)' });
+        el.addEventListener('mouseleave', () => {
+          cDot.classList.remove('hover');
+          cLabel.classList.remove('show');
         });
       });
     }
 
-    /* MARQUEE LOOP */
-    const marqueeTrack = document.getElementById('marquee-track');
-    if (marqueeTrack) {
-      marqueeTrack.innerHTML += marqueeTrack.innerHTML;
-      gsap.to(marqueeTrack, {
-        xPercent: -50,
-        duration: 26,
-        ease: 'none',
-        repeat: -1
-      });
+    /* 3. LIVE MUMBAI CLOCK */
+    function updateClock() {
+      const el = document.getElementById('mumbai-clock');
+      if (!el) return;
+      const now = new Date();
+      const ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+      const t = ist.toTimeString().split(' ')[0];
+      el.textContent = `IST ${t}`;
     }
+    updateClock();
+    setInterval(updateClock, 1000);
 
-    /* HERO PARALLAX */
-    const heroImg = document.getElementById('hero-parallax-img');
-    if (heroImg) {
-      gsap.to(heroImg, {
-        yPercent: 12,
-        scale: 1.14,
+    /* 4. HERO PARALLAX */
+    gsap.to('#hero-parallax', {
+      yPercent: 12,
+      scale: 1.02,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+
+    /* 5. KINETIC TICKER LOOP */
+    const tickerTrack = document.getElementById('ticker-track');
+    tickerTrack.innerHTML += tickerTrack.innerHTML;
+    gsap.to(tickerTrack, {
+      xPercent: -50,
+      duration: 22,
+      ease: 'none',
+      repeat: -1
+    });
+
+    /* 6. PINNED HORIZONTAL SCROLL (Desktop GSAP ScrollTrigger) */
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 769px)', () => {
+      const track = document.getElementById('h-track');
+      const getScrollAmount = () => -(track.scrollWidth - window.innerWidth);
+
+      const tween = gsap.to(track, {
+        x: getScrollAmount,
         ease: 'none',
         scrollTrigger: {
-          trigger: '.hero-section',
+          trigger: '#folio',
           start: 'top top',
-          end: 'bottom top',
-          scrub: true
+          end: () => `+=${track.scrollWidth - window.innerWidth}`,
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true
         }
       });
-    }
+      return () => tween.kill();
+    });
 
-    /* COPY SWATCH HEX */
-    document.querySelectorAll('.swatch-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const hex = card.getAttribute('data-hex');
+    /* 7. COPY SWATCHES */
+    document.querySelectorAll('.swatch-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const hex = tile.getAttribute('data-copy');
         navigator.clipboard?.writeText(hex);
         showToast(`Copied ${hex}`);
       });
     });
 
-    /* TASTING TRAY & DISH MODAL */
-    let tastingTray = [];
-    try {
-      tastingTray = JSON.parse(localStorage.getItem('nekzad_tray_noir') || '[]');
-    } catch (e) {
-      tastingTray = [];
-    }
-
-    function updateTrayUI() {
-      const c1 = document.getElementById('tasting-count');
-      const c2 = document.getElementById('tasting-count-2');
-      if (c1) c1.textContent = tastingTray.length;
-      if (c2) c2.textContent = tastingTray.length;
-    }
-    updateTrayUI();
-
-    function addToTray(name, price, desc) {
-      tastingTray.push({ name, price, desc });
-      localStorage.setItem('nekzad_tray_noir', JSON.stringify(tastingTray));
-      updateTrayUI();
-      showToast(`Added ${name} to Tasting Selection`);
-    }
-
-    const dishModal = document.getElementById('dish-modal');
-    const modalTitle = document.getElementById('modal-dish-title');
-    const modalDesc = document.getElementById('modal-dish-desc');
-    const modalPrice = document.getElementById('modal-dish-price');
-    const modalAddBtn = document.getElementById('modal-add-btn');
-    let activeDish = null;
-
-    function openDishModal(name, price, desc) {
-      activeDish = { name, price: Number(price), desc };
-      modalTitle.textContent = name;
-      modalDesc.textContent = desc;
-      modalPrice.textContent = `₹ ${Number(price).toLocaleString('en-IN')}`;
-      dishModal.classList.add('open');
-    }
-
-    document.querySelectorAll('.dish-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        openDishModal(
-          card.getAttribute('data-open-dish'),
-          card.getAttribute('data-price'),
-          card.getAttribute('data-desc')
-        );
-      });
-    });
-
-    document.querySelectorAll('.menu-item').forEach((item) => {
-      item.addEventListener('click', () => {
-        openDishModal(
-          item.getAttribute('data-name'),
-          item.getAttribute('data-price'),
-          item.getAttribute('data-desc')
-        );
-      });
-    });
-
-    document.getElementById('dish-modal-close').addEventListener('click', () => dishModal.classList.remove('open'));
-    dishModal.addEventListener('click', (e) => {
-      if (e.target === dishModal) dishModal.classList.remove('open');
-    });
-
-    modalAddBtn.addEventListener('click', () => {
-      if (!activeDish) return;
-      addToTray(activeDish.name, activeDish.price, activeDish.desc);
-      dishModal.classList.remove('open');
-    });
-
-    /* VIEW TASTING TRAY MODAL */
-    const voucherModal = document.getElementById('voucher-modal');
-    const voucherTag = document.getElementById('voucher-tag');
-    const voucherTitle = document.getElementById('voucher-title');
-    const voucherBody = document.getElementById('voucher-body');
-
-    function openTastingReview() {
-      voucherTag.textContent = 'Live Tasting Tray';
-      voucherTitle.textContent = tastingTray.length
-        ? `${tastingTray.length} Selected Course${tastingTray.length > 1 ? 's' : ''}`
-        : 'Your Tasting Tray is Empty';
-
-      if (!tastingTray.length) {
-        voucherBody.innerHTML = `Explore <strong>La Carte</strong> and click any plate to curate your evening tasting menu before requesting a table.`;
-      } else {
-        const total = tastingTray.reduce((sum, item) => sum + item.price, 0);
-        voucherBody.innerHTML =
-          tastingTray.map((i) => `• ${i.name} — ₹${i.price.toLocaleString('en-IN')}`).join('<br>') +
-          `<hr style="border:none;border-top:1px solid var(--vermilion);margin:0.8rem 0;">` +
-          `<strong>Estimated Tariff: ₹${total.toLocaleString('en-IN')}</strong>`;
+    /* 8. LIVE THEME MORPH (STRICTLY 6 PALETTE COLORS) */
+    const themes = {
+      void: {
+        '--bg': '#010000',
+        '--bg-alt': '#192701',
+        '--surface': '#3E2C04',
+        '--ink': '#EDD8A0',
+        '--accent': '#CFCC61'
+      },
+      pine: {
+        '--bg': '#192701',
+        '--bg-alt': '#3C6202',
+        '--surface': '#3E2C04',
+        '--ink': '#EDD8A0',
+        '--accent': '#CFCC61'
+      },
+      umber: {
+        '--bg': '#3E2C04',
+        '--bg-alt': '#192701',
+        '--surface': '#010000',
+        '--ink': '#EDD8A0',
+        '--accent': '#CFCC61'
+      },
+      cream: {
+        '--bg': '#EDD8A0',
+        '--bg-alt': '#CFCC61',
+        '--surface': '#3C6202',
+        '--ink': '#010000',
+        '--accent': '#192701'
       }
-      voucherModal.classList.add('open');
-    }
+    };
 
-    document.getElementById('open-tasting-btn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (tastingTray.length > 0) {
-        openTastingReview();
-      } else {
-        navigateTo('menu');
-      }
-    });
-
-    document.getElementById('view-selection-btn').addEventListener('click', openTastingReview);
-    document.getElementById('voucher-modal-close').addEventListener('click', () => voucherModal.classList.remove('open'));
-    document.getElementById('voucher-ok-btn').addEventListener('click', () => voucherModal.classList.remove('open'));
-    voucherModal.addEventListener('click', (e) => {
-      if (e.target === voucherModal) voucherModal.classList.remove('open');
-    });
-
-    /* MULTI-PAGE SPA ROUTER */
-    const navLinks = document.querySelectorAll('.nav-link');
-    const mobileDrawer = document.getElementById('mobile-drawer');
-
-    function initPageAnimations(pageId) {
-      const activePage = document.getElementById('page-' + pageId);
-      if (!activePage) return;
-
-      ScrollTrigger.getAll().forEach((st) => st.kill());
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-
-      if (pageId === 'home') {
-        gsap.timeline()
-          .fromTo('.hero-kicker', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' })
-          .fromTo('.hero-title', { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, '-=0.4')
-          .fromTo('.hero-subline', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }, '-=0.5')
-          .fromTo('.hero-meta-card', { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.8, ease: 'power3.out' }, '-=0.55');
-
-        gsap.utils.toArray('#page-home .reveal-up').forEach((el) => {
-          gsap.fromTo(el,
-            { y: 42, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 84%' } }
-          );
-        });
-
-        document.querySelectorAll('#page-home .reveal-stagger').forEach((group) => {
-          gsap.fromTo(group.children,
-            { y: 36, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.72, stagger: 0.11, ease: 'power3.out', scrollTrigger: { trigger: group, start: 'top 82%' } }
-          );
-        });
-      } else {
-        const banner = activePage.querySelector('.page-hero-banner');
-        if (banner) {
-          gsap.fromTo(banner.children,
-            { y: 32, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out' }
-          );
-        }
-        activePage.querySelectorAll('.menu-list, .timeline-grid, .reserve-layout').forEach((group) => {
-          gsap.fromTo(group.children,
-            { y: 28, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.62, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: group, start: 'top 85%' } }
-          );
-        });
-      }
-    }
-
-    function navigateTo(pageId) {
-      const current = document.querySelector('.page-view.active');
-      const target = document.getElementById('page-' + pageId);
-      if (!target) return;
-
-      mobileDrawer.classList.remove('open');
-      navLinks.forEach((b) => b.classList.toggle('active', b.getAttribute('data-nav') === pageId));
-
-      if (current && current.id === 'page-' + pageId) {
-        gsap.to(window, { scrollTo: 0, duration: 0.6, ease: 'power2.inOut' });
-        return;
-      }
-
-      if (current) {
-        gsap.to(current, {
-          opacity: 0,
-          y: 16,
-          duration: 0.28,
-          ease: 'power2.in',
-          onComplete: () => {
-            current.classList.remove('active');
-            target.classList.add('active');
-            window.scrollTo(0, 0);
-            gsap.fromTo(target, { opacity: 0, y: 18 }, {
-              opacity: 1,
-              y: 0,
-              duration: 0.5,
-              ease: 'power3.out',
-              onComplete: () => initPageAnimations(pageId)
+    document.querySelectorAll('.theme-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const vars = themes[btn.getAttribute('data-theme')];
+        gsap.to(document.documentElement, {
+          duration: 0.6,
+          ease: 'power2.out',
+          onStart: () => {
+            Object.entries(vars).forEach(([k, v]) => {
+              document.documentElement.style.setProperty(k, v);
             });
           }
         });
-      }
-    }
-
-    document.querySelectorAll('[data-nav]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        if (btn.id === 'open-tasting-btn' && tastingTray.length > 0) return;
-        e.preventDefault();
-        navigateTo(btn.getAttribute('data-nav'));
+        showToast(`Theme: ${btn.textContent}`);
       });
     });
 
-    document.getElementById('mobile-toggle').addEventListener('click', () => {
-      mobileDrawer.classList.toggle('open');
+    /* 9. TASTING TRAY & LA CARTE INSPECTOR */
+    let tray = [];
+    try { tray = JSON.parse(localStorage.getItem('nekzad_pistachio_tray') || '[]'); } catch (e) { tray = []; }
+
+    function updateTrayBadge() {
+      document.getElementById('tray-count').textContent = tray.length;
+    }
+    updateTrayBadge();
+
+    function addToTray(name, price, desc) {
+      tray.push({ name, price: Number(price), desc });
+      localStorage.setItem('nekzad_pistachio_tray', JSON.stringify(tray));
+      updateTrayBadge();
+      showToast(`Added ${name} to Tray`);
+      gsap.fromTo('.tray-badge', { scale: 1.7 }, { scale: 1, duration: 0.45, ease: 'back.out(2)' });
+    }
+
+    document.querySelectorAll('.h-add-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        addToTray(btn.dataset.addName, btn.dataset.addPrice, btn.dataset.addDesc);
+      });
     });
 
-    /* MENU FILTER */
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.getAttribute('data-filter');
+    let currentDish = {
+      name: 'Truffled Mushroom Velouté',
+      price: 780,
+      desc: 'Forest chanterelles, roasted chestnut cream, chive oil, sourdough brioche soldiers.'
+    };
 
-        document.querySelectorAll('.menu-item').forEach((item) => {
-          const match = filter === 'all' || item.getAttribute('data-category') === filter;
-          if (match) {
-            item.style.display = 'flex';
-            gsap.fromTo(item, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' });
+    const dishRows = document.querySelectorAll('.dish-row');
+    dishRows.forEach((row) => {
+      row.addEventListener('click', () => {
+        dishRows.forEach((r) => r.classList.remove('active'));
+        row.classList.add('active');
+        currentDish = {
+          name: row.dataset.name,
+          price: Number(row.dataset.price),
+          desc: row.dataset.desc
+        };
+        document.getElementById('insp-title').textContent = currentDish.name;
+        document.getElementById('insp-desc').textContent = currentDish.desc;
+        document.getElementById('insp-price').textContent = `₹ ${currentDish.price.toLocaleString('en-IN')}`;
+        gsap.fromTo('#inspector-card', { borderColor: '#EDD8A0' }, { borderColor: '#CFCC61', duration: 0.45 });
+      });
+    });
+
+    document.getElementById('insp-add-btn').addEventListener('click', () => {
+      addToTray(currentDish.name, currentDish.price, currentDish.desc);
+    });
+
+    /* Menu Category Filter */
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        dishRows.forEach((row) => {
+          const ok = f === 'all' || row.dataset.cat === f;
+          if (ok) {
+            row.style.display = 'grid';
+            gsap.fromTo(row, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35 });
           } else {
-            item.style.display = 'none';
+            row.style.display = 'none';
           }
         });
       });
     });
 
-    /* RESERVATION ENGINE & VOUCHER */
-    let chosenSalon = 'Main Salon';
-    document.querySelectorAll('.salon-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.salon-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        chosenSalon = btn.getAttribute('data-salon');
-      });
-    });
+    /* 10. TRAY & RESERVATION VOUCHER MODAL */
+    const modal = document.getElementById('tray-modal');
+    const modalTag = document.getElementById('modal-tag');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
 
-    const resForm = document.getElementById('reservation-form');
-    resForm.addEventListener('submit', (e) => {
+    function openTrayModal() {
+      modalTag.textContent = 'LIVE TASTING TRAY';
+      modalTitle.textContent = tray.length ? `${tray.length} Curated Course${tray.length > 1 ? 's' : ''}` : 'Tasting Tray is Empty';
+      if (!tray.length) {
+        modalBody.innerHTML = 'Click any plate on the Horizontal Folio or La Carte to add it to your evening tasting selection.';
+      } else {
+        const total = tray.reduce((s, i) => s + i.price, 0);
+        modalBody.innerHTML = tray.map((i) => `• ${i.name} — ₹${i.price.toLocaleString('en-IN')}`).join('<br>') +
+          `<hr style="border:none;border-top:1px dashed var(--pistachio);margin:0.8rem 0;">` +
+          `<strong>Estimated Tariff: ₹${total.toLocaleString('en-IN')}</strong>`;
+      }
+      modal.classList.add('open');
+    }
+
+    document.getElementById('open-tray-btn').addEventListener('click', openTrayModal);
+    document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('modal-ok').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    /* Reservation Form */
+    document.getElementById('res-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('res-name').value.trim();
-      const phone = document.getElementById('res-phone').value.trim();
-      const date = document.getElementById('res-date').value;
-      const time = document.getElementById('res-time').value;
-      const guests = document.getElementById('res-guests').value;
-      const occasion = document.getElementById('res-occasion').value.trim() || 'Dinner Service';
-      const notes = document.getElementById('res-notes').value.trim();
-
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const date = document.getElementById('f-date').value;
+      const time = document.getElementById('f-time').value;
+      const guests = document.getElementById('f-guests').value;
+      const salon = document.getElementById('f-salon').value;
+      const notes = document.getElementById('f-notes').value.trim();
       const code = 'NKZ-1968-' + Math.floor(1000 + Math.random() * 9000);
-      const trayNote = tastingTray.length
-        ? `<br><strong>Tasting Pre-Selection:</strong> ${tastingTray.map((i) => i.name).join(', ')}`
-        : '';
 
-      voucherTag.textContent = 'Réservation Voucher · Neo-Noir Folio';
-      voucherTitle.textContent = `Merci, ${name}`;
-      voucherBody.innerHTML = `
-        <strong>Reference:</strong> ${code}<br>
-        <strong>Salon:</strong> ${chosenSalon}<br>
+      modalTag.textContent = 'RÉSERVATION VOUCHER · 1968';
+      modalTitle.textContent = `Merci, ${name}`;
+      modalBody.innerHTML = `
+        <strong>Voucher Code:</strong> ${code}<br>
+        <strong>Salon:</strong> ${salon}<br>
         <strong>Date & Time:</strong> ${date} at ${time}<br>
-        <strong>Party Size:</strong> ${guests} Guests · ${occasion}<br>
+        <strong>Party Size:</strong> ${guests} Guests<br>
         <strong>Telephone:</strong> ${phone}<br>
         <strong>Address:</strong> 185/187 Bariya Building, P.B. Marg, Mumbai - 400005
-        ${trayNote}
+        ${tray.length ? `<br><strong>Tasting Pre-Selection:</strong> ${tray.map(i => i.name).join(', ')}` : ''}
         ${notes ? `<br><strong>Notes:</strong> ${notes}` : ''}
       `;
-      voucherModal.classList.add('open');
-      showToast(`Reservation ${code} Generated`);
-      resForm.reset();
+      modal.classList.add('open');
+      showToast(`Voucher ${code} Created`);
+      e.target.reset();
     });
   </script>
 </body>
