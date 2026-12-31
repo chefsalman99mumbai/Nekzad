@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nekzad Restaurant — Est. 1968 · 185/187 Bariya Building, P.B. Marg, Mumbai - 400005</title>
-  <meta name="description" content="Nekzad Restaurant (Est. 1968) — 185/187 Bariya Building, P.B. Marg, Mumbai - 400005. An Old-Master European villa dining salon in Vintage Gold, Splendour & Pride, Blue Highlight, Viola Black, and Meški Black." />
+  <title>Nekzad Restaurant — Est. 1968 · Neo-Noir European Salon · Mumbai</title>
+  <meta name="description" content="Nekzad Restaurant (Est. 1968) — 185/187 Bariya Building, P.B. Marg, Mumbai - 400005. Avant-garde European dining salon in #0A0C12, #023661, #3F3A42, #76828E & #DB5227." />
 
-  <!-- Google Fonts: Renaissance / European Villa Editorial Pairing -->
+  <!-- Google Fonts: Editorial Didone + Modern Neo-Noir Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- GSAP Core + Plugins -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -18,45 +18,34 @@
 
   <style>
     /* ==========================================
-       EXACT 5-COLOR ROYAL PALETTE TOKENS
-       1. Vintage Gold:       #B79F78 (184, 160, 121)
-       2. Splendour & Pride:  #5D6FA2 (93, 113, 163)
-       3. Blue Highlight:     #334B8F (51, 74, 143)
-       4. Viola Black:        #322B43 (50, 42, 66)
-       5. Meški Black:        #1A071D (25, 7, 28)
+       STRICT 5-COLOR NEO-NOIR PALETTE
+       1. #0A0C12 (10, 12, 18)  — Obsidian
+       2. #023661 (2, 54, 97)   — Sapphire
+       3. #3F3A42 (63, 58, 66)  — Velvet Slate
+       4. #76828E (118, 130, 142) — Steel Pewter
+       5. #DB5227 (219, 82, 39) — Vermilion Lens
        ========================================== */
     :root {
-      --vintage-gold: #B79F78;
-      --splendour: #5D6FA2;
-      --blue-highlight: #334B8F;
-      --viola-black: #322B43;
-      --meski-black: #1A071D;
+      --obsidian: #0A0C12;
+      --sapphire: #023661;
+      --slate: #3F3A42;
+      --pewter: #76828E;
+      --vermilion: #DB5227;
 
-      --gold-rgb: 184, 160, 121;
-      --splendour-rgb: 93, 113, 163;
-      --blue-rgb: 51, 74, 143;
-      --viola-rgb: 50, 42, 66;
-      --meski-rgb: 25, 7, 28;
-
-      /* Active Colorway Variables (dynamically cycled among the 5 colors) */
-      --bg: var(--meski-black);
-      --surface: var(--viola-black);
-      --surface-2: var(--blue-highlight);
-      --accent: var(--vintage-gold);
-      --secondary: var(--splendour);
-      --ink: var(--vintage-gold);
-
-      /* Derived exact RGBA hairlines */
-      --hairline: rgba(var(--gold-rgb), 0.24);
-      --hairline-soft: rgba(var(--splendour-rgb), 0.28);
+      --obsidian-rgb: 10, 12, 18;
+      --sapphire-rgb: 2, 54, 97;
+      --slate-rgb: 63, 58, 66;
+      --pewter-rgb: 118, 130, 142;
+      --vermilion-rgb: 219, 82, 39;
 
       --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
-      --font-roman: 'Cinzel', Georgia, serif;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
 
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --nav-h: 82px;
+      --hairline: rgba(var(--pewter-rgb), 0.22);
+      --hairline-strong: rgba(var(--pewter-rgb), 0.45);
     }
 
     * {
@@ -66,41 +55,38 @@
     }
 
     html {
-      background-color: var(--bg);
-      color: var(--ink);
+      background-color: var(--obsidian);
+      color: var(--pewter);
       font-size: 16px;
       scroll-behavior: auto;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.5s var(--ease);
     }
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg);
-      color: var(--ink);
+      background-color: var(--obsidian);
+      color: var(--pewter);
       overflow-x: hidden;
       line-height: 1.6;
-      transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
     }
 
     ::selection {
-      background: var(--vintage-gold);
-      color: var(--meski-black);
+      background: var(--vermilion);
+      color: var(--obsidian);
     }
 
     ::-webkit-scrollbar {
       width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: var(--meski-black);
+      background: var(--obsidian);
     }
     ::-webkit-scrollbar-thumb {
-      background: var(--vintage-gold);
+      background: var(--sapphire);
       border-radius: 3px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: var(--splendour);
+      background: var(--vermilion);
     }
 
     button, input, select, textarea {
@@ -122,13 +108,13 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: var(--meski-black);
+      background: var(--obsidian);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 2.5rem;
-      color: var(--vintage-gold);
-      border: 1px solid rgba(var(--gold-rgb), 0.3);
+      color: var(--vermilion);
+      border: 1px solid rgba(var(--vermilion-rgb), 0.3);
     }
 
     .pre-top,
@@ -138,7 +124,7 @@
       font-size: 0.7rem;
       letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--splendour);
+      color: var(--pewter);
     }
 
     .pre-center {
@@ -149,30 +135,29 @@
     }
 
     .pre-title {
-      font-family: var(--font-roman);
-      font-size: clamp(2.1rem, 6vw, 4.4rem);
-      font-weight: 500;
-      letter-spacing: 0.22em;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 4.6rem);
+      font-weight: 400;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--vintage-gold);
-      text-shadow: 0 0 35px rgba(var(--gold-rgb), 0.35);
+      color: var(--vermilion);
     }
 
     .pre-bar-wrap {
       width: min(320px, 72vw);
       height: 1px;
-      background: rgba(var(--splendour-rgb), 0.35);
+      background: var(--slate);
       overflow: hidden;
     }
 
     #pre-bar {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, var(--blue-highlight), var(--splendour), var(--vintage-gold));
+      background: var(--vermilion);
     }
 
     /* ==========================================
-       CUSTOM CURSOR (Desktop)
+       CUSTOM CURSOR
        ========================================== */
     .cursor-dot,
     .cursor-ring {
@@ -193,21 +178,21 @@
     .cursor-dot {
       width: 6px;
       height: 6px;
-      background: var(--vintage-gold);
+      background: var(--vermilion);
     }
 
     .cursor-ring {
       width: 40px;
       height: 40px;
-      border: 1px solid rgba(var(--gold-rgb), 0.55);
+      border: 1px solid var(--vermilion);
       transition: width 0.3s var(--ease), height 0.3s var(--ease), background-color 0.3s;
     }
 
     .cursor-ring.is-hover {
-      width: 68px;
-      height: 68px;
-      background: rgba(var(--splendour-rgb), 0.18);
-      border-color: var(--vintage-gold);
+      width: 70px;
+      height: 70px;
+      background: rgba(var(--vermilion-rgb), 0.16);
+      border-color: var(--vermilion);
     }
 
     /* ==========================================
@@ -224,31 +209,29 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 clamp(1.25rem, 4vw, 3.5rem);
-      background: rgba(var(--meski-rgb), 0.9);
+      background: rgba(var(--obsidian-rgb), 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(var(--gold-rgb), 0.28);
-      box-shadow: 0 12px 36px rgba(var(--meski-rgb), 0.75);
+      border-bottom: 1px solid rgba(var(--vermilion-rgb), 0.28);
+      box-shadow: 0 10px 35px rgba(var(--obsidian-rgb), 0.8);
     }
 
-    /* Brand Logo - Royal Frame, Never Crops or Distorts */
+    /* Brand Logo - Optical Frame, Never Crops */
     .brand-link {
       display: inline-flex;
       align-items: center;
       text-decoration: none;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
       height: 48px;
       max-width: 220px;
       padding: 0.25rem 0.85rem;
-      border: 1px solid rgba(var(--gold-rgb), 0.45);
-      background: linear-gradient(135deg, rgba(var(--viola-rgb), 0.75), rgba(var(--meski-rgb), 0.9));
-      position: relative;
-      transition: border-color 0.3s, transform 0.3s;
+      border: 1px solid var(--slate);
+      background: linear-gradient(135deg, rgba(var(--sapphire-rgb), 0.55), rgba(var(--obsidian-rgb), 0.9));
+      transition: border-color 0.3s;
     }
 
     .brand-link:hover {
-      border-color: var(--vintage-gold);
-      transform: translateY(-1px);
+      border-color: var(--vermilion);
     }
 
     .logo-frame {
@@ -267,7 +250,7 @@
       object-fit: contain;
       object-position: left center;
       display: block;
-      filter: url(#nekzad-royal-duotone);
+      filter: url(#nekzad-noir-filter);
     }
 
     .logo-fallback {
@@ -284,15 +267,16 @@
     }
 
     .logo-monogram {
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--vintage-gold);
-      background: var(--viola-black);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      color: var(--obsidian);
       display: grid;
       place-items: center;
-      font-family: var(--font-roman);
+      font-family: var(--font-display);
+      font-weight: 600;
       font-size: 0.95rem;
-      color: var(--vintage-gold);
     }
 
     .logo-wordmark {
@@ -302,18 +286,18 @@
     }
 
     .logo-wordmark strong {
-      font-family: var(--font-roman);
-      font-size: 1.02rem;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
       letter-spacing: 0.22em;
-      font-weight: 500;
+      font-weight: 400;
       text-transform: uppercase;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
     }
 
     .logo-wordmark span {
       font-size: 0.5rem;
       letter-spacing: 0.26em;
-      color: var(--splendour);
+      color: var(--pewter);
       margin-top: 4px;
       text-transform: uppercase;
     }
@@ -329,7 +313,7 @@
     .nav-link {
       background: none;
       border: none;
-      color: var(--splendour);
+      color: var(--pewter);
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.22em;
@@ -346,14 +330,14 @@
       bottom: 0;
       left: 0;
       width: 0%;
-      height: 1px;
-      background: var(--vintage-gold);
+      height: 2px;
+      background: var(--vermilion);
       transition: width 0.35s var(--ease);
     }
 
     .nav-link:hover,
     .nav-link.active {
-      color: var(--vintage-gold);
+      color: var(--vermilion);
     }
 
     .nav-link.active::after,
@@ -367,48 +351,15 @@
       gap: 0.75rem;
     }
 
-    /* Colorway Cycler Pill */
-    .colorway-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 0.85rem;
-      border: 1px solid rgba(var(--splendour-rgb), 0.5);
-      background: rgba(var(--viola-rgb), 0.55);
-      color: var(--vintage-gold);
-      font-size: 0.65rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: border-color 0.25s, background 0.25s;
-    }
-
-    .colorway-btn:hover {
-      border-color: var(--vintage-gold);
-      background: rgba(var(--blue-rgb), 0.45);
-    }
-
-    .colorway-dots {
-      display: inline-flex;
-      gap: 3px;
-    }
-
-    .colorway-dots i {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: block;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
       padding: 0.75rem 1.35rem;
-      border: 1px solid var(--vintage-gold);
+      border: 1px solid var(--vermilion);
       background: transparent;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
       font-size: 0.68rem;
       font-weight: 500;
       letter-spacing: 0.22em;
@@ -424,7 +375,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: var(--vintage-gold);
+      background: var(--vermilion);
       transform: scaleX(0);
       transform-origin: right;
       transition: transform 0.45s var(--ease);
@@ -432,7 +383,7 @@
     }
 
     .btn:hover {
-      color: var(--meski-black);
+      color: var(--obsidian);
     }
 
     .btn:hover::before {
@@ -446,16 +397,16 @@
     }
 
     .btn.solid {
-      background: var(--vintage-gold);
-      color: var(--meski-black);
+      background: var(--vermilion);
+      color: var(--obsidian);
     }
 
     .btn.solid::before {
-      background: var(--splendour);
+      background: var(--pewter);
     }
 
     .btn.solid:hover {
-      color: var(--meski-black);
+      color: var(--obsidian);
     }
 
     .selection-pill {
@@ -463,19 +414,19 @@
       align-items: center;
       gap: 0.45rem;
       padding: 0.55rem 0.9rem;
-      border: 1px solid var(--splendour);
-      background: rgba(var(--blue-rgb), 0.3);
-      color: var(--vintage-gold);
+      border: 1px solid var(--slate);
+      background: rgba(var(--sapphire-rgb), 0.45);
+      color: var(--pewter);
       font-size: 0.68rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s, border-color 0.25s;
+      transition: border-color 0.25s, color 0.25s;
     }
 
     .selection-pill:hover {
-      background: rgba(var(--blue-rgb), 0.65);
-      border-color: var(--vintage-gold);
+      border-color: var(--vermilion);
+      color: var(--vermilion);
     }
 
     .selection-count {
@@ -483,8 +434,8 @@
       place-items: center;
       width: 18px;
       height: 18px;
-      background: var(--vintage-gold);
-      color: var(--meski-black);
+      background: var(--vermilion);
+      color: var(--obsidian);
       font-weight: 600;
       font-size: 0.68rem;
       border-radius: 50%;
@@ -495,9 +446,8 @@
       display: none;
       width: 42px;
       height: 42px;
-      background: var(--viola-black);
-      border: 1px solid var(--vintage-gold);
-      color: var(--vintage-gold);
+      background: var(--slate);
+      border: 1px solid var(--vermilion);
       align-items: center;
       justify-content: center;
       flex-direction: column;
@@ -508,8 +458,7 @@
     .mobile-toggle span {
       width: 18px;
       height: 1px;
-      background: var(--vintage-gold);
-      transition: transform 0.3s, opacity 0.3s;
+      background: var(--vermilion);
     }
 
     /* ==========================================
@@ -519,14 +468,14 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: linear-gradient(180deg, var(--meski-black) 0%, var(--viola-black) 60%, var(--blue-highlight) 100%);
+      background: linear-gradient(180deg, var(--obsidian) 0%, var(--sapphire) 100%);
       padding: calc(var(--nav-h) + 2rem) 2rem 2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transform: translateY(-100%);
       transition: transform 0.55s var(--ease);
-      border-bottom: 1px solid var(--vintage-gold);
+      border-bottom: 2px solid var(--vermilion);
     }
 
     .mobile-drawer.open {
@@ -544,14 +493,14 @@
       width: 100%;
       background: none;
       border: none;
-      border-bottom: 1px solid rgba(var(--gold-rgb), 0.28);
+      border-bottom: 1px solid var(--slate);
       padding-bottom: 0.75rem;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       font-family: var(--font-display);
       font-size: 2rem;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
       cursor: pointer;
       text-align: left;
     }
@@ -560,7 +509,7 @@
       font-family: var(--font-sans);
       font-size: 0.7rem;
       letter-spacing: 0.2em;
-      color: var(--splendour);
+      color: var(--pewter);
     }
 
     /* ==========================================
@@ -582,7 +531,7 @@
     }
 
     /* ==========================================
-       PAGE 1: HOME / OLD-MASTER HERO
+       PAGE 1: HOME / NEO-NOIR EDITORIAL HERO
        ========================================== */
     .hero-section {
       position: relative;
@@ -592,7 +541,7 @@
       padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
       overflow: hidden;
       border-bottom: 1px solid var(--hairline);
-      background: var(--meski-black);
+      background: var(--sapphire);
     }
 
     .hero-bg-wrap {
@@ -600,7 +549,7 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, var(--blue-highlight) 0%, var(--viola-black) 48%, var(--meski-black) 100%);
+      background: linear-gradient(135deg, var(--sapphire) 0%, var(--obsidian) 70%);
     }
 
     .hero-bg-img {
@@ -608,10 +557,10 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: url(#nekzad-royal-duotone) contrast(1.1);
+      filter: url(#nekzad-noir-filter) contrast(1.1);
       transform: scale(1.08);
       will-change: transform;
-      opacity: 0.72;
+      opacity: 0.75;
     }
 
     .hero-bg-wrap::after {
@@ -620,18 +569,10 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(var(--meski-rgb), 0.45) 0%,
-        rgba(var(--viola-rgb), 0.55) 48%,
-        rgba(var(--meski-rgb), 0.96) 100%
+        rgba(var(--obsidian-rgb), 0.38) 0%,
+        rgba(var(--sapphire-rgb), 0.45) 48%,
+        rgba(var(--obsidian-rgb), 0.96) 100%
       );
-    }
-
-    .hero-frame {
-      position: absolute;
-      inset: 1.25rem;
-      border: 1px solid rgba(var(--gold-rgb), 0.32);
-      pointer-events: none;
-      z-index: 1;
     }
 
     .hero-folio {
@@ -643,8 +584,7 @@
       font-size: 0.65rem;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--vintage-gold);
-      opacity: 0.85;
+      color: var(--vermilion);
     }
 
     .hero-content {
@@ -663,19 +603,18 @@
       display: inline-flex;
       align-items: center;
       gap: 0.9rem;
-      font-family: var(--font-roman);
       font-size: 0.72rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
       margin-bottom: 1.2rem;
     }
 
     .hero-kicker::before {
       content: '';
       width: 42px;
-      height: 1px;
-      background: var(--vintage-gold);
+      height: 2px;
+      background: var(--vermilion);
     }
 
     .hero-title {
@@ -684,45 +623,44 @@
       font-size: clamp(2.85rem, 7.8vw, 7.4rem);
       line-height: 0.95;
       letter-spacing: -0.01em;
-      color: var(--vintage-gold);
+      color: var(--pewter);
       max-width: 12ch;
       margin-bottom: 1.4rem;
-      text-shadow: 0 14px 40px rgba(var(--meski-rgb), 0.85);
     }
 
     .hero-title em {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 300;
-      color: var(--splendour);
+      color: var(--vermilion);
     }
 
     .hero-subline {
       max-width: 48ch;
       font-family: var(--font-serif);
-      font-size: clamp(1.1rem, 1.45vw, 1.32rem);
+      font-size: clamp(1.1rem, 1.45vw, 1.3rem);
       font-weight: 300;
-      color: var(--vintage-gold);
+      color: var(--pewter);
       opacity: 0.92;
       line-height: 1.72;
     }
 
     .hero-meta-card {
-      background: rgba(var(--viola-rgb), 0.82);
-      border: 1px solid var(--vintage-gold);
+      background: rgba(var(--obsidian-rgb), 0.86);
+      border: 1px solid var(--vermilion);
       backdrop-filter: blur(12px);
       padding: 1.5rem 1.75rem;
       display: flex;
       flex-direction: column;
       gap: 0.95rem;
-      box-shadow: 0 20px 50px rgba(var(--meski-rgb), 0.75);
+      box-shadow: 0 22px 50px rgba(var(--obsidian-rgb), 0.8);
     }
 
     .meta-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      border-bottom: 1px solid rgba(var(--splendour-rgb), 0.35);
+      border-bottom: 1px solid var(--slate);
       padding-bottom: 0.65rem;
       font-size: 0.72rem;
       letter-spacing: 0.15em;
@@ -735,23 +673,23 @@
     }
 
     .meta-label {
-      color: var(--splendour);
+      color: var(--pewter);
     }
 
     .meta-val {
-      color: var(--vintage-gold);
+      color: var(--vermilion);
       font-weight: 500;
       text-align: right;
     }
 
     /* Marquee Strip */
     .marquee-strip {
-      background: linear-gradient(90deg, var(--blue-highlight), var(--splendour), var(--blue-highlight));
-      color: var(--meski-black);
+      background: var(--vermilion);
+      color: var(--obsidian);
       padding: 0.85rem 0;
       overflow: hidden;
       white-space: nowrap;
-      border-bottom: 1px solid var(--vintage-gold);
+      border-bottom: 1px solid var(--obsidian);
     }
 
     .marquee-track {
@@ -761,24 +699,24 @@
     }
 
     .marquee-item {
-      font-family: var(--font-roman);
-      font-size: 0.78rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
       font-weight: 500;
       letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--meski-black);
+      color: var(--obsidian);
       display: inline-flex;
       align-items: center;
       gap: 3.5rem;
     }
 
     .marquee-item::after {
-      content: '◆';
-      font-size: 0.6rem;
+      content: '●';
+      font-size: 0.55rem;
     }
 
     /* ==========================================
-       EDITORIAL SECTION & 5-COLOR ROYAL STACK
+       EDITORIAL SECTION & 5-COLOR SWATCH STACK
        ========================================== */
     .editorial-section {
       padding: clamp(4rem, 8.5vw, 8rem) clamp(1.25rem, 4vw, 3.5rem);
@@ -798,11 +736,10 @@
     }
 
     .section-tag {
-      font-family: var(--font-roman);
       font-size: 0.68rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--splendour);
+      color: var(--vermilion);
       margin-bottom: 1.1rem;
       display: block;
     }
@@ -812,14 +749,14 @@
       font-size: clamp(2rem, 4.1vw, 3.5rem);
       font-weight: 400;
       line-height: 1.12;
-      color: var(--vintage-gold);
+      color: var(--pewter);
       margin-bottom: 1.4rem;
     }
 
     .editorial-heading em {
       font-family: var(--font-serif);
       font-style: italic;
-      color: var(--splendour);
+      color: var(--vermilion);
     }
 
     .editorial-body p {
@@ -827,8 +764,8 @@
       font-size: clamp(1.08rem, 1.45vw, 1.28rem);
       font-weight: 300;
       line-height: 1.8;
-      color: var(--vintage-gold);
-      opacity: 0.9;
+      color: var(--pewter);
+      opacity: 0.92;
       margin-bottom: 1.2rem;
     }
 
@@ -839,65 +776,54 @@
       line-height: 0.78;
       padding-right: 0.65rem;
       padding-top: 0.18rem;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
     }
 
-    /* 5-Swatch Royal Stack matching the uploaded image layout */
-    .royal-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
+    /* Vertical Swatch Stack matching reference image */
+    .noir-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
       padding: 1.25rem;
-      border: 1px solid var(--hairline);
-      background: rgba(var(--viola-rgb), 0.48);
-      box-shadow: 0 24px 60px rgba(var(--meski-rgb), 0.7);
+      background: var(--sapphire);
+      border: 1px solid var(--slate);
+      box-shadow: 0 24px 60px rgba(var(--obsidian-rgb), 0.75);
     }
 
     .swatch-card {
-      padding: 1.15rem 1.4rem;
+      padding: 1.2rem 1.5rem;
       cursor: pointer;
-      position: relative;
-      border: 1px solid rgba(var(--gold-rgb), 0.22);
-      transition: transform 0.38s var(--ease), border-color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(var(--pewter-rgb), 0.25);
+      transition: transform 0.35s var(--ease), border-color 0.3s;
     }
 
     .swatch-card:hover {
       transform: translateX(10px);
-      border-color: var(--vintage-gold);
+      border-color: var(--vermilion);
     }
 
-    .swatch-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2vw, 1.65rem);
-      font-weight: 500;
-      line-height: 1.15;
-      margin-bottom: 0.65rem;
-    }
-
-    .swatch-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
+    .swatch-hex {
       font-family: var(--font-sans);
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      line-height: 1.45;
-      opacity: 0.92;
+      font-size: 1rem;
+      letter-spacing: 0.22em;
+      font-weight: 500;
     }
 
-    .swatch-meta-grid small {
-      display: block;
-      font-size: 0.56rem;
-      letter-spacing: 0.16em;
+    .swatch-name {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     /* ==========================================
        SIGNATURES & DISH CARDS
        ========================================== */
     .signatures-section {
-      background: linear-gradient(180deg, var(--viola-black) 0%, var(--meski-black) 100%);
+      background: linear-gradient(180deg, var(--sapphire) 0%, var(--obsidian) 100%);
       border-top: 1px solid var(--hairline);
       border-bottom: 1px solid var(--hairline);
       padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 3.5rem);
@@ -919,8 +845,8 @@
     }
 
     .dish-card {
-      background: linear-gradient(155deg, rgba(var(--blue-rgb), 0.36), rgba(var(--viola-rgb), 0.85));
-      border: 1px solid rgba(var(--gold-rgb), 0.32);
+      background: var(--slate);
+      border: 1px solid var(--pewter);
       padding: 2rem 1.75rem;
       display: flex;
       flex-direction: column;
@@ -932,15 +858,14 @@
 
     .dish-card:hover {
       transform: translateY(-8px);
-      border-color: var(--vintage-gold);
-      background: linear-gradient(155deg, rgba(var(--blue-rgb), 0.55), rgba(var(--viola-rgb), 0.95));
+      border-color: var(--vermilion);
+      background: linear-gradient(155deg, var(--slate), var(--sapphire));
     }
 
     .dish-number {
-      font-family: var(--font-roman);
       font-size: 0.68rem;
       letter-spacing: 0.25em;
-      color: var(--splendour);
+      color: var(--vermilion);
       margin-bottom: 1.1rem;
       display: block;
     }
@@ -949,14 +874,15 @@
       font-family: var(--font-display);
       font-size: 1.5rem;
       font-weight: 400;
-      color: var(--vintage-gold);
+      color: var(--pewter);
       margin-bottom: 0.75rem;
     }
 
     .dish-desc {
       font-family: var(--font-serif);
       font-size: 1.06rem;
-      color: var(--splendour);
+      color: var(--pewter);
+      opacity: 0.85;
       line-height: 1.62;
       margin-bottom: 1.4rem;
     }
@@ -965,11 +891,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid rgba(var(--gold-rgb), 0.25);
+      border-top: 1px solid rgba(var(--pewter-rgb), 0.3);
       padding-top: 1rem;
       font-size: 0.78rem;
       letter-spacing: 0.15em;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
     }
 
     /* ==========================================
@@ -978,7 +904,7 @@
     .page-hero-banner {
       padding: clamp(3.2rem, 6.5vw, 5.8rem) clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
       border-bottom: 1px solid var(--hairline);
-      background: linear-gradient(180deg, var(--blue-highlight) 0%, var(--viola-black) 55%, var(--meski-black) 100%);
+      background: linear-gradient(180deg, var(--sapphire) 0%, var(--obsidian) 100%);
     }
 
     /* ==========================================
@@ -1000,22 +926,22 @@
     }
 
     .filter-btn {
-      background: var(--viola-black);
-      border: 1px solid var(--splendour);
-      color: var(--splendour);
+      background: var(--slate);
+      border: 1px solid var(--pewter);
+      color: var(--pewter);
       padding: 0.65rem 1.25rem;
       font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.3s, color 0.3s, border-color 0.3s;
+      transition: all 0.3s;
     }
 
     .filter-btn.active,
     .filter-btn:hover {
-      border-color: var(--vintage-gold);
-      color: var(--meski-black);
-      background: var(--vintage-gold);
+      border-color: var(--vermilion);
+      color: var(--obsidian);
+      background: var(--vermilion);
     }
 
     .menu-list {
@@ -1025,7 +951,7 @@
     }
 
     .menu-item {
-      border-bottom: 1px solid rgba(var(--gold-rgb), 0.22);
+      border-bottom: 1px solid var(--slate);
       padding: 0.85rem 0 1.4rem;
       display: flex;
       flex-direction: column;
@@ -1035,7 +961,7 @@
     }
 
     .menu-item:hover {
-      border-color: var(--vintage-gold);
+      border-color: var(--vermilion);
       transform: translateX(5px);
     }
 
@@ -1049,24 +975,25 @@
     .menu-item-name {
       font-family: var(--font-display);
       font-size: 1.32rem;
-      color: var(--vintage-gold);
+      color: var(--pewter);
     }
 
     .menu-item-dots {
       flex: 1;
-      border-bottom: 1px dotted rgba(var(--splendour-rgb), 0.55);
+      border-bottom: 1px dotted var(--pewter);
     }
 
     .menu-item-price {
       font-size: 0.85rem;
       letter-spacing: 0.12em;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
     }
 
     .menu-item-desc {
       font-family: var(--font-serif);
       font-size: 1.03rem;
-      color: var(--splendour);
+      color: var(--pewter);
+      opacity: 0.8;
       font-style: italic;
     }
 
@@ -1075,8 +1002,7 @@
       font-size: 0.65rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--vintage-gold);
-      opacity: 0.8;
+      color: var(--vermilion);
     }
 
     /* ==========================================
@@ -1090,31 +1016,30 @@
     }
 
     .timeline-card {
-      background: linear-gradient(145deg, var(--viola-black), rgba(var(--blue-rgb), 0.45));
-      border: 1px solid rgba(var(--gold-rgb), 0.3);
+      background: var(--slate);
+      border: 1px solid var(--pewter);
       padding: 2.2rem;
       transition: border-color 0.3s, transform 0.3s;
     }
 
     .timeline-card:hover {
-      border-color: var(--vintage-gold);
+      border-color: var(--vermilion);
       transform: translateY(-4px);
     }
 
     .timeline-year {
       font-family: var(--font-display);
       font-size: 2.8rem;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
       line-height: 1;
       margin-bottom: 0.7rem;
     }
 
     .timeline-title {
-      font-family: var(--font-roman);
       font-size: 0.74rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--splendour);
+      color: var(--pewter);
       margin-bottom: 0.9rem;
     }
 
@@ -1135,13 +1060,13 @@
     }
 
     .salon-btn {
-      border: 1px solid var(--splendour);
-      background: var(--viola-black);
-      color: var(--vintage-gold);
+      border: 1px solid var(--pewter);
+      background: var(--slate);
+      color: var(--pewter);
       padding: 0.9rem 0.85rem;
       text-align: left;
       cursor: pointer;
-      transition: background 0.25s, border-color 0.25s, color 0.25s;
+      transition: all 0.25s;
     }
 
     .salon-btn strong {
@@ -1156,17 +1081,13 @@
       font-size: 0.64rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--splendour);
+      opacity: 0.75;
     }
 
     .salon-btn.active {
-      border-color: var(--vintage-gold);
-      background: var(--blue-highlight);
-      color: var(--vintage-gold);
-    }
-
-    .salon-btn.active span {
-      color: var(--vintage-gold);
+      border-color: var(--vermilion);
+      background: var(--sapphire);
+      color: var(--vermilion);
     }
 
     .reserve-form {
@@ -1189,16 +1110,16 @@
       font-size: 0.68rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--splendour);
+      color: var(--pewter);
     }
 
     .field-input,
     .field-select,
     .field-textarea {
-      background: var(--viola-black);
-      border: 1px solid rgba(var(--splendour-rgb), 0.55);
+      background: var(--slate);
+      border: 1px solid var(--pewter);
       padding: 0.92rem 1rem;
-      color: var(--vintage-gold);
+      color: var(--pewter);
       font-size: 0.9rem;
       outline: none;
       transition: border-color 0.3s, background 0.3s;
@@ -1207,18 +1128,18 @@
     .field-input:focus,
     .field-select:focus,
     .field-textarea:focus {
-      border-color: var(--vintage-gold);
-      background: rgba(var(--blue-rgb), 0.35);
+      border-color: var(--vermilion);
+      background: var(--obsidian);
     }
 
     .field-select option {
-      background: var(--meski-black);
-      color: var(--vintage-gold);
+      background: var(--obsidian);
+      color: var(--pewter);
     }
 
     .address-card {
-      background: linear-gradient(160deg, var(--blue-highlight), var(--viola-black));
-      border: 1px solid var(--vintage-gold);
+      background: linear-gradient(160deg, var(--sapphire), var(--slate));
+      border: 1px solid var(--vermilion);
       padding: 2.2rem;
       display: flex;
       flex-direction: column;
@@ -1230,15 +1151,15 @@
       font-family: var(--font-serif);
       font-size: 1.25rem;
       line-height: 1.7;
-      color: var(--vintage-gold);
+      color: var(--pewter);
     }
 
     /* ==========================================
-       FOOTER WITH ROYAL LOGO PLINTH
+       FOOTER WITH OPTICAL LENS LOGO PLINTH
        ========================================== */
     .site-footer {
-      background: var(--meski-black);
-      border-top: 1px solid var(--vintage-gold);
+      background: var(--obsidian);
+      border-top: 2px solid var(--vermilion);
       padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
       position: relative;
       overflow: hidden;
@@ -1246,8 +1167,8 @@
 
     .footer-plinth {
       position: relative;
-      border: 1px solid var(--vintage-gold);
-      background: linear-gradient(90deg, var(--viola-black) 0%, var(--blue-highlight) 50%, var(--viola-black) 100%);
+      border: 1px solid var(--pewter);
+      background: linear-gradient(90deg, var(--sapphire) 0%, var(--obsidian) 50%, var(--slate) 100%);
       padding: clamp(2rem, 4vw, 3.2rem);
       margin-bottom: 3.8rem;
       display: flex;
@@ -1266,7 +1187,7 @@
       font-family: var(--font-display);
       font-size: clamp(5rem, 14vw, 12rem);
       letter-spacing: 0.1em;
-      color: rgba(var(--gold-rgb), 0.08);
+      color: rgba(var(--vermilion-rgb), 0.12);
       pointer-events: none;
       line-height: 1;
       user-select: none;
@@ -1279,27 +1200,28 @@
       align-items: center;
       gap: 1.2rem;
       padding: 0.85rem 1.4rem;
-      background: var(--meski-black);
-      border: 1px solid var(--vintage-gold);
-      border-left: 3px solid var(--vintage-gold);
+      background: var(--obsidian);
+      border: 1px solid var(--vermilion);
+      border-left: 4px solid var(--vermilion);
+      border-radius: 999px;
     }
 
     .footer-logo-img {
-      height: 52px;
+      height: 48px;
       width: auto;
       max-width: 220px;
       object-fit: contain;
-      object-position: left center;
+      object-position: center;
       display: block;
-      filter: url(#nekzad-royal-duotone);
+      filter: url(#nekzad-noir-filter);
     }
 
     .footer-logo-fallback {
       display: none;
-      font-family: var(--font-roman);
+      font-family: var(--font-display);
       font-size: 1.2rem;
       letter-spacing: 0.2em;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
     }
 
     .footer-logo-img.is-fallback {
@@ -1315,7 +1237,7 @@
       max-width: 40ch;
       font-family: var(--font-serif);
       font-size: 1.12rem;
-      color: var(--vintage-gold);
+      color: var(--pewter);
       font-style: italic;
     }
 
@@ -1326,15 +1248,14 @@
       max-width: 1340px;
       margin: 0 auto 2.8rem;
       padding-bottom: 2.8rem;
-      border-bottom: 1px solid rgba(var(--gold-rgb), 0.22);
+      border-bottom: 1px solid var(--slate);
     }
 
     .footer-col h4 {
-      font-family: var(--font-roman);
       font-size: 0.7rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
       margin-bottom: 1.1rem;
       font-weight: 500;
     }
@@ -1342,7 +1263,7 @@
     .footer-col p,
     .footer-col button {
       display: block;
-      color: var(--splendour);
+      color: var(--pewter);
       background: none;
       border: none;
       font-size: 0.9rem;
@@ -1353,7 +1274,7 @@
     }
 
     .footer-col button:hover {
-      color: var(--vintage-gold);
+      color: var(--vermilion);
       transform: translateX(4px);
     }
 
@@ -1367,7 +1288,7 @@
       font-size: 0.7rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--splendour);
+      color: var(--pewter);
     }
 
     /* ==========================================
@@ -1377,7 +1298,7 @@
       position: fixed;
       inset: 0;
       z-index: 9500;
-      background: rgba(var(--meski-rgb), 0.88);
+      background: rgba(var(--obsidian-rgb), 0.9);
       backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
@@ -1395,13 +1316,12 @@
 
     .modal-panel {
       width: min(620px, 100%);
-      background: linear-gradient(160deg, var(--viola-black), var(--meski-black));
-      border: 1px solid var(--vintage-gold);
+      background: linear-gradient(160deg, var(--slate), var(--obsidian));
+      border: 1px solid var(--vermilion);
       padding: clamp(1.8rem, 4vw, 2.8rem);
       position: relative;
       transform: translateY(24px);
       transition: transform 0.4s var(--ease);
-      box-shadow: 0 30px 70px rgba(var(--meski-rgb), 0.9);
     }
 
     .modal-backdrop.open .modal-panel {
@@ -1414,30 +1334,29 @@
       right: 1rem;
       width: 36px;
       height: 36px;
-      border: 1px solid var(--splendour);
+      border: 1px solid var(--pewter);
       background: transparent;
-      color: var(--vintage-gold);
+      color: var(--vermilion);
       cursor: pointer;
       font-size: 1.1rem;
       display: grid;
       place-items: center;
-      transition: background 0.25s, color 0.25s;
     }
 
     .modal-close:hover {
-      background: var(--vintage-gold);
-      color: var(--meski-black);
+      background: var(--vermilion);
+      color: var(--obsidian);
     }
 
     .voucher-box {
-      border: 1px dashed var(--vintage-gold);
+      border: 1px dashed var(--vermilion);
       padding: 1.4rem;
       margin: 1.4rem 0;
-      background: rgba(var(--blue-rgb), 0.28);
+      background: rgba(var(--sapphire-rgb), 0.45);
       font-family: var(--font-serif);
       font-size: 1.1rem;
       line-height: 1.8;
-      color: var(--vintage-gold);
+      color: var(--pewter);
     }
 
     #toast {
@@ -1445,8 +1364,8 @@
       bottom: 1.8rem;
       right: 1.8rem;
       z-index: 9997;
-      background: var(--vintage-gold);
-      color: var(--meski-black);
+      background: var(--vermilion);
+      color: var(--obsidian);
       padding: 0.85rem 1.4rem;
       font-size: 0.72rem;
       font-weight: 600;
@@ -1487,14 +1406,12 @@
       }
       .nav-links,
       .nav-actions .btn,
-      .selection-pill,
-      .colorway-btn {
+      .selection-pill {
         display: none;
       }
       .mobile-toggle {
         display: flex;
       }
-      .hero-frame,
       .hero-folio {
         display: none;
       }
@@ -1507,27 +1424,27 @@
         grid-template-columns: 1fr;
       }
       .footer-logo-img {
-        height: 40px;
+        height: 38px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 3-Stop Royal Duotone SVG Filter:
-       #1A071D (Meški Black) -> #5D6FA2 (Splendour & Pride) -> #B79F78 (Vintage Gold) -->
+  <!-- 3-Stop Neo-Noir SVG Filter:
+       #0A0C12 (Obsidian) -> #023661 (Sapphire) -> #DB5227 (Vermilion) -->
   <svg class="svg-defs" aria-hidden="true">
     <defs>
-      <filter id="nekzad-royal-duotone" color-interpolation-filters="sRGB">
+      <filter id="nekzad-noir-filter" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="
           0.2126 0.7152 0.0722 0 0
           0.2126 0.7152 0.0722 0 0
           0.2126 0.7152 0.0722 0 0
           0 0 0 1 0" result="gray"/>
-        <feComponentTransfer in="gray" result="royal">
-          <feFuncR type="table" tableValues="0.098 0.365 0.722"/>
-          <feFuncG type="table" tableValues="0.027 0.443 0.627"/>
-          <feFuncB type="table" tableValues="0.110 0.639 0.475"/>
+        <feComponentTransfer in="gray" result="noir">
+          <feFuncR type="table" tableValues="0.039 0.008 0.859"/>
+          <feFuncG type="table" tableValues="0.047 0.212 0.322"/>
+          <feFuncB type="table" tableValues="0.071 0.380 0.153"/>
         </feComponentTransfer>
       </filter>
     </defs>
@@ -1536,7 +1453,7 @@
   <!-- PRELOADER -->
   <div id="preloader">
     <div class="pre-top">
-      <span>Maison Nekzad · Old-Master Villa</span>
+      <span>Maison Nekzad · Neo-Noir Editorial</span>
       <span>Est. MCMLXVIII</span>
     </div>
     <div class="pre-center">
@@ -1583,23 +1500,12 @@
     </ul>
 
     <div class="nav-actions">
-      <button class="colorway-btn" id="cycle-colorway-btn" title="Cycle Royal 5-Color Combinations">
-        <span class="colorway-dots">
-          <i style="background:#B79F78"></i>
-          <i style="background:#5D6FA2"></i>
-          <i style="background:#334B8F"></i>
-          <i style="background:#322B43"></i>
-          <i style="background:#1A071D; border:1px solid #B79F78"></i>
-        </span>
-        <span id="colorway-label">Gold Court</span>
-      </button>
-
       <button class="selection-pill" id="open-tasting-btn" data-nav="menu" title="View Tasting Selection">
         <span>Tasting</span>
         <span class="selection-count" id="tasting-count">0</span>
       </button>
 
-      <button class="btn magnetic-btn" data-nav="reserve">
+      <button class="btn solid magnetic-btn" data-nav="reserve">
         <span>Reserve Table</span>
       </button>
 
@@ -1618,7 +1524,7 @@
       <li><button class="drawer-link" data-nav="heritage">Heritage 1968 <span>03</span></button></li>
       <li><button class="drawer-link" data-nav="reserve">Réservations <span>04</span></button></li>
     </ul>
-    <div style="font-size: 0.74rem; letter-spacing: 0.18em; color: var(--vintage-gold);">
+    <div style="font-size: 0.74rem; letter-spacing: 0.18em; color: var(--vermilion);">
       185/187 Bariya Building, P.B. Marg, Mumbai - 400005
     </div>
   </div>
@@ -1627,32 +1533,30 @@
   <main id="app">
 
     <!-- ==========================================
-         PAGE 1: HOME / ROYAL EDITORIAL COVER
+         PAGE 1: HOME / NEO-NOIR HERO COVER
          ========================================== -->
     <section class="page-view active" id="page-home">
       <div class="hero-section">
-        <div class="hero-frame"></div>
         <div class="hero-bg-wrap">
           <img
             src="hero_nekzad.jpg"
-            alt="Nekzad Restaurant Old-Master European Villa Interior"
+            alt="Nekzad Restaurant atmospheric interior"
             class="hero-bg-img"
             id="hero-parallax-img"
           />
         </div>
 
-        <div class="hero-folio">Folio N° 68 · P.B. Marg, Bombay</div>
+        <div class="hero-folio">Issue N° 56 · P.B. Marg, Bombay</div>
 
         <div class="hero-content">
           <div>
-            <div class="hero-kicker">Established 1968 · Old-Master Villa Salon</div>
+            <div class="hero-kicker">Established 1968 · Neo-Noir European Salon</div>
             <h1 class="hero-title">
-              A Royal <em>Nocturne</em> in Velvet & Gold.
+              The Art of <em>Nocturnal</em> Dining.
             </h1>
             <p class="hero-subline">
-              Behind aubergine-velvet doors at 185/187 Bariya Building, P.B. Marg, Nekzad Restaurant
-              unfolds like a European portrait gallery—Vintage Gold candlelight, sapphire drapery,
-              and five decades of quiet culinary devotion.
+              Suspended between Prussian sapphire and fiery vermilion optics, Nekzad Restaurant
+              curates avant-garde European-Indian culinary salons at 185/187 Bariya Building, P.B. Marg, since 1968.
             </p>
           </div>
 
@@ -1670,8 +1574,8 @@
               <span class="meta-val">19:00 — 01:00</span>
             </div>
             <div class="meta-row">
-              <span class="meta-label">Palette</span>
-              <span class="meta-val">5 Royal Swatches</span>
+              <span class="meta-label">Signature Lens</span>
+              <span class="meta-val">#DB5227 · #023661</span>
             </div>
           </div>
         </div>
@@ -1682,77 +1586,52 @@
         <div class="marquee-track" id="marquee-track">
           <span class="marquee-item">Est. 1968</span>
           <span class="marquee-item">185/187 Bariya Building · P.B. Marg</span>
-          <span class="marquee-item">Vintage Gold #B79F78</span>
-          <span class="marquee-item">Splendour & Pride #5D6FA2</span>
-          <span class="marquee-item">Blue Highlight #334B8F</span>
-          <span class="marquee-item">Viola Black #322B43</span>
-          <span class="marquee-item">Meški Black #1A071D</span>
+          <span class="marquee-item">#0A0C12 Obsidian</span>
+          <span class="marquee-item">#023661 Sapphire</span>
+          <span class="marquee-item">#3F3A42 Velvet Slate</span>
+          <span class="marquee-item">#76828E Steel Pewter</span>
+          <span class="marquee-item">#DB5227 Vermilion Lens</span>
         </div>
       </div>
 
-      <!-- 5-COLOR ROYAL PALETTE STUDY (HOMAGE TO REFERENCE IMAGE) -->
+      <!-- 5-SWATCH NEO-NOIR STACK (HOMAGE TO REFERENCE IMAGE) -->
       <section class="editorial-section">
         <div class="container-wide editorial-grid">
           <div class="editorial-body reveal-up">
-            <span class="section-tag">01 · Chromatic Portrait</span>
+            <span class="section-tag">01 · Optical Chromatic Study</span>
             <h2 class="editorial-heading">
-              Painted in <em>Vintage Gold</em> & Velvet Nocturne.
+              Midnight <em>Prussian</em> & Vermilion Fire.
             </h2>
             <p class="drop-cap">
-              Every salon of Nekzad Restaurant is extracted from a classical Old-Master portrait:
-              Meški Black shadows, Viola Black velvet, Blue Highlight silk, Splendour and Pride
-              pearls, and Vintage Gold embroidery.
+              Every space at Nekzad Restaurant is calibrated to five exact neo-noir swatches:
+              Midnight Obsidian, Prussian Sapphire, Velvet Slate, Steel Pewter, and a single
+              burning Vermilion Lens inspired by oversized optical glasses.
             </p>
             <p>
-              Tap any of the five swatches below to copy its exact HEX code, or use the
-              <strong>Colorway Switcher</strong> in the header to re-curate the villa live.
+              Tap any swatch card to copy its exact HEX value to your clipboard.
             </p>
           </div>
 
-          <div class="royal-stack reveal-stagger">
-            <div class="swatch-card" style="background:#B79F78; color:#1A071D;" data-hex="#B79F78">
-              <div class="swatch-title">Vintage Gold</div>
-              <div class="swatch-meta-grid">
-                <div><small>HEX</small>#B79F78</div>
-                <div><small>RGB</small>184, 160, 121</div>
-                <div><small>CMYK</small>0%, 13%, 34%, 28%</div>
-              </div>
+          <div class="noir-stack reveal-stagger">
+            <div class="swatch-card" style="background:#0A0C12; color:#76828E;" data-hex="#0A0C12">
+              <span class="swatch-hex">#0A0C12</span>
+              <span class="swatch-name">Midnight Obsidian</span>
             </div>
-
-            <div class="swatch-card" style="background:#5D6FA2; color:#1A071D;" data-hex="#5D6FA2">
-              <div class="swatch-title">Splendour and Pride</div>
-              <div class="swatch-meta-grid">
-                <div><small>HEX</small>#5D6FA2</div>
-                <div><small>RGB</small>93, 113, 163</div>
-                <div><small>CMYK</small>43%, 31%, 0%, 36%</div>
-              </div>
+            <div class="swatch-card" style="background:#023661; color:#76828E;" data-hex="#023661">
+              <span class="swatch-hex">#023661</span>
+              <span class="swatch-name">Prussian Sapphire</span>
             </div>
-
-            <div class="swatch-card" style="background:#334B8F; color:#B79F78;" data-hex="#334B8F">
-              <div class="swatch-title">Blue Highlight</div>
-              <div class="swatch-meta-grid">
-                <div><small>HEX</small>#334B8F</div>
-                <div><small>RGB</small>51, 74, 143</div>
-                <div><small>CMYK</small>64%, 48%, 0%, 44%</div>
-              </div>
+            <div class="swatch-card" style="background:#3F3A42; color:#76828E;" data-hex="#3F3A42">
+              <span class="swatch-hex">#3F3A42</span>
+              <span class="swatch-name">Velvet Slate</span>
             </div>
-
-            <div class="swatch-card" style="background:#322B43; color:#B79F78;" data-hex="#322B43">
-              <div class="swatch-title">Viola Black</div>
-              <div class="swatch-meta-grid">
-                <div><small>HEX</small>#322B43</div>
-                <div><small>RGB</small>50, 42, 66</div>
-                <div><small>CMYK</small>25%, 36%, 0%, 74%</div>
-              </div>
+            <div class="swatch-card" style="background:#76828E; color:#0A0C12;" data-hex="#76828E">
+              <span class="swatch-hex">#76828E</span>
+              <span class="swatch-name">Steel Pewter</span>
             </div>
-
-            <div class="swatch-card" style="background:#1A071D; color:#B79F78; border-color: rgba(184,160,121,0.4);" data-hex="#1A071D">
-              <div class="swatch-title">Meški Black</div>
-              <div class="swatch-meta-grid">
-                <div><small>HEX</small>#1A071D</div>
-                <div><small>RGB</small>25, 7, 28</div>
-                <div><small>CMYK</small>10%, 76%, 0%, 89%</div>
-              </div>
+            <div class="swatch-card" style="background:#DB5227; color:#0A0C12;" data-hex="#DB5227">
+              <span class="swatch-hex">#DB5227</span>
+              <span class="swatch-name">Vermilion Lens</span>
             </div>
           </div>
         </div>
@@ -1765,7 +1644,7 @@
             <div>
               <span class="section-tag">02 · Chef's Curated Plates</span>
               <h2 class="editorial-heading" style="margin-bottom: 0;">
-                Five decades of <em>quiet indulgence.</em>
+                Five decades of <em>nocturnal indulgence.</em>
               </h2>
             </div>
             <button class="btn magnetic-btn" data-nav="menu">
@@ -1774,10 +1653,10 @@
           </div>
 
           <div class="cards-3 reveal-stagger">
-            <article class="dish-card" data-open-dish="Vintage Gold Smoked Duck à l'Orange" data-price="1850" data-desc="Aged duck breast, burnt Seville orange reduction, wild pine juniper, and celeriac silk.">
+            <article class="dish-card" data-open-dish="Vermilion Smoked Duck à l'Orange" data-price="1850" data-desc="Aged duck breast, burnt Seville orange reduction, wild pine juniper, and celeriac silk.">
               <div>
                 <span class="dish-number">PLATE N° 01</span>
-                <h3 class="dish-title">Vintage Gold Smoked Duck à l'Orange</h3>
+                <h3 class="dish-title">Vermilion Smoked Duck à l'Orange</h3>
                 <p class="dish-desc">
                   Aged duck breast, burnt Seville orange reduction, wild pine juniper, and celeriac silk.
                 </p>
@@ -1788,10 +1667,10 @@
               </div>
             </article>
 
-            <article class="dish-card" data-open-dish="Splendour Caviar & Saffron Risotto" data-price="2400" data-desc="Carnaroli aged in Parmigiano rinds, Kashmiri saffron mist, and chilled Oscietra caviar pearls.">
+            <article class="dish-card" data-open-dish="Sapphire Caviar & Saffron Risotto" data-price="2400" data-desc="Carnaroli aged in Parmigiano rinds, Kashmiri saffron mist, and chilled Oscietra caviar pearls.">
               <div>
                 <span class="dish-number">PLATE N° 02</span>
-                <h3 class="dish-title">Splendour Caviar & Saffron Risotto</h3>
+                <h3 class="dish-title">Sapphire Caviar & Saffron Risotto</h3>
                 <p class="dish-desc">
                   Carnaroli aged in Parmigiano rinds, Kashmiri saffron mist, and chilled Oscietra caviar pearls.
                 </p>
@@ -1802,10 +1681,10 @@
               </div>
             </article>
 
-            <article class="dish-card" data-open-dish="Viola Black Truffle Chelo Kebab" data-price="1650" data-desc="Charcoal-kissed saffron chicken, black Périgord truffle butter, and caramelised shallot emulsion.">
+            <article class="dish-card" data-open-dish="Obsidian Truffle Chelo Kebab" data-price="1650" data-desc="Charcoal-kissed saffron chicken, black Périgord truffle butter, and caramelised shallot emulsion.">
               <div>
                 <span class="dish-number">PLATE N° 03</span>
-                <h3 class="dish-title">Viola Black Truffle Chelo Kebab</h3>
+                <h3 class="dish-title">Obsidian Truffle Chelo Kebab</h3>
                 <p class="dish-desc">
                   Charcoal-kissed saffron chicken, black Périgord truffle butter, and caramelised shallot emulsion.
                 </p>
@@ -1883,9 +1762,9 @@
               <span class="menu-item-action">+ Add to Tasting Selection</span>
             </div>
 
-            <div class="menu-item" data-category="main" data-name="Vintage Gold Smoked Duck à l'Orange" data-price="1850" data-desc="Aged duck breast, burnt Seville orange glaze, celeriac purée.">
+            <div class="menu-item" data-category="main" data-name="Vermilion Smoked Duck à l'Orange" data-price="1850" data-desc="Aged duck breast, burnt Seville orange glaze, celeriac purée.">
               <div class="menu-item-top">
-                <span class="menu-item-name">Vintage Gold Smoked Duck à l'Orange</span>
+                <span class="menu-item-name">Vermilion Smoked Duck à l'Orange</span>
                 <span class="menu-item-dots"></span>
                 <span class="menu-item-price">₹ 1,850</span>
               </div>
@@ -1893,9 +1772,9 @@
               <span class="menu-item-action">+ Add to Tasting Selection</span>
             </div>
 
-            <div class="menu-item" data-category="main" data-name="Splendour Caviar & Saffron Risotto" data-price="2400" data-desc="Aged Carnaroli, 24k saffron broth, Oscietra caviar.">
+            <div class="menu-item" data-category="main" data-name="Sapphire Caviar & Saffron Risotto" data-price="2400" data-desc="Aged Carnaroli, 24k saffron broth, Oscietra caviar.">
               <div class="menu-item-top">
-                <span class="menu-item-name">Splendour Caviar & Saffron Risotto</span>
+                <span class="menu-item-name">Sapphire Caviar & Saffron Risotto</span>
                 <span class="menu-item-dots"></span>
                 <span class="menu-item-price">₹ 2,400</span>
               </div>
@@ -1903,9 +1782,9 @@
               <span class="menu-item-action">+ Add to Tasting Selection</span>
             </div>
 
-            <div class="menu-item" data-category="main" data-name="Viola Black Truffle Chelo Kebab" data-price="1650" data-desc="Charcoal saffron chicken, Périgord truffle butter, smoked tomato.">
+            <div class="menu-item" data-category="main" data-name="Obsidian Truffle Chelo Kebab" data-price="1650" data-desc="Charcoal saffron chicken, Périgord truffle butter, smoked tomato.">
               <div class="menu-item-top">
-                <span class="menu-item-name">Viola Black Truffle Chelo Kebab</span>
+                <span class="menu-item-name">Obsidian Truffle Chelo Kebab</span>
                 <span class="menu-item-dots"></span>
                 <span class="menu-item-price">₹ 1,650</span>
               </div>
@@ -1923,9 +1802,9 @@
               <span class="menu-item-action">+ Add to Tasting Selection</span>
             </div>
 
-            <div class="menu-item" data-category="dessert" data-name="1968 Meški Dark Chocolate Soufflé" data-price="680" data-desc="70% Valrhona ganache, vanilla bean crème anglaise.">
+            <div class="menu-item" data-category="dessert" data-name="1968 Obsidian Dark Chocolate Soufflé" data-price="680" data-desc="70% Valrhona ganache, vanilla bean crème anglaise.">
               <div class="menu-item-top">
-                <span class="menu-item-name">1968 Meški Dark Chocolate Soufflé</span>
+                <span class="menu-item-name">1968 Obsidian Dark Chocolate Soufflé</span>
                 <span class="menu-item-dots"></span>
                 <span class="menu-item-price">₹ 680</span>
               </div>
@@ -1990,26 +1869,26 @@
               <div class="timeline-year">1974</div>
               <div class="timeline-title">The Smoked Duck Era</div>
               <p class="editorial-body" style="font-size: 1.08rem;">
-                Our signature Vintage Gold Smoked Duck à l'Orange is added to the carte and
+                Our signature Vermilion Smoked Duck à l'Orange is added to the carte and
                 remains unchanged in spirit for five decades.
               </p>
             </div>
 
             <div class="timeline-card">
               <div class="timeline-year">1992</div>
-              <div class="timeline-title">The Sapphire Cellar & Portrait Room</div>
+              <div class="timeline-title">The Sapphire Cellar & Optical Lounge</div>
               <p class="editorial-body" style="font-size: 1.08rem;">
-                The mezzanine wine cellar and Old-Master portrait lounge are unveiled in
-                Viola Black velvet and Blue Highlight sapphire drapery.
+                The mezzanine wine cellar and monochrome reading lounge are unveiled in
+                Velvet Slate and Prussian Sapphire.
               </p>
             </div>
 
             <div class="timeline-card">
               <div class="timeline-year">2026</div>
-              <div class="timeline-title">The Royal Palette Revival</div>
+              <div class="timeline-title">The Neo-Noir Revival</div>
               <p class="editorial-body" style="font-size: 1.08rem;">
-                A quiet restoration preserves the 1968 soul while locking the entire
-                maison to its five Renaissance portrait swatches.
+                A bold restoration preserves the 1968 soul while locking the entire
+                maison to its five optical neo-noir swatches.
               </p>
             </div>
           </div>
@@ -2040,7 +1919,7 @@
             <div class="salon-picker" id="salon-picker">
               <button type="button" class="salon-btn active" data-salon="Main Salon">
                 <strong>Main Salon</strong>
-                <span>Gold Gallery · 2–4 Guests</span>
+                <span>Optical Gallery · 2–4 Guests</span>
               </button>
               <button type="button" class="salon-btn" data-salon="Sapphire Cellar">
                 <strong>Sapphire Cellar</strong>
@@ -2138,7 +2017,7 @@
 
   </main>
 
-  <!-- FOOTER WITH ROYAL LOGO PLINTH -->
+  <!-- FOOTER WITH OPTICAL LENS LOGO PLINTH -->
   <footer class="site-footer">
     <div class="footer-plinth">
       <div class="footer-logo-stage">
@@ -2151,7 +2030,7 @@
         <div class="footer-logo-fallback">NEKZAD · 1968</div>
       </div>
       <p class="footer-plinth-caption">
-        “Est. 1968 · Vintage Gold #B79F78 · Splendour & Pride #5D6FA2 · Blue Highlight #334B8F · Viola Black #322B43 · Meški Black #1A071D.”
+        “Est. 1968 · #0A0C12 Obsidian · #023661 Sapphire · #3F3A42 Velvet Slate · #76828E Pewter · #DB5227 Vermilion.”
       </p>
     </div>
 
@@ -2174,12 +2053,12 @@
       </div>
 
       <div class="footer-col">
-        <h4>5-Color Portrait Lock</h4>
-        <p>#B79F78 · Vintage Gold</p>
-        <p>#5D6FA2 · Splendour & Pride</p>
-        <p>#334B8F · Blue Highlight</p>
-        <p>#322B43 · Viola Black</p>
-        <p>#1A071D · Meški Black</p>
+        <h4>5-Color Noir Lock</h4>
+        <p>#0A0C12 · Midnight Obsidian</p>
+        <p>#023661 · Prussian Sapphire</p>
+        <p>#3F3A42 · Velvet Slate</p>
+        <p>#76828E · Steel Pewter</p>
+        <p>#DB5227 · Vermilion Lens</p>
       </div>
 
       <div class="footer-col">
@@ -2192,11 +2071,11 @@
 
     <div class="footer-bottom">
       <span>© 1968–2026 Nekzad Restaurant · Mumbai</span>
-      <span>Folio N° 68 · Royal Portrait Edition</span>
+      <span>Folio N° 68 · Neo-Noir Optical Edition</span>
     </div>
   </footer>
 
-  <!-- DISH / TASTING MODAL -->
+  <!-- DISH MODAL -->
   <div class="modal-backdrop" id="dish-modal">
     <div class="modal-panel">
       <button class="modal-close" id="dish-modal-close" aria-label="Close">✕</button>
@@ -2234,9 +2113,7 @@
   <script>
     gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-    /* ------------------------------------------
-       0. TOAST
-       ------------------------------------------ */
+    /* TOAST */
     const toastEl = document.getElementById('toast');
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -2248,9 +2125,7 @@
       }, 2200);
     }
 
-    /* ------------------------------------------
-       1. PRELOADER
-       ------------------------------------------ */
+    /* PRELOADER */
     const preloader = document.getElementById('preloader');
     const preBar = document.getElementById('pre-bar');
     const preCount = document.getElementById('pre-count');
@@ -2277,71 +2152,7 @@
         }
       });
 
-    /* ------------------------------------------
-       2. LIVE COLORWAY CYCLER (Strictly 5 Exact Colors)
-       ------------------------------------------ */
-    const colorways = [
-      {
-        name: 'Gold Court',
-        vars: {
-          '--bg': '#1A071D',
-          '--surface': '#322B43',
-          '--surface-2': '#334B8F',
-          '--accent': '#B79F78',
-          '--secondary': '#5D6FA2',
-          '--ink': '#B79F78'
-        }
-      },
-      {
-        name: 'Sapphire Salon',
-        vars: {
-          '--bg': '#1A071D',
-          '--surface': '#334B8F',
-          '--surface-2': '#322B43',
-          '--accent': '#B79F78',
-          '--secondary': '#5D6FA2',
-          '--ink': '#B79F78'
-        }
-      },
-      {
-        name: 'Splendour Velvet',
-        vars: {
-          '--bg': '#322B43',
-          '--surface': '#1A071D',
-          '--surface-2': '#334B8F',
-          '--accent': '#B79F78',
-          '--secondary': '#5D6FA2',
-          '--ink': '#B79F78'
-        }
-      },
-      {
-        name: 'Blue Highlight',
-        vars: {
-          '--bg': '#1A071D',
-          '--surface': '#1A071D',
-          '--surface-2': '#5D6FA2',
-          '--accent': '#B79F78',
-          '--secondary': '#5D6FA2',
-          '--ink': '#B79F78'
-        }
-      }
-    ];
-
-    let cwIndex = 0;
-    const cwLabel = document.getElementById('colorway-label');
-
-    document.getElementById('cycle-colorway-btn').addEventListener('click', () => {
-      cwIndex = (cwIndex + 1) % colorways.length;
-      const cw = colorways[cwIndex];
-      const root = document.documentElement;
-      Object.entries(cw.vars).forEach(([k, v]) => root.style.setProperty(k, v));
-      cwLabel.textContent = cw.name;
-      showToast(`Colorway: ${cw.name}`);
-    });
-
-    /* ------------------------------------------
-       3. CUSTOM CURSOR & MAGNETIC BUTTONS
-       ------------------------------------------ */
+    /* CUSTOM CURSOR & MAGNETIC BUTTONS */
     const cursorDot = document.getElementById('cursor-dot');
     const cursorRing = document.getElementById('cursor-ring');
 
@@ -2376,9 +2187,7 @@
       });
     }
 
-    /* ------------------------------------------
-       4. MARQUEE LOOP
-       ------------------------------------------ */
+    /* MARQUEE LOOP */
     const marqueeTrack = document.getElementById('marquee-track');
     if (marqueeTrack) {
       marqueeTrack.innerHTML += marqueeTrack.innerHTML;
@@ -2390,9 +2199,7 @@
       });
     }
 
-    /* ------------------------------------------
-       5. HERO PARALLAX
-       ------------------------------------------ */
+    /* HERO PARALLAX */
     const heroImg = document.getElementById('hero-parallax-img');
     if (heroImg) {
       gsap.to(heroImg, {
@@ -2408,9 +2215,7 @@
       });
     }
 
-    /* ------------------------------------------
-       6. COPY 5-SWATCH HEX CODES
-       ------------------------------------------ */
+    /* COPY SWATCH HEX */
     document.querySelectorAll('.swatch-card').forEach((card) => {
       card.addEventListener('click', () => {
         const hex = card.getAttribute('data-hex');
@@ -2419,12 +2224,10 @@
       });
     });
 
-    /* ------------------------------------------
-       7. TASTING TRAY & DISH MODAL
-       ------------------------------------------ */
+    /* TASTING TRAY & DISH MODAL */
     let tastingTray = [];
     try {
-      tastingTray = JSON.parse(localStorage.getItem('nekzad_tray_royal') || '[]');
+      tastingTray = JSON.parse(localStorage.getItem('nekzad_tray_noir') || '[]');
     } catch (e) {
       tastingTray = [];
     }
@@ -2439,7 +2242,7 @@
 
     function addToTray(name, price, desc) {
       tastingTray.push({ name, price, desc });
-      localStorage.setItem('nekzad_tray_royal', JSON.stringify(tastingTray));
+      localStorage.setItem('nekzad_tray_noir', JSON.stringify(tastingTray));
       updateTrayUI();
       showToast(`Added ${name} to Tasting Selection`);
     }
@@ -2490,9 +2293,7 @@
       dishModal.classList.remove('open');
     });
 
-    /* ------------------------------------------
-       8. VIEW TASTING TRAY MODAL
-       ------------------------------------------ */
+    /* VIEW TASTING TRAY MODAL */
     const voucherModal = document.getElementById('voucher-modal');
     const voucherTag = document.getElementById('voucher-tag');
     const voucherTitle = document.getElementById('voucher-title');
@@ -2510,7 +2311,7 @@
         const total = tastingTray.reduce((sum, item) => sum + item.price, 0);
         voucherBody.innerHTML =
           tastingTray.map((i) => `• ${i.name} — ₹${i.price.toLocaleString('en-IN')}`).join('<br>') +
-          `<hr style="border:none;border-top:1px solid var(--vintage-gold);margin:0.8rem 0;">` +
+          `<hr style="border:none;border-top:1px solid var(--vermilion);margin:0.8rem 0;">` +
           `<strong>Estimated Tariff: ₹${total.toLocaleString('en-IN')}</strong>`;
       }
       voucherModal.classList.add('open');
@@ -2532,9 +2333,7 @@
       if (e.target === voucherModal) voucherModal.classList.remove('open');
     });
 
-    /* ------------------------------------------
-       9. MULTI-PAGE SPA ROUTER
-       ------------------------------------------ */
+    /* MULTI-PAGE SPA ROUTER */
     const navLinks = document.querySelectorAll('.nav-link');
     const mobileDrawer = document.getElementById('mobile-drawer');
 
@@ -2629,9 +2428,7 @@
       mobileDrawer.classList.toggle('open');
     });
 
-    /* ------------------------------------------
-       10. MENU FILTER
-       ------------------------------------------ */
+    /* MENU FILTER */
     document.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
@@ -2650,9 +2447,7 @@
       });
     });
 
-    /* ------------------------------------------
-       11. RESERVATION ENGINE & VOUCHER
-       ------------------------------------------ */
+    /* RESERVATION ENGINE & VOUCHER */
     let chosenSalon = 'Main Salon';
     document.querySelectorAll('.salon-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2678,7 +2473,7 @@
         ? `<br><strong>Tasting Pre-Selection:</strong> ${tastingTray.map((i) => i.name).join(', ')}`
         : '';
 
-      voucherTag.textContent = 'Réservation Voucher · Royal Folio';
+      voucherTag.textContent = 'Réservation Voucher · Neo-Noir Folio';
       voucherTitle.textContent = `Merci, ${name}`;
       voucherBody.innerHTML = `
         <strong>Reference:</strong> ${code}<br>
