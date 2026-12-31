@@ -1,585 +1,2082 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEKZAD — A table worth remembering · Mumbai</title>
-<meta name="description" content="NEKZAD is a fine-dining restaurant in Mumbai. Thoughtful plates, honest ingredients and hospitality that lingers. Reserve a table.">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="NEKZAD — A table worth remembering">
-<meta property="og:description" content="Thoughtful plates, honest ingredients and the kind of hospitality that makes an evening linger.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1500&q=85">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23fff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   PALETTE — every shade of black, white and grey. Nothing else.
-   ============================================================ */
-:root{
-  --black:#000000;
-  --ink:#0a0a0a;
-  --char:#0e0e0e;
-  --char-2:#141414;
-  --char-3:#1b1b1b;
-  --g900:#222222;
-  --g800:#2e2e2e;
-  --g700:#3d3d3d;
-  --g600:#545454;
-  --g500:#6e6e6e;
-  --g400:#8c8c8c;
-  --g300:#a8a8a8;
-  --g200:#c4c4c4;
-  --g100:#dcdcdc;
-  --g050:#ebebeb;
-  --paper:#f4f2ee;
-  --paper-2:#ece9e4;
-  --paper-3:#e2dfd9;
-  --white:#ffffff;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nekzad Restaurant — Est. 1968 · P.B. Marg, Mumbai</title>
+  <meta name="description" content="Nekzad Restaurant (Est. 1968) — 185/187 Bariya Building, P.B. Marg, Mumbai - 400005. A quiet European-Indian dining salon suspended in slate, mist, and time." />
 
-  --font-ar:'Amiri', 'Times New Roman', serif;
-  --font-display:'Cormorant Garamond', Georgia, serif;
-  --font-ui:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  <!-- Google Fonts: Posh European Editorial Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  --ease:cubic-bezier(.22,1,.36,1);
-  --ease-soft:cubic-bezier(.4,0,.2,1);
+  <!-- GSAP Core + Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
 
-  --nav-h:78px;
-}
+  <style>
+    :root {
+      /* Exact Extracted Palette */
+      --cinder: #24292e;
+      --chimney: #4a5156;
+      --sea-lion: #808a92;
+      --blue-dolphin: #bdc7ce;
+      --black-metal: #000000;
+      --obsidian: #050505;
+      --mist-paper: #d7dfe4;
 
-*,*::before,*::after{box-sizing:border-box;}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
-body{
-  margin:0;
-  background:var(--black);
-  color:var(--paper);
-  font-family:var(--font-ui);
-  font-weight:300;
-  line-height:1.6;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-}
-body.nav-open{overflow:hidden;}
-img{max-width:100%;display:block;filter:grayscale(1) contrast(1.06);}
-a{color:inherit;text-decoration:none;}
-button{font:inherit;cursor:pointer;color:inherit;}
-::selection{background:var(--white);color:var(--black);}
-:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
-section{scroll-margin-top:var(--nav-h);}
+      /* Typography */
+      --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 
-/* Film grain */
-.grain{
-  position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.045;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode:overlay;
-}
+      /* Spacing & Motion */
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --border-hairline: rgba(189, 199, 206, 0.16);
+      --nav-height: 82px;
+    }
 
-/* ============================================================
-   CUSTOM CURSOR — inverts over any background via difference blend
-   ============================================================ */
-.cursor-ring,.cursor-dot{
-  position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
-  border-radius:50%;
-  mix-blend-mode:difference;
-  will-change:transform;
-}
-.cursor-ring{
-  width:34px;height:34px;margin:-17px 0 0 -17px;
-  border:1px solid #fff;
-  transition:width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), opacity .4s;
-}
-.cursor-dot{
-  width:5px;height:5px;margin:-2.5px 0 0 -2.5px;
-  background:#fff;
-  transition:opacity .3s;
-}
-.cursor-ring.hover{width:56px;height:56px;margin:-28px 0 0 -28px;}
-.cursor-ring.hover + .cursor-dot{opacity:0;}
-body.touch .cursor-ring,body.touch .cursor-dot{display:none;}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* ============================================================
-   THE NAVIGATION — the brain of the site. It changes identity
-   with every section: colour, chapter, status, progress.
-   ============================================================ */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  --nav-fg:#f5f5f5;
-  --nav-fg-dim:rgba(245,245,245,.55);
-  --nav-bg:rgba(8,8,8,.72);
-  --nav-border:rgba(255,255,255,.08);
-  --nav-btn-fg:#0a0a0a;
-  --nav-btn-bg:#f5f5f5;
-  background:var(--nav-bg);
-  color:var(--nav-fg);
-  border-bottom:1px solid var(--nav-border);
-  backdrop-filter:blur(22px) saturate(140%);
-  -webkit-backdrop-filter:blur(22px) saturate(140%);
-  transition:background .7s var(--ease-soft), color .7s var(--ease-soft),
-             border-color .7s var(--ease-soft);
-}
-.nav--dark{
-  --nav-fg:#f5f5f5;
-  --nav-fg-dim:rgba(245,245,245,.55);
-  --nav-bg:rgba(8,8,8,.72);
-  --nav-border:rgba(255,255,255,.08);
-  --nav-btn-fg:#0a0a0a;
-  --nav-btn-bg:#f5f5f5;
-}
-.nav--light{
-  --nav-fg:#0a0a0a;
-  --nav-fg-dim:rgba(10,10,10,.55);
-  --nav-bg:rgba(244,242,238,.84);
-  --nav-border:rgba(0,0,0,.1);
-  --nav-btn-fg:#f5f5f5;
-  --nav-btn-bg:#0a0a0a;
-}
-.nav.is-top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent;}
+    html {
+      scroll-behavior: auto;
+      background-color: var(--black-metal);
+      color: var(--blue-dolphin);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-.nav-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
-  height:var(--nav-h);
-  padding:0 clamp(20px,4vw,56px);
-}
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--black-metal);
+      color: var(--blue-dolphin);
+      overflow-x: hidden;
+      line-height: 1.6;
+      selection-background-color: var(--sea-lion);
+    }
 
-/* ---- Wordmark: English in Arabic dress (Amiri + ligatures + ornament) ---- */
-.wordmark{
-  display:flex;flex-direction:column;gap:3px;line-height:1;
-  flex-shrink:0;
-}
-.wm-main{
-  display:flex;align-items:center;gap:.3em;
-  font-family:var(--font-ar);
-  font-size:clamp(22px,2.3vw,29px);
-  font-weight:700;
-  letter-spacing:.16em;
-  font-feature-settings:"liga" 1,"calt" 1,"dlig" 1;
-  font-variant-ligatures:common-ligatures discretionary-ligatures;
-}
-.wm-letters{margin-right:-.16em;}
-.wm-mark{
-  font-size:.62em;line-height:1;opacity:.65;
-  display:inline-block;
-  animation:spin 26s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg);}}
-.wm-sub{
-  font-family:var(--font-ui);
-  font-size:8.5px;
-  font-weight:500;
-  letter-spacing:.34em;
-  text-transform:uppercase;
-  color:var(--nav-fg-dim);
-  transition:color .7s var(--ease-soft);
-}
+    ::selection {
+      background: var(--blue-dolphin);
+      color: var(--black-metal);
+    }
 
-/* ---- Links ---- */
-.nav-links{
-  display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);
-}
-.nav-links a{
-  position:relative;
-  font-family:var(--font-ar);
-  font-size:clamp(17px,1.55vw,20px);
-  font-weight:400;
-  letter-spacing:.02em;
-  color:var(--nav-fg-dim);
-  padding:6px 2px;
-  transition:color .5s var(--ease-soft);
-  font-feature-settings:"liga" 1,"calt" 1;
-  font-variant-ligatures:common-ligatures;
-}
-.nav-links a:hover,
-.nav-links a.active{color:var(--nav-fg);}
-.nav-links a::after{
-  content:'';position:absolute;left:0;right:0;bottom:-3px;height:1px;
-  background:currentColor;
-  transform:scaleX(0);transform-origin:right center;
-  transition:transform .7s var(--ease);
-}
-.nav-links a:hover::after,
-.nav-links a.active::after{transform:scaleX(1);transform-origin:left center;}
-.nav-links a::before{
-  content:'';position:absolute;left:-.55em;top:50%;
-  width:4px;height:4px;border-radius:50%;
-  background:currentColor;opacity:0;
-  transform:translateY(-50%) scale(.3);
-  transition:opacity .5s var(--ease-soft), transform .5s var(--ease);
-}
-.nav-links a:hover::before,
-.nav-links a.active::before{opacity:1;transform:translateY(-50%) scale(1);}
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--black-metal);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--chimney);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--sea-lion);
+    }
 
-/* ---- Status + CTA ---- */
-.nav-meta{display:flex;align-items:center;gap:18px;}
-.nav-status{
-  display:flex;align-items:baseline;gap:8px;
-  padding-right:18px;
-  border-right:1px solid var(--nav-border);
-  font-family:var(--font-ui);
-  transition:border-color .7s var(--ease-soft);
-}
-.status-num{
-  font-size:11px;font-weight:600;letter-spacing:.14em;
-  font-variant-numeric:tabular-nums;
-}
-.status-name{
-  font-size:10px;letter-spacing:.26em;text-transform:uppercase;
-  color:var(--nav-fg-dim);
-  transition:color .7s var(--ease-soft);
-}
-.nav-status.flash .status-num,
-.nav-status.flash .status-name{animation:flashin .5s var(--ease) both;}
-@keyframes flashin{
-  from{opacity:0;transform:translateY(5px);}
-  to{opacity:1;transform:none;}
-}
+    /* ==========================================
+       PRELOADER (Mist & Folio Counter)
+       ========================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--black-metal);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.5rem;
+      color: var(--blue-dolphin);
+    }
 
-.nav-cta{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:11px 22px;
-  font-family:var(--font-ui);
-  font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
-  background:var(--nav-btn-bg);
-  color:var(--nav-btn-fg);
-  border:1px solid transparent;
-  border-radius:999px;
-  transition:background .6s var(--ease-soft), color .6s var(--ease-soft),
-             transform .5s var(--ease), letter-spacing .5s var(--ease-soft);
-}
-.nav-cta:hover{transform:translateY(-2px);letter-spacing:.28em;}
+    .preloader-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sea-lion);
+    }
 
-.nav-toggle{
-  display:none;
-  position:relative;
-  width:42px;height:42px;
-  background:none;border:0;
-  z-index:220;
-}
-.nav-toggle span{
-  position:absolute;left:10px;right:10px;height:1.5px;
-  background:currentColor;
-  transition:transform .55s var(--ease), opacity .3s;
-}
-.nav-toggle span:nth-child(1){top:17px;}
-.nav-toggle span:nth-child(2){top:24px;}
-.nav-toggle.open span:nth-child(1){transform:translateY(3.5px) rotate(45deg);}
-.nav-toggle.open span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg);}
+    .preloader-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
 
-/* ---- Progress line: the site's pulse inside the nav ---- */
-.nav-progress{
-  position:absolute;left:0;right:0;bottom:-1px;height:1.5px;
-  background:transparent;overflow:hidden;
-}
-.nav-progress i{
-  display:block;height:100%;width:0%;
-  background:var(--nav-fg);
-  transition:background .7s var(--ease-soft);
-  will-change:width;
-}
+    .preloader-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--blue-dolphin);
+      text-transform: uppercase;
+    }
 
-/* ============================================================
-   SIDE RAIL — the chapters, always visible
-   ============================================================ */
-.rail{
-  position:fixed;right:clamp(14px,2.2vw,32px);top:50%;
-  transform:translateY(-50%);
-  z-index:150;
-  display:flex;flex-direction:column;align-items:flex-end;gap:14px;
-  mix-blend-mode:difference;color:#fff;
-  pointer-events:none;
-}
-.rail button{
-  pointer-events:auto;
-  background:none;border:0;padding:4px 0;
-  display:flex;align-items:center;gap:9px;
-  font-family:var(--font-ui);font-size:9.5px;letter-spacing:.2em;
-  font-variant-numeric:tabular-nums;
-  opacity:.4;
-  transition:opacity .5s var(--ease-soft);
-}
-.rail button::before{
-  content:'';width:14px;height:1px;background:currentColor;
-  transition:width .55s var(--ease);
-}
-.rail button:hover{opacity:.9;}
-.rail button.active{opacity:1;}
-.rail button.active::before{width:30px;}
+    .preloader-bar-wrap {
+      width: min(320px, 70vw);
+      height: 1px;
+      background: var(--cinder);
+      position: relative;
+      overflow: hidden;
+    }
 
-/* ============================================================
-   SHARED SECTION FURNITURE
-   ============================================================ */
-.pad{padding:clamp(90px,12vw,160px) clamp(20px,5vw,80px);}
-.kicker{
-  display:inline-flex;align-items:center;gap:12px;
-  font-family:var(--font-ui);
-  font-size:10px;font-weight:500;
-  letter-spacing:.36em;text-transform:uppercase;
-  color:var(--g500);
-  margin:0 0 22px;
-}
-.kicker::before{content:'';width:26px;height:1px;background:currentColor;opacity:.5;}
-.section-title{
-  font-family:var(--font-display);
-  font-weight:300;
-  font-size:clamp(40px,6.2vw,88px);
-  line-height:.98;
-  letter-spacing:-.02em;
-  margin:0;
-}
-.section-title em{font-style:italic;color:var(--g400);}
-.section-sub{
-  font-family:var(--font-display);
-  font-size:clamp(17px,1.6vw,21px);
-  line-height:1.6;
-  max-width:540px;
-  margin:24px 0 0;
-  color:var(--g500);
-}
-.reveal{opacity:0;transform:translateY(30px);
-  transition:opacity 1.1s var(--ease), transform 1.1s var(--ease);}
-.reveal.in{opacity:1;transform:none;}
+    #preloader-bar {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: var(--blue-dolphin);
+    }
 
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:15px 30px;
-  font-family:var(--font-ui);
-  font-size:10.5px;font-weight:600;
-  letter-spacing:.24em;text-transform:uppercase;
-  border-radius:999px;
-  border:1px solid currentColor;
-  transition:background .6s var(--ease-soft), color .6s var(--ease-soft),
-             transform .5s var(--ease), letter-spacing .5s var(--ease-soft);
-}
-.btn:hover{transform:translateY(-2px);letter-spacing:.28em;}
-.btn-solid{background:var(--paper);color:var(--ink);border-color:var(--paper);}
-.btn-solid:hover{background:var(--white);border-color:var(--white);}
-.btn-line{background:transparent;color:var(--paper);}
-.btn-line:hover{background:var(--paper);color:var(--ink);}
-.btn-dark{background:var(--ink);color:var(--paper);border-color:var(--ink);}
-.btn-dark:hover{background:var(--g900);border-color:var(--g900);}
+    .preloader-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--sea-lion);
+    }
 
-/* ============================================================
-   HERO — Chapter 01 · Arrival
-   ============================================================ */
-.hero{
-  position:relative;
-  min-height:100vh;min-height:100svh;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;
-  padding:calc(var(--nav-h) + 40px) 24px 100px;
-  overflow:hidden;
-  background:
-    radial-gradient(1100px 600px at 50% 115%, rgba(255,255,255,.07), transparent 60%),
-    radial-gradient(800px 500px at 50% -15%, rgba(255,255,255,.04), transparent 70%),
-    var(--black);
-}
-.hero-rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;}
-.ring{position:absolute;border-radius:50%;}
-.ring-1{width:78vmin;height:78vmin;border:1px solid rgba(255,255,255,.09);animation:spin 70s linear infinite;}
-.ring-2{width:104vmin;height:104vmin;border:1px dashed rgba(255,255,255,.05);animation:spin 110s linear infinite reverse;}
-.ring-3{width:52vmin;height:52vmin;border:1px solid rgba(255,255,255,.05);animation:spin 45s linear infinite;}
-.hero-glow{
-  position:absolute;width:70vmax;height:70vmax;border-radius:50%;
-  background:radial-gradient(circle, rgba(255,255,255,.06), transparent 62%);
-  animation:breathe 12s ease-in-out infinite;
-}
-@keyframes breathe{0%,100%{transform:scale(1);opacity:.7;}50%{transform:scale(1.1);opacity:1;}}
+    /* ==========================================
+       CUSTOM CURSOR (Desktop)
+       ========================================== */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
 
-.hero-inner{position:relative;z-index:2;max-width:1100px;}
-.hero-eyebrow{
-  font-family:var(--font-ui);
-  font-size:10px;letter-spacing:.44em;text-transform:uppercase;
-  color:var(--g500);
-  margin:0 0 26px;
-}
-.hero-word{
-  font-family:var(--font-ar);
-  font-weight:700;
-  font-size:clamp(96px,20vw,260px);
-  line-height:.82;
-  letter-spacing:.04em;
-  margin:0;
-  background:linear-gradient(100deg,
-    var(--g300) 0%, var(--white) 22%, var(--g500) 42%,
-    var(--white) 58%, var(--g300) 78%, var(--g400) 100%);
-  background-size:280% 100%;
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;
-  animation:shimmer 11s linear infinite;
-  font-feature-settings:"liga" 1,"calt" 1,"dlig" 1;
-  font-variant-ligatures:common-ligatures discretionary-ligatures;
-}
-@keyframes shimmer{0%{background-position:0% 50%;}100%{background-position:280% 50%;}}
-.hero-tag{
-  font-family:var(--font-display);
-  font-style:italic;
-  font-weight:300;
-  font-size:clamp(20px,2.4vw,30px);
-  color:var(--g300);
-  margin:22px auto 40px;
-  max-width:620px;
-  line-height:1.5;
-}
-.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+    @media (pointer: fine) {
+      .cursor-dot,
+      .cursor-ring {
+        display: block;
+      }
+    }
 
-.scroll-hint{
-  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-  font-family:var(--font-ui);font-size:9px;letter-spacing:.4em;
-  text-transform:uppercase;color:var(--g500);z-index:2;
-}
-.scroll-hint::after{
-  content:'';width:1px;height:46px;
-  background:linear-gradient(to bottom, var(--g600), transparent);
-  animation:pulse 2.8s ease-in-out infinite;
-  transform-origin:top;
-}
-@keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.55);}50%{opacity:1;transform:scaleY(1);}}
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--blue-dolphin);
+    }
 
-/* ============================================================
-   MARQUEE BAND
-   ============================================================ */
-.marquee{
-  background:var(--paper);
-  color:var(--ink);
-  overflow:hidden;
-  padding:15px 0;
-  border-top:1px solid var(--black);
-  border-bottom:1px solid var(--black);
-}
-.marquee-track{
-  display:inline-flex;gap:0;white-space:nowrap;
-  animation:marquee 34s linear infinite;
-  will-change:transform;
-}
-.marquee-track span{
-  display:inline-flex;align-items:center;
-  font-family:var(--font-ar);
-  font-size:clamp(20px,2.4vw,28px);
-  font-weight:700;
-  letter-spacing:.14em;
-  padding:0 34px;
-}
-.marquee-track span::after{
-  content:'٭';
-  font-size:.55em;margin-left:34px;opacity:.5;
-}
-@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(189, 199, 206, 0.45);
+      transition: width 0.3s var(--ease-editorial), height 0.3s var(--ease-editorial), background-color 0.3s;
+    }
 
-/* ============================================================
-   STORY — Chapter 02 · light
-   ============================================================ */
-.story{
-  background:var(--paper);
-  color:var(--ink);
-  position:relative;
-}
-.story .kicker{color:var(--g500);}
-.story .section-title em{color:var(--g500);}
-.story .section-sub{color:var(--g600);}
+    .cursor-ring.is-hover {
+      width: 64px;
+      height: 64px;
+      background: rgba(189, 199, 206, 0.08);
+      border-color: var(--blue-dolphin);
+    }
 
-.story-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);
-  align-items:center;
-}
-.story-art{position:relative;height:clamp(380px,54vw,580px);}
-.story-art img{width:78%;height:100%;object-fit:cover;}
-.story-art .art-2{
-  position:absolute;right:0;bottom:-34px;
-  width:44%;height:54%;
-  border:10px solid var(--paper);
-  object-fit:cover;
-}
-.story-copy p{
-  font-family:var(--font-display);
-  font-size:clamp(17px,1.5vw,20px);
-  line-height:1.8;
-  color:var(--g700);
-  margin:0 0 22px;
-  max-width:480px;
-}
-.story-sign{
-  font-family:var(--font-display);
-  font-style:italic;
-  font-size:clamp(20px,2vw,26px);
-  color:var(--ink);
-  margin-top:30px;
-}
-.story-meta{
-  display:flex;gap:34px;flex-wrap:wrap;
-  margin-top:44px;padding-top:30px;
-  border-top:1px solid rgba(0,0,0,.12);
-}
-.story-meta div{display:flex;flex-direction:column;gap:6px;}
-.story-meta strong{
-  font-family:var(--font-display);
-  font-weight:400;
-  font-size:clamp(26px,2.6vw,36px);
-  line-height:1;
-  color:var(--ink);
-}
-.story-meta span{
-  font-family:var(--font-ui);
-  font-size:9px;letter-spacing:.26em;text-transform:uppercase;
-  color:var(--g500);
-}
+    /* ==========================================
+       NAVIGATION BAR
+       ========================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: transform 0.45s var(--ease-editorial), background 0.35s;
+    }
 
-/* ============================================================
-   MENU — Chapter 03 · dark
-   ============================================================ */
-.menu{
-  background:var(--char);
-  color:var(--paper);
-  position:relative;
-}
-.menu::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(900px 500px at 85% 0%, rgba(255,255,255,.05), transparent 60%);
-}
-.menu .kicker{color:var(--g500);}
-.menu .section-title em{color:var(--g500);}
-.menu .section-sub{color:var(--g500);}
+    /* Brand Logo Container - Never Crops or Distorts */
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--blue-dolphin);
+      height: 48px;
+      max-width: 220px;
+      position: relative;
+    }
 
-.menu-head{max-width:720px;margin-bottom:clamp(36px,5vw,56px);}
+    .logo-frame {
+      height: 40px;
+      width: auto;
+      max-width: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: visible;
+    }
 
-.tabs{
-  display:flex;flex-wrap:wrap;gap:10px;
-  margin-bottom:clamp(30px,4vw,48px);
-}
-.tab{
-  background:transparent;
-  border:1px solid rgba(255,255,255,.16);
-  color:var(--g300);
-  padding:11px 22px;
-  font-family:var(--font-ui);
-  font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
-  border-radius:999px;
-  transition:background .5s var(--ease-soft), color .5s var(--ease-soft),
-             border-color .5s var(--ease-soft), transform .4s var(--ease);
-}
-.tab:hover{border-color:rgba(255,255,255,.4);color:var(--white);}
-.tab.active{background:var(--paper);color:var(--ink);border-color:var(--paper);}
+    .brand-logo-img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.45));
+    }
 
-.menu-body{
-  display:grid;grid-template-columns:1.25fr .75fr;
-  gap:clamp(28px,5vw,70px);
-  align-items:start;
-}
-.dishes{list-style:none;margin:0;padding:0;}
-.dish{
-  display:grid;
-  grid-template-columns:auto 1fr auto;
-  gap:clamp(14px,2vw,28px);
-  align-items:baseline;
-  padding:24px 0;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  cursor:pointer;
-  transition:padding-left .6s var(--ease), border-color .5s var(--ease-soft);
-  position:relative;
-}
-.dish::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:0;
-  background:linear-gradient(90deg, rgba(255,255,255,.06),
+    /* Graceful SVG fallback if PNG not yet placed */
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .brand-logo-img.is-fallback {
+      display: none;
+    }
+    .brand-logo-img.is-fallback + .logo-fallback {
+      display: inline-flex;
+    }
+
+    .logo-monogram {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--blue-dolphin);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--blue-dolphin);
+    }
+
+    .logo-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-wordmark strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.22em;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    .logo-wordmark span {
+      font-size: 0.55rem;
+      letter-spacing: 0.28em;
+      color: var(--sea-lion);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Desktop Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 3rem);
+      list-style: none;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--sea-lion);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 0.5rem 0;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background: var(--blue-dolphin);
+      transition: width 0.35s var(--ease-editorial);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--blue-dolphin);
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-editorial {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1.4rem;
+      border: 1px solid var(--sea-lion);
+      background: transparent;
+      color: var(--blue-dolphin);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.35s, color 0.35s;
+    }
+
+    .btn-editorial::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--blue-dolphin);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.45s var(--ease-editorial);
+      z-index: -1;
+    }
+
+    .btn-editorial:hover {
+      color: var(--black-metal);
+      border-color: var(--blue-dolphin);
+    }
+
+    .btn-editorial:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn-editorial > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Mobile Menu Button */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--chimney);
+      color: var(--blue-dolphin);
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: var(--blue-dolphin);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ==========================================
+       MOBILE DRAWER
+       ========================================== */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 5, 5, 0.97);
+      padding: calc(var(--nav-height) + 2rem) 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateY(-100%);
+      transition: transform 0.55s var(--ease-editorial);
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .drawer-link {
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--blue-dolphin);
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 0.75rem;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .drawer-link span {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: var(--sea-lion);
+      letter-spacing: 0.2em;
+    }
+
+    /* ==========================================
+       PAGE SYSTEM (Multi-Page SPA)
+       ========================================== */
+    #app {
+      padding-top: var(--nav-height);
+      min-height: 100vh;
+    }
+
+    .page-view {
+      display: none;
+      opacity: 0;
+    }
+
+    .page-view.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ==========================================
+       PAGE 1: HOME / EDITORIAL COVER
+       ========================================== */
+    .hero-section {
+      position: relative;
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-bg-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, var(--chimney) 0%, var(--cinder) 48%, var(--black-metal) 100%);
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.72) contrast(1.08) saturate(0.75);
+      transform: scale(1.08);
+      will-change: transform;
+    }
+
+    .hero-bg-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(5, 5, 5, 0.55) 0%,
+        rgba(36, 41, 46, 0.45) 45%,
+        rgba(5, 5, 5, 0.92) 100%
+      );
+    }
+
+    /* Editorial vertical folio rail */
+    .hero-folio {
+      position: absolute;
+      top: 2.5rem;
+      right: clamp(1.25rem, 4vw, 3.5rem);
+      z-index: 2;
+      writing-mode: vertical-rl;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--blue-dolphin);
+      opacity: 0.75;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blue-dolphin);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      width: 42px;
+      height: 1px;
+      background: var(--blue-dolphin);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3rem, 8.2vw, 7.8rem);
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      color: var(--blue-dolphin);
+      max-width: 12ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--sea-lion);
+    }
+
+    .hero-subline {
+      max-width: 46ch;
+      font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+      font-weight: 300;
+      color: var(--blue-dolphin);
+      opacity: 0.88;
+      line-height: 1.75;
+    }
+
+    .hero-meta-card {
+      background: rgba(36, 41, 46, 0.78);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem 1.75rem;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(128, 138, 146, 0.2);
+      padding-bottom: 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-label {
+      color: var(--sea-lion);
+    }
+
+    .meta-val {
+      color: var(--blue-dolphin);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Marquee Ticker */
+    .marquee-strip {
+      background: var(--cinder);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 4rem;
+      will-change: transform;
+    }
+
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blue-dolphin);
+      display: inline-flex;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .marquee-item::after {
+      content: '✦';
+      color: var(--sea-lion);
+      font-size: 0.65rem;
+    }
+
+    /* Editorial Intro & Swatch Study */
+    .editorial-section {
+      padding: clamp(4rem, 9vw, 8.5rem) clamp(1.25rem, 4vw, 3.5rem);
+      position: relative;
+    }
+
+    .editorial-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: center;
+    }
+
+    .section-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sea-lion);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .editorial-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--blue-dolphin);
+      margin-bottom: 1.5rem;
+    }
+
+    .editorial-heading em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--sea-lion);
+    }
+
+    .editorial-body p {
+      font-family: var(--font-serif);
+      font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+      font-weight: 300;
+      line-height: 1.82;
+      color: var(--blue-dolphin);
+      opacity: 0.9;
+      margin-bottom: 1.25rem;
+    }
+
+    .drop-cap::first-letter {
+      font-family: var(--font-display);
+      float: left;
+      font-size: 4.1rem;
+      line-height: 0.78;
+      padding-right: 0.65rem;
+      padding-top: 0.2rem;
+      color: var(--blue-dolphin);
+    }
+
+    /* Interactive Palette Stack (Direct homage to reference image) */
+    .palette-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+    }
+
+    .palette-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 1.5rem;
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-editorial), border-color 0.3s;
+    }
+
+    .palette-card:hover {
+      transform: translateX(10px);
+      border-color: var(--blue-dolphin);
+    }
+
+    .palette-card-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .palette-card-code {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-align: right;
+      line-height: 1.5;
+      opacity: 0.85;
+    }
+
+    /* Signature Dishes */
+    .signatures-section {
+      background: var(--cinder);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: clamp(4rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    .container-wide {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .dish-card {
+      background: var(--black-metal);
+      border: 1px solid var(--border-hairline);
+      padding: 2.2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+      transition: transform 0.45s var(--ease-editorial), border-color 0.35s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--blue-dolphin);
+    }
+
+    .dish-number {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      color: var(--sea-lion);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .dish-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--blue-dolphin);
+      margin-bottom: 0.8rem;
+    }
+
+    .dish-desc {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--sea-lion);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .dish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--blue-dolphin);
+    }
+
+    /* ==========================================
+       PAGE 2: LA CARTE / MENU
+       ========================================== */
+    .page-hero-banner {
+      padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background: linear-gradient(180deg, var(--cinder) 0%, var(--black-metal) 100%);
+    }
+
+    .menu-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 2.5rem 0 3.5rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--chimney);
+      color: var(--sea-lion);
+      padding: 0.65rem 1.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--blue-dolphin);
+      color: var(--black-metal);
+      background: var(--blue-dolphin);
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem 4rem;
+    }
+
+    .menu-item {
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .menu-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .menu-item-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--blue-dolphin);
+    }
+
+    .menu-item-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--chimney);
+      margin: 0 0.5rem;
+    }
+
+    .menu-item-price {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--blue-dolphin);
+    }
+
+    .menu-item-desc {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--sea-lion);
+      font-style: italic;
+    }
+
+    /* ==========================================
+       PAGE 3: HERITAGE / MAISON 1968
+       ========================================== */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .timeline-card {
+      background: var(--cinder);
+      border: 1px solid var(--border-hairline);
+      padding: 2.2rem;
+    }
+
+    .timeline-year {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      color: var(--blue-dolphin);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-title {
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--sea-lion);
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================
+       PAGE 4: RESERVATIONS & CONTACT
+       ========================================== */
+    .reserve-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .reserve-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sea-lion);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      background: var(--cinder);
+      border: 1px solid var(--chimney);
+      padding: 0.95rem 1rem;
+      color: var(--blue-dolphin);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--blue-dolphin);
+    }
+
+    .address-card {
+      background: var(--cinder);
+      border: 1px solid var(--border-hairline);
+      padding: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .address-block {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: var(--blue-dolphin);
+    }
+
+    /* ==========================================
+       INNOVATIVE FOOTER WITH LOGO TREATMENT
+       ========================================== */
+    .site-footer {
+      background: var(--black-metal);
+      border-top: 1px solid var(--border-hairline);
+      padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Architectural Kinetic Plinth for Footer Logo */
+    .footer-plinth {
+      position: relative;
+      border: 1px solid var(--border-hairline);
+      background: linear-gradient(90deg, var(--cinder) 0%, var(--black-metal) 50%, var(--cinder) 100%);
+      padding: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      overflow: hidden;
+    }
+
+    .footer-plinth::before {
+      content: 'NEKZAD';
+      position: absolute;
+      right: -1rem;
+      bottom: -2.4rem;
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 14vw, 12rem);
+      letter-spacing: 0.1em;
+      color: rgba(189, 199, 206, 0.04);
+      pointer-events: none;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .footer-logo-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(5, 5, 5, 0.72);
+      border-left: 2px solid var(--blue-dolphin);
+      backdrop-filter: blur(8px);
+    }
+
+    .footer-logo-img {
+      height: 52px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+    }
+
+    .footer-plinth-caption {
+      position: relative;
+      z-index: 2;
+      max-width: 38ch;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--sea-lion);
+      font-style: italic;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      gap: 2.5rem;
+      max-width: 1320px;
+      margin: 0 auto 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sea-lion);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      color: var(--blue-dolphin);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 0.65rem;
+      opacity: 0.85;
+      transition: opacity 0.25s, transform 0.25s;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: var(--font-sans);
+    }
+
+    .footer-col a:hover {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sea-lion);
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9997;
+      background: var(--blue-dolphin);
+      color: var(--black-metal);
+      padding: 0.85rem 1.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: translateY(120%);
+      transition: transform 0.4s var(--ease-editorial);
+      pointer-events: none;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       RESPONSIVE DESIGN (MOBILE & TABLET)
+       ========================================== */
+    @media (max-width: 1024px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+      .hero-meta-card {
+        max-width: 420px;
+      }
+      .editorial-grid,
+      .reserve-layout {
+        grid-template-columns: 1fr;
+      }
+      .cards-3 {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --nav-height: 68px;
+      }
+      .nav-links,
+      .nav-actions .btn-editorial {
+        display: none;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+      .menu-list,
+      .timeline-grid,
+      .reserve-form {
+        grid-template-columns: 1fr;
+      }
+      .hero-folio {
+        display: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-logo-img {
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="preloader-top">
+      <span>Maison Nekzad · Mumbai</span>
+      <span>Est. 1968</span>
+    </div>
+    <div class="preloader-center">
+      <div class="preloader-title">NEKZAD</div>
+      <div class="preloader-bar-wrap">
+        <div id="preloader-bar"></div>
+      </div>
+    </div>
+    <div class="preloader-bottom">
+      <span>P.B. Marg · Colaba</span>
+      <span id="preloader-count">00%</span>
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- FIXED HEADER -->
+  <header class="site-header" id="site-header">
+    <a href="#home" class="brand-link" data-nav="home" aria-label="Nekzad Restaurant Home">
+      <div class="logo-frame">
+        <img
+          src="nekzad_logo.png"
+          alt="Nekzad Restaurant Logo"
+          class="brand-logo-img"
+          onerror="this.classList.add('is-fallback')"
+        />
+        <div class="logo-fallback" aria-hidden="true">
+          <span class="logo-monogram">N</span>
+          <span class="logo-wordmark">
+            <strong>Nekzad</strong>
+            <span>Est. 1968 · Mumbai</span>
+          </span>
+        </div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><button class="nav-link active" data-nav="home">01 · Journal</button></li>
+      <li><button class="nav-link" data-nav="menu">02 · La Carte</button></li>
+      <li><button class="nav-link" data-nav="heritage">03 · Heritage 1968</button></li>
+      <li><button class="nav-link" data-nav="reserve">04 · Réservations</button></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-editorial magnetic-btn" data-nav="reserve">
+        <span>Reserve Table</span>
+      </button>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <ul class="drawer-nav">
+      <li><button class="drawer-link" data-nav="home">Journal <span>01</span></button></li>
+      <li><button class="drawer-link" data-nav="menu">La Carte <span>02</span></button></li>
+      <li><button class="drawer-link" data-nav="heritage">Heritage 1968 <span>03</span></button></li>
+      <li><button class="drawer-link" data-nav="reserve">Réservations <span>04</span></button></li>
+    </ul>
+    <div style="font-size: 0.75rem; letter-spacing: 0.18em; color: var(--sea-lion);">
+      185/187 Bariya Building, P.B. Marg, Mumbai - 400005
+    </div>
+  </div>
+
+  <!-- MAIN MULTI-PAGE APP -->
+  <main id="app">
+
+    <!-- ==========================================
+         PAGE 1: HOME / EDITORIAL COVER
+         ========================================== -->
+    <section class="page-view active" id="page-home">
+      <div class="hero-section">
+        <div class="hero-bg-wrap">
+          <img
+            src="hero_nekzad.jpg"
+            alt="Nekzad Restaurant atmospheric interior and misty forest view"
+            class="hero-bg-img"
+            id="hero-parallax-img"
+          />
+        </div>
+
+        <div class="hero-folio">Issue N° 56 · Colaba, Bombay</div>
+
+        <div class="hero-content">
+          <div class="hero-text-group">
+            <div class="hero-kicker">Established 1968 · P.B. Marg</div>
+            <h1 class="hero-title">
+              The Art of <em>Quiet</em> Dining.
+            </h1>
+            <p class="hero-subline">
+              Suspended between slate mist and candlelit intimacy, Nekzad Restaurant has
+              curated European-Indian culinary salons on P.B. Marg since 1968.
+            </p>
+          </div>
+
+          <div class="hero-meta-card">
+            <div class="meta-row">
+              <span class="meta-label">Location</span>
+              <span class="meta-val">Mumbai · 400005</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Maison Since</span>
+              <span class="meta-val">1968</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Dinner Service</span>
+              <span class="meta-val">19:00 — 01:00</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Dress Code</span>
+              <span class="meta-val">Quiet Elegance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARQUEE TICKER -->
+      <div class="marquee-strip">
+        <div class="marquee-track" id="marquee-track">
+          <span class="marquee-item">Est. 1968</span>
+          <span class="marquee-item">185/187 Bariya Building · P.B. Marg</span>
+          <span class="marquee-item">Franco-Parsi & European Salon</span>
+          <span class="marquee-item">Mumbai 400005</span>
+          <span class="marquee-item">Private Cellar & Caviar</span>
+        </div>
+      </div>
+
+      <!-- EDITORIAL SPREAD + CHROMATIC STUDY (HOMAGE TO REFERENCE IMAGE) -->
+      <section class="editorial-section">
+        <div class="editorial-grid">
+          <div class="editorial-body reveal-up">
+            <span class="section-tag">01 · The Editorial Monograph</span>
+            <h2 class="editorial-heading">
+              A salon carved from <em>cinder, mist,</em> and old Bombay memory.
+            </h2>
+            <p class="drop-cap">
+              Behind black steel mullions on P.B. Marg, Nekzad Restaurant preserves the hush
+              of a European reading room and the warmth of a 1968 Bombay supper club.
+            </p>
+            <p>
+              Our interiors draw from a monochrome Nordic-Corsican palette—Cinder, Chimney,
+              Sea Lion, Blue Dolphin, and Black Metal—allowing conversation, silverware,
+              and slow-cooked aromas to take centre stage.
+            </p>
+          </div>
+
+          <div class="palette-stack reveal-stagger">
+            <div class="palette-card" style="background:#24292e; color:#bdc7ce;" data-hex="#24292e">
+              <span class="palette-card-name">Cinder</span>
+              <span class="palette-card-code">HEX: #24292e<br>RGB: 36, 41, 46</span>
+            </div>
+            <div class="palette-card" style="background:#4a5156; color:#e2e8ec;" data-hex="#4a5156">
+              <span class="palette-card-name">Chimney</span>
+              <span class="palette-card-code">HEX: #4a5156<br>RGB: 74, 81, 86</span>
+            </div>
+            <div class="palette-card" style="background:#808a92; color:#050505;" data-hex="#808a92">
+              <span class="palette-card-name">Sea Lion</span>
+              <span class="palette-card-code">HEX: #808a92<br>RGB: 128, 138, 146</span>
+            </div>
+            <div class="palette-card" style="background:#bdc7ce; color:#050505;" data-hex="#bdc7ce">
+              <span class="palette-card-name">Blue Dolphin</span>
+              <span class="palette-card-code">HEX: #bdc7ce<br>RGB: 189, 199, 206</span>
+            </div>
+            <div class="palette-card" style="background:#000000; color:#bdc7ce; border-color: rgba(189,199,206,0.28);" data-hex="#000000">
+              <span class="palette-card-name">Black Metal</span>
+              <span class="palette-card-code">HEX: #000000<br>RGB: 5, 5, 5</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNATURE DISHES -->
+      <section class="signatures-section">
+        <div class="container-wide">
+          <div class="section-header-row reveal-up">
+            <div>
+              <span class="section-tag">02 · Chef's Curated Plates</span>
+              <h2 class="editorial-heading" style="margin-bottom:0;">
+                Five decades of <em>quiet indulgence.</em>
+              </h2>
+            </div>
+            <button class="btn-editorial magnetic-btn" data-nav="menu">
+              <span>Explore Full La Carte</span>
+            </button>
+          </div>
+
+          <div class="cards-3 reveal-stagger">
+            <article class="dish-card">
+              <div>
+                <span class="dish-number">PLATE N° 01</span>
+                <h3 class="dish-title">Chimney-Smoked Duck à l'Orange</h3>
+                <p class="dish-desc">
+                  Aged Gressingham duck breast, burnt Seville orange reduction, wild pine
+                  juniper, and celeriac silk.
+                </p>
+              </div>
+              <div class="dish-footer">
+                <span>Signature Since 1974</span>
+                <span>₹ 1,850</span>
+              </div>
+            </article>
+
+            <article class="dish-card">
+              <div>
+                <span class="dish-number">PLATE N° 02</span>
+                <h3 class="dish-title">Blue Dolphin Caviar & Saffron Risotto</h3>
+                <p class="dish-desc">
+                  Carnaroli aged in Parmigiano rinds, Kashmiri saffron mist, and chilled
+                  Oscietra caviar pearls.
+                </p>
+              </div>
+              <div class="dish-footer">
+                <span>Maison Reserve</span>
+                <span>₹ 2,400</span>
+              </div>
+            </article>
+
+            <article class="dish-card">
+              <div>
+                <span class="dish-number">PLATE N° 03</span>
+                <h3 class="dish-title">Black Metal Truffle Chelo Kebab</h3>
+                <p class="dish-desc">
+                  Charcoal-kissed saffron chicken, black Périgord truffle butter, and
+                  caramelised shallot emulsion.
+                </p>
+              </div>
+              <div class="dish-footer">
+                <span>1968 Heritage Recipe</span>
+                <span>₹ 1,650</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==========================================
+         PAGE 2: LA CARTE / MENU
+         ========================================== -->
+    <section class="page-view" id="page-menu">
+      <div class="page-hero-banner">
+        <div class="container-wide">
+          <span class="section-tag">02 · Gastronomic Folio</span>
+          <h1 class="editorial-heading" style="max-width: 16ch;">
+            La Carte <em>Nekzad.</em>
+          </h1>
+          <p class="hero-subline">
+            A seasonal synthesis of European classical technique and Bombay spice-room
+            poetics. All plates are composed à la minute.
+          </p>
+        </div>
+      </div>
+
+      <section class="editorial-section" style="padding-top: 1rem;">
+        <div class="container-wide">
+          <div class="menu-filter-bar" id="menu-filters">
+            <button class="filter-btn active" data-filter="all">All Courses</button>
+            <button class="filter-btn" data-filter="entree">Entrées</button>
+            <button class="filter-btn" data-filter="main">Plats Principaux</button>
+            <button class="filter-btn" data-filter="dessert">Desserts & Cellar</button>
+          </div>
+
+          <div class="menu-list" id="menu-list">
+            <div class="menu-item" data-category="entree">
+              <div class="menu-item-top">
+                <span class="menu-item-name">Truffled Mushroom Velouté</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 780</span>
+              </div>
+              <p class="menu-item-desc">Forest chanterelles, chestnut cream, chive oil, brioche soldiers.</p>
+            </div>
+
+            <div class="menu-item" data-category="entree">
+              <div class="menu-item-top">
+                <span class="menu-item-name">Burrata & Black Fig Salad</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 920</span>
+              </div>
+              <p class="menu-item-desc">Apulian burrata, compressed figs, aged balsamic, toasted hazelnuts.</p>
+            </div>
+
+            <div class="menu-item" data-category="entree">
+              <div class="menu-item-top">
+                <span class="menu-item-name">Parsi-Style Mutton Cutlet Tartlet</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 890</span>
+              </div>
+              <p class="menu-item-desc">Slow-braised mutton mince, sourdough tartlet, mint-coriander oil.</p>
+            </div>
+
+            <div class="menu-item" data-category="main">
+              <div class="menu-item-top">
+                <span class="menu-item-name">Chimney-Smoked Duck à l'Orange</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 1,850</span>
+              </div>
+              <p class="menu-item-desc">Aged duck breast, burnt Seville orange glaze, celeriac purée.</p>
+            </div>
+
+            <div class="menu-item" data-category="main">
+              <div class="menu-item-top">
+                <span class="menu-item-name">Blue Dolphin Caviar & Saffron Risotto</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 2,400</span>
+              </div>
+              <p class="menu-item-desc">Aged Carnaroli, 24k saffron broth, Oscietra caviar.</p>
+            </div>
+
+            <div class="menu-item" data-category="main">
+              <div class="menu-item-top">
+                <span class="menu-item-name">Black Metal Truffle Chelo Kebab</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 1,650</span>
+              </div>
+              <p class="menu-item-desc">Charcoal saffron chicken, Périgord truffle butter, smoked tomato.</p>
+            </div>
+
+            <div class="menu-item" data-category="main">
+              <div class="menu-item-top">
+                <span class="menu-item-name">Line-Caught Sea Bass en Papillote</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 1,780</span>
+              </div>
+              <p class="menu-item-desc">Fennel pollen, Kaffir lime beurre blanc, samphire.</p>
+            </div>
+
+            <div class="menu-item" data-category="dessert">
+              <div class="menu-item-top">
+                <span class="menu-item-name">1968 Dark Chocolate & Sea Salt Soufflé</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 680</span>
+              </div>
+              <p class="menu-item-desc">70% Valrhona ganache, vanilla bean crème anglaise.</p>
+            </div>
+
+            <div class="menu-item" data-category="dessert">
+              <div class="menu-item-top">
+                <span class="menu-item-name">Cardamom Crème Brûlée</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 620</span>
+              </div>
+              <p class="menu-item-desc">Green Kerala cardamom, burnt sugar glass, rose tuile.</p>
+            </div>
+
+            <div class="menu-item" data-category="dessert">
+              <div class="menu-item-top">
+                <span class="menu-item-name">Sommelier's Reserve Pairing</span>
+                <span class="menu-item-dots"></span>
+                <span class="menu-item-price">₹ 3,200</span>
+              </div>
+              <p class="menu-item-desc">Four curated pours from Burgundy, Tuscany, and Nashik Highlands.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3: HERITAGE 1968
+         ========================================== -->
+    <section class="page-view" id="page-heritage">
+      <div class="page-hero-banner">
+        <div class="container-wide">
+          <span class="section-tag">03 · Maison Chronicle</span>
+          <h1 class="editorial-heading" style="max-width: 16ch;">
+            Fifty-six years on <em>P.B. Marg.</em>
+          </h1>
+          <p class="hero-subline">
+            Established in 1968 inside the historic Bariya Building, Nekzad has remained a
+            sanctuary for poets, architects, and discerning travellers.
+          </p>
+        </div>
+      </div>
+
+      <section class="editorial-section">
+        <div class="container-wide">
+          <div class="timeline-grid reveal-stagger">
+            <div class="timeline-card">
+              <div class="timeline-year">1968</div>
+              <div class="timeline-title">The Founding</div>
+              <p class="editorial-body" style="font-size:1.05rem;">
+                Nekzad opens its doors at 185/187 Bariya Building, P.B. Marg, introducing
+                Bombay to an intimate European-Iranian supper salon.
+              </p>
+            </div>
+
+            <div class="timeline-card">
+              <div class="timeline-year">1974</div>
+              <div class="timeline-title">The Smoked Duck Era</div>
+              <p class="editorial-body" style="font-size:1.05rem;">
+                Our signature Chimney-Smoked Duck à l'Orange is added to the carte and
+                remains unchanged in spirit for five decades.
+              </p>
+            </div>
+
+            <div class="timeline-card">
+              <div class="timeline-year">1992</div>
+              <div class="timeline-title">The Cellar & Reading Room</div>
+              <p class="editorial-body" style="font-size:1.05rem;">
+                The mezzanine wine cellar and monochrome reading lounge are unveiled,
+                clad in Cinder slate and blackened steel.
+              </p>
+            </div>
+
+            <div class="timeline-card">
+              <div class="timeline-year">2026</div>
+              <div class="timeline-title">The Architectural Revival</div>
+              <p class="editorial-body" style="font-size:1.05rem;">
+                A quiet restoration preserves the 1968 soul while framing the dining room
+                with floor-to-ceiling glass and mist-toned serenity.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==========================================
+         PAGE 4: RESERVATIONS & ADDRESS
+         ========================================== -->
+    <section class="page-view" id="page-reserve">
+      <div class="page-hero-banner">
+        <div class="container-wide">
+          <span class="section-tag">04 · Table Enquiry</span>
+          <h1 class="editorial-heading" style="max-width: 16ch;">
+            Les <em>Réservations.</em>
+          </h1>
+          <p class="hero-subline">
+            For evening service and private salon bookings at 185/187 Bariya Building,
+            P.B. Marg, Mumbai - 400005.
+          </p>
+        </div>
+      </div>
+
+      <section class="editorial-section">
+        <div class="reserve-layout">
+          <form class="reserve-form" id="reservation-form">
+            <div class="field-group">
+              <label class="field-label" for="res-name">Guest Name</label>
+              <input class="field-input" id="res-name" type="text" placeholder="Aarav Mehta" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="res-phone">Telephone</label>
+              <input class="field-input" id="res-phone" type="tel" placeholder="+91 98200 00000" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="res-date">Date</label>
+              <input class="field-input" id="res-date" type="date" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="res-guests">Party Size</label>
+              <select class="field-select" id="res-guests">
+                <option value="2">2 Guests · Intimate Table</option>
+                <option value="4">4 Guests · Salon Booth</option>
+                <option value="6">6 Guests · Cellar Alcove</option>
+                <option value="8">8+ Guests · Private Room</option>
+              </select>
+            </div>
+
+            <div class="field-group full">
+              <label class="field-label" for="res-notes">Dietary Notes or Occasion</label>
+              <textarea class="field-textarea" id="res-notes" rows="3" placeholder="Quiet corner preferred; vegetarian tasting menu..."></textarea>
+            </div>
+
+            <div class="field-group full">
+              <button type="submit" class="btn-editorial magnetic-btn" style="width:100%; padding: 1.1rem;">
+                <span>Request Reservation</span>
+              </button>
+            </div>
+          </form>
+
+          <aside class="address-card">
+            <div>
+              <span class="section-tag">Maison Address</span>
+              <p class="address-block">
+                185/187 Bariya Building,<br />
+                P.B. Marg,<br />
+                Mumbai - 400005
+              </p>
+            </div>
+
+            <div>
+              <span class="section-tag">Salon Hours</span>
+              <p class="address-block" style="font-size:1.05rem;">
+                Tuesday — Sunday · 12:30 to 15:00<br />
+                Dinner · 19:00 to 01:00<br />
+                Monday · Private Events Only
+              </p>
+            </div>
+
+            <div>
+              <span class="section-tag">Concierge</span>
+              <p class="address-block" style="font-size:1.05rem;">
+                reservations@nekzad1968.in<br />
+                +91 22 4000 1968
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- FOOTER WITH INNOVATIVE KINETIC LOGO PLINTH -->
+  <footer class="site-footer">
+    <div class="footer-plinth">
+      <div class="footer-logo-stage">
+        <img
+          src="nekzad_logo.png"
+          alt="Nekzad Restaurant Official Crest"
+          class="footer-logo-img"
+          onerror="this.classList.add('is-fallback')"
+        />
+      </div>
+      <p class="footer-plinth-caption">
+        “Est. 1968 · A quiet European-Indian dining salon on P.B. Marg, Mumbai.”
+      </p>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Maison Nekzad</h4>
+        <p>
+          185/187 Bariya Building,<br />
+          P.B. Marg, Mumbai - 400005<br />
+          Established 1968
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Journal</h4>
+        <a data-nav="home">Home Cover</a>
+        <a data-nav="menu">La Carte</a>
+        <a data-nav="heritage">Heritage 1968</a>
+        <a data-nav="reserve">Réservations</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Chromatic Code</h4>
+        <p>#24292E Cinder</p>
+        <p>#4A5156 Chimney</p>
+        <p>#808A92 Sea Lion</p>
+        <p>#BDC7CE Blue Dolphin</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Service</h4>
+        <p>Dinner: 19:00 — 01:00</p>
+        <p>Lunch: 12:30 — 15:00</p>
+        <p>+91 22 4000 1968</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 1968–2026 Nekzad Restaurant · Mumbai</span>
+      <span>Issue N° 56 · Editorial Folio</span>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast">Copied Palette Swatch</div>
+
+  <!-- ==========================================
+       GSAP ANIMATION & MULTI-PAGE ROUTER SCRIPT
+       ========================================== -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      gsap.fromTo(toastEl, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        gsap.to(toastEl, { y: 40, opacity: 0, duration: 0.3, onComplete: () => toastEl.classList.remove('show') });
+      }, 2200);
+    }
+
+    /* ------------------------------------------
+       1. PRELOADER TIMELINE
+       ------------------------------------------ */
+    const preloader = document.getElementById('preloader');
+    const preloaderBar = document.getElementById('preloader-bar');
+    const preloaderCount = document.getElementById('preloader-count');
+
+    const counterObj = { val: 0 };
+    const tlPre = gsap.timeline();
+
+    tlPre.to(counterObj, {
+      val: 100,
+      duration: 1.25,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        const p = Math.round(counterObj.val);
+        preloaderBar.style.width = p + '%';
+        preloaderCount.textContent = String(p).padStart(2, '0') + '%';
+      }
+    })
+    .to(preloader, {
+      yPercent: -100,
+      duration: 0.85,
+      ease: 'power4.inOut',
+      onComplete: () => {
+        preloader.style.display = 'none';
+        initPageAnimations('home');
+      }
+    });
+
+    /* ------------------------------------------
+       2. CUSTOM CURSOR (DESKTOP)
+       ------------------------------------------ */
+    const cursorDot = document.getElementById('cursor-dot');
+    const cursorRing = document.getElementById('cursor-ring');
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0, ringY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        gsap.set(cursorDot, { x: mouseX, y: mouseY });
+      });
+
+      gsap.ticker.add(() => {
+        ringX += (mouseX - ringX) * 0.16;
+        ringY += (mouseY - ringY) * 0.16;
+        gsap.set(cursorRing, { x: ringX, y: ringY });
+      });
+
+      document.querySelectorAll('button, a, .palette-card, .dish-card').forEach((el) => {
+        el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hover'));
+        el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hover'));
+      });
+    }
+
+    /* ------------------------------------------
+       3. MARQUEE INFINITE LOOP
+       ------------------------------------------ */
+    const marqueeTrack = document.getElementById('marquee-track');
+    if (marqueeTrack) {
+      marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+      gsap.to(marqueeTrack, {
+        xPercent: -50,
+        duration: 26,
+        ease: 'none',
+        repeat: -1
+      });
+    }
+
+    /* ------------------------------------------
+       4. HERO PARALLAX ON SCROLL
+       ------------------------------------------ */
+    const heroImg = document.getElementById('hero-parallax-img');
+    if (heroImg) {
+      gsap.to(heroImg, {
+        yPercent: 12,
+        scale: 1.14,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-section',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    }
+
+    /* ------------------------------------------
+       5. INTERACTIVE PALETTE CARDS (COPY HEX)
+       ------------------------------------------ */
+    document.querySelectorAll('.palette-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const hex = card.getAttribute('data-hex');
+        navigator.clipboard?.writeText(hex);
+        showToast(`Swatch ${hex} Copied`);
+      });
+    });
+
+    /* ------------------------------------------
+       6. MULTI-PAGE SPA ROUTER WITH GSAP TRANSITION
+       ------------------------------------------ */
+    const pageViews = document.querySelectorAll('.page-view');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+
+    function initPageAnimations(pageId) {
+      const activePage = document.getElementById('page-' + pageId);
+      if (!activePage) return;
+
+      // Kill previous scrollTriggers inside non-active views
+      ScrollTrigger.getAll().forEach((st) => st.kill());
+
+      // Refresh ScrollTrigger for new page
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+
+      if (pageId === 'home') {
+        // Hero entrance timeline
+        const heroTl = gsap.timeline();
+        heroTl.fromTo('.hero-kicker', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
+              .fromTo('.hero-title', { opacity: 0, y: 45 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, '-=0.45')
+              .fromTo('.hero-subline', { opacity: 0, y: 25 }, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }, '-=0.55')
+              .fromTo('.hero-meta-card', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6');
+
+        // ScrollTrigger reveals for home sections
+        gsap.utils.toArray('#page-home .reveal-up').forEach((el) => {
+          gsap.fromTo(el,
+            { y: 45, opacity: 0 },
+            {
+              y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+              scrollTrigger: { trigger: el, start: 'top 84%' }
+            }
+          );
+        });
+
+        const staggers = document.querySelectorAll('#page-home .reveal-stagger');
+        staggers.forEach((group) => {
+          gsap.fromTo(group.children,
+            { y: 40, opacity: 0 },
+            {
+              y: 0, opacity: 1, duration: 0.75, stagger: 0.12, ease: 'power3.out',
+              scrollTrigger: { trigger: group, start: 'top 82%' }
+            }
+          );
+        });
+      } else {
+        // Page banner + cards entrance for inner pages
+        const banner = activePage.querySelector('.page-hero-banner');
+        if (banner) {
+          gsap.fromTo(banner.children,
+            { y: 35, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.75, stagger: 0.1, ease: 'power3.out' }
+          );
+        }
+
+        const staggers = activePage.querySelectorAll('.reveal-stagger, .menu-list, .timeline-grid, .reserve-layout');
+        staggers.forEach((group) => {
+          gsap.fromTo(group.children,
+            { y: 30, opacity: 0 },
+            {
+              y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: 'power3.out',
+              scrollTrigger: { trigger: group, start: 'top 85%' }
+            }
+          );
+        });
+      }
+    }
+
+    function navigateTo(pageId) {
+      const current = document.querySelector('.page-view.active');
+      const target = document.getElementById('page-' + pageId);
+      if (!target || (current && current.id === 'page-' + pageId)) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Update nav active state
+      navLinks.forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === pageId);
+      });
+
+      // Close mobile drawer
+      mobileDrawer.classList.remove('open');
+
+      // Animate current out, target in
+      if (current) {
+        gsap.to(current, {
+          opacity: 0,
+          y: 18,
+          duration: 0.3,
+          ease: 'power2.in',
+          onComplete: () => {
+            current.classList.remove('active');
+            target.classList.add('active');
+            window.scrollTo(0, 0);
+            gsap.fromTo(target, { opacity: 0, y: 20 }, {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              ease: 'power3.out',
+              onComplete: () => initPageAnimations(pageId)
+            });
+          }
+        });
+      } else {
+        target.classList.add('active');
+        initPageAnimations(pageId);
+      }
+    }
+
+    // Bind navigation buttons
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = btn.getAttribute('data-nav');
+        navigateTo(page);
+      });
+    });
+
+    /* ------------------------------------------
+       7. MOBILE DRAWER TOGGLE
+       ------------------------------------------ */
+    const mobileToggle = document.getElementById('mobile-toggle');
+    mobileToggle.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+    });
+
+    /* ------------------------------------------
+       8. MENU CATEGORY FILTERING
+       ------------------------------------------ */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        menuItems.forEach((item) => {
+          const match = filter === 'all' || item.getAttribute('data-category') === filter;
+          if (match) {
+            item.style.display = 'flex';
+            gsap.fromTo(item, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' });
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    /* ------------------------------------------
+       9. RESERVATION FORM HANDLER
+       ------------------------------------------ */
+    const resForm = document.getElementById('reservation-form');
+    if (resForm) {
+      resForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('res-name').value;
+        showToast(`Merci, ${name}. Table Request Received.`);
+        resForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>
