@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Full Menu — Nekzad Restaurant · Mumbai</title>
-  <meta name="description" content="Nekzad Restaurant Full Menu — Chicken, Mutton, Biryani, Paneer, Chinese & Rice. Good Food, Tasty Food, Halal." />
+  <title>Nekzad Restaurant — Good Food, Tasty Food · Mumbai</title>
+  <meta name="description" content="Nekzad Restaurant — Est. 1968. Halal Mughlai, Tandoori, Biryani & Chinese meals on P.B. Marg, Mumbai." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,7 @@
       --serif:"Bodoni Moda", Georgia, "Times New Roman", serif;
       --sans:"Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
       --urdu:"Noto Nastaliq Urdu", serif;
+      --ease:cubic-bezier(.16,1,.3,1);
     }
 
     *{box-sizing:border-box}
@@ -34,20 +35,90 @@
       font-family:var(--sans);
       overflow-x:hidden;
       -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
     }
 
     a{color:inherit;text-decoration:none}
     button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
     img{display:block;max-width:100%;color:transparent}
-    img.img-fallback{background:#2b2623 !important}
 
-    h1,h2,h3,h4,.menu-title,.cat-head h3,.footer-title-stack strong,.footer-giant-name{
+    img.img-fallback{
+      object-fit:cover !important;
+      background:linear-gradient(135deg, #2b2623 0%, #4a423b 48%, #1f1b18 100%) !important;
+    }
+
+    h1, h2, h3, h4,
+    .strip-headline,
+    .plates-head h2,
+    .visit-title,
+    .monolith-title,
+    .row-info h3,
+    .footer-title-stack strong,
+    .footer-giant-name{
       font-family:var(--serif);
       font-style:normal;
       text-transform:uppercase;
+      letter-spacing:-.01em;
     }
 
-    /* TOP NAV */
+    /* PRELOADER */
+    #preloader{
+      position:fixed;
+      inset:0;
+      z-index:99999;
+      background:var(--black);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      transition:opacity .5s ease, visibility .5s ease;
+    }
+    #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+    .pre-wrap{
+      position:relative;
+      width:min(320px,80vw);
+      height:min(320px,80vw);
+      display:grid;
+      place-items:center;
+    }
+    .pre-svg{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      animation:spinSlow 18s linear infinite;
+    }
+    .pre-svg text{
+      font-family:var(--sans);
+      font-size:9.5px;
+      font-weight:500;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      fill:#f7f6f2;
+    }
+    .pre-center{
+      text-align:center;
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      padding:16px;
+    }
+    .pre-logo-box{
+      width:100px;
+      height:100px;
+      display:grid;
+      place-items:center;
+      background:#f7f6f2;
+      border-radius:50%;
+      padding:10px;
+      box-shadow:0 0 0 1px rgba(240,81,18,.52), 0 12px 30px rgba(0,0,0,.45);
+    }
+    .pre-logo-box img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+    .pre-txt{font-size:9px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#f7f6f2}
+    @keyframes spinSlow{to{transform:rotate(360deg)}}
+
+    /* TOP BLACK BAR */
     .top-nav{
       position:sticky;
       top:0;
@@ -107,288 +178,408 @@
       text-transform:uppercase;
       display:inline-block;
     }
+    .nav-cta:hover{background:#ff6324}
     .mobile-menu-btn{display:none;color:#fff;font-size:22px;width:38px;height:38px}
 
-    /* MENU HERO BANNER */
-    .menu-banner{
-      background:#000;
-      color:#fff;
-      text-align:center;
-      padding:clamp(44px,6vw,76px) 18px clamp(36px,4.5vw,56px);
-      border-bottom:3px solid var(--orange);
+    /* HERO BANNER */
+    .hero-banner{
+      position:relative;
+      width:100%;
+      height:clamp(330px, 38vw, 480px);
+      overflow:visible;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      background:radial-gradient(circle at 50% 42%, #8f7458 0%, #574333 52%, #2b1f17 100%);
     }
-    .menu-banner-kicker{
-      font-size:9.5px;
-      font-weight:700;
-      letter-spacing:.24em;
-      text-transform:uppercase;
-      color:var(--orange);
-      margin:0 0 12px;
+    .hero-bg-wrap{position:absolute;inset:0;overflow:hidden;z-index:1}
+    .hero-bg-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center 42%;
+      filter:sepia(.58) saturate(.95) brightness(.74) contrast(1.06) blur(1.2px);
+      transform:scale(1.04);
     }
-    .menu-banner h1{
-      margin:0 0 10px;
-      font-family:var(--serif);
-      font-weight:700;
-      font-size:clamp(2.4rem,6.8vw,6rem);
-      line-height:.95;
-      color:var(--orange);
-      text-transform:uppercase;
+    .hero-bg-wrap::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(30,18,10,.34) 0%, rgba(45,28,16,.22) 50%, rgba(20,12,8,.46) 100%);
     }
-    .menu-banner p{
+    .hero-giant-type{
+      position:relative;
+      z-index:2;
+      width:100%;
+      max-width:1540px;
       margin:0 auto;
-      max-width:500px;
-      font-size:12px;
-      line-height:1.6;
-      color:rgba(255,255,255,.74);
-      text-transform:uppercase;
-      letter-spacing:.14em;
+      padding:0 8px;
+      text-align:center;
+      pointer-events:none;
+      user-select:none;
     }
-
-    /* MENU SECTION */
-    .menu-section{
-      background:var(--white);
-      padding:clamp(44px,6vw,80px) clamp(16px,4.2vw,56px) clamp(64px,8vw,104px);
-    }
-    .menu-inner{max-width:1240px;margin:0 auto}
-
-    .menu-classics{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:12px;
-      margin-bottom:26px;
-    }
-    .classic-card{
-      background:#000;
-      color:#fff;
-      padding:14px 16px;
-      text-align:left;
-      border-left:3px solid var(--orange);
-    }
-    .classic-card span{
-      display:block;
-      font-size:8.5px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
-      color:var(--orange);
-      margin-bottom:4px;
-    }
-    .classic-card strong{
+    .hero-giant-type .line{
       display:block;
       font-family:var(--serif);
-      font-size:1.08rem;
       font-weight:700;
+      font-size:clamp(3.4rem, 13.4vw, 11.8rem);
+      line-height:.84;
+      letter-spacing:-.025em;
       text-transform:uppercase;
+      color:var(--orange);
+      white-space:nowrap;
+      text-shadow:0 8px 32px rgba(0,0,0,.16);
     }
-    .classic-card em{
-      font-style:normal;
-      font-size:.94rem;
-      font-weight:600;
-      color:#f7f6f2;
+    .hero-giant-type .line + .line{margin-top:clamp(8px, 1.4vw, 20px)}
+
+    .hero-card-wrap{
+      position:absolute;
+      left:50%;
+      top:clamp(56px, 6.8vw, 92px);
+      transform:translateX(-50%);
+      z-index:6;
+      width:clamp(146px, 19.5vw, 248px);
+    }
+    .hero-card{
+      width:100%;
+      aspect-ratio:3 / 4.05;
+      overflow:hidden;
+      background:linear-gradient(155deg, #d9d6d0 0%, #b9b4ac 45%, #8c8780 100%);
+      box-shadow:0 16px 38px rgba(0,0,0,.26);
+      position:relative;
+      cursor:pointer;
+    }
+    .hero-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter:grayscale(100%) contrast(1.08) brightness(.95);
+      transition:transform .7s var(--ease);
+    }
+    .hero-card:hover img{transform:scale(1.03)}
+    .hero-card-tag{
+      position:absolute;
+      left:8px;
+      bottom:8px;
+      background:rgba(8,7,6,.82);
+      color:#fff;
+      font-size:7.5px;
+      letter-spacing:.15em;
+      text-transform:uppercase;
+      padding:4px 7px;
     }
 
-    .menu-controls{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:12px;
-      margin-bottom:24px;
-      padding-bottom:16px;
-      border-bottom:1.5px solid var(--ink);
+    /* COMPACT WIDE WHITE STRIP */
+    .white-strip{
+      position:relative;
+      background:var(--white);
+      text-align:center;
+      padding:clamp(52px, 5.6vw, 78px) clamp(14px, 3vw, 40px) clamp(30px, 3.4vw, 44px);
     }
-    .menu-tabs{display:flex;flex-wrap:wrap;gap:6px}
-    .menu-tab{
-      padding:8px 13px;
-      border:1px solid var(--line-light);
-      background:#fff;
-      font-size:9.6px;
+    .white-inner{max-width:1180px;width:100%;margin:0 auto}
+    .strip-kicker{
+      margin:0 0 10px;
+      font-size:9px;
       font-weight:600;
-      letter-spacing:.12em;
+      letter-spacing:.22em;
       text-transform:uppercase;
       color:var(--ink);
-      transition:all .2s;
     }
-    .menu-tab:hover,.menu-tab.active{
-      background:var(--orange);
-      border-color:var(--orange);
-      color:#fff;
-    }
-    .menu-search{
-      padding:8px 13px;
-      border:1px solid var(--line-light);
-      background:#fff;
-      font-family:var(--sans);
-      font-size:11.8px;
+    .strip-headline{
+      margin:0 auto 14px;
+      width:100%;
+      font-family:var(--serif);
+      font-weight:700;
+      font-size:clamp(1.22rem, 3.55vw, 3.25rem);
+      line-height:1.12;
+      letter-spacing:-.015em;
       color:var(--ink);
-      min-width:220px;
-      outline:none;
-    }
-    .menu-search:focus{border-color:var(--orange)}
-
-    .menu-grid{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:24px 30px;
-      align-items:start;
-    }
-    .menu-category{background:#fff;border:1px solid var(--line-light)}
-    .menu-category.hidden{display:none}
-    .cat-head{
-      background:#111;
-      color:#fff;
-      padding:10px 15px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-    }
-    .cat-head h3{margin:0;font-size:1.08rem;font-weight:700;text-transform:uppercase}
-    .cat-head span{font-size:10px;font-weight:700;color:var(--orange)}
-    .menu-list{list-style:none;margin:0;padding:5px 0}
-    .menu-item{
-      display:flex;
-      justify-content:space-between;
-      align-items:baseline;
-      gap:12px;
-      padding:8px 15px;
-      border-bottom:1px solid rgba(18,16,14,.06);
-    }
-    .menu-item:last-child{border-bottom:0}
-    .menu-item:hover{background:var(--white)}
-    .menu-item.hidden{display:none}
-    .item-name{font-size:13.2px;font-weight:500;color:var(--ink)}
-    .item-sub{font-size:10.4px;color:var(--muted);margin-left:4px}
-    .item-price{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink);white-space:nowrap}
-    .item-price.ask{
-      font-family:var(--sans);
-      font-size:9.4px;
-      letter-spacing:.12em;
       text-transform:uppercase;
+    }
+    .strip-headline .h-line{display:block;white-space:nowrap}
+    .strip-copy{
+      max-width:470px;
+      margin:0 auto 18px;
+      font-size:clamp(.78rem, .92vw, .9rem);
+      line-height:1.56;
       color:var(--muted);
     }
-    .menu-footnote{
-      margin-top:22px;
-      padding-top:16px;
+    .strip-cta-row{display:flex;justify-content:center;align-items:center;gap:12px}
+    .orange-btn{
+      display:inline-block;
+      background:var(--orange);
+      color:#fff;
+      padding:10px 20px;
+      font-size:9px;
+      font-weight:700;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      transition:background .2s, transform .2s;
+    }
+    .orange-btn:hover{background:#ff6324;transform:translateY(-1px)}
+
+    .press-row{
+      max-width:1040px;
+      width:100%;
+      margin:clamp(22px, 2.8vw, 34px) auto 0;
+      padding:14px 4px 0;
       border-top:1px solid var(--line-light);
       display:flex;
+      align-items:baseline;
       justify-content:space-between;
-      flex-wrap:wrap;
-      gap:12px;
-      font-size:11px;
-      color:var(--muted);
+      flex-wrap:nowrap;
+      gap:8px;
+      color:var(--ink);
+    }
+    .pm-1{font-family:var(--serif);font-size:clamp(.68rem,1.3vw,1.25rem);letter-spacing:.12em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+    .pm-2{font-family:var(--serif);font-size:clamp(.82rem,1.75vw,1.65rem);letter-spacing:.06em;text-transform:uppercase;font-weight:400;white-space:nowrap}
+    .pm-3{font-family:var(--serif);font-size:clamp(.88rem,1.85vw,1.75rem);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+    .pm-4{font-family:var(--serif);font-size:clamp(.76rem,1.55vw,1.42rem);font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+    .pm-5{font-family:var(--serif);font-size:clamp(.68rem,1.3vw,1.18rem);font-weight:600;text-transform:uppercase;white-space:nowrap}
+
+    /* DARK STATEMENT SLIDER */
+    .statement-slider{
+      position:relative;
+      min-height:clamp(360px, 42vw, 510px);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      background:#140f0c;
+      color:#fff;
+      text-align:center;
+      padding:48px 68px;
+    }
+    .slider-bg{position:absolute;inset:0;z-index:1}
+    .slider-bg img{
+      width:100%;height:100%;object-fit:cover;object-position:center;
+      filter:sepia(.35) brightness(.44) contrast(1.08) saturate(.88);
+      transition:opacity .35s ease;
+    }
+    .slider-bg::after{
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(circle at center, rgba(16,12,10,.26), rgba(12,9,8,.68));
+    }
+    .slider-bg.logo-mode{display:grid;place-items:center;background:#12100e}
+    .slider-bg.logo-mode img{
+      width:auto;height:min(54vh,340px);max-width:72vw;object-fit:contain;
+      background:#f7f6f2;padding:20px;filter:none;
+    }
+    .slider-bg.logo-mode::after{background:rgba(12,9,8,.55)}
+
+    .slider-content{position:relative;z-index:3;max-width:760px}
+    .slider-kicker{
+      margin:0 0 12px;
+      font-size:9px;font-weight:600;letter-spacing:.2em;
+      text-transform:uppercase;color:rgba(255,255,255,.78);
+    }
+    .slider-quote{
+      margin:0;
+      font-family:var(--serif);
+      font-weight:600;
+      font-size:clamp(1.35rem, 2.85vw, 2.55rem);
+      line-height:1.18;
+      text-transform:uppercase;
+      color:#fff;
+    }
+    .slider-arrow{
+      position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+      width:38px;height:38px;display:grid;place-items:center;
+      color:#fff;font-size:17px;transition:color .2s, transform .2s;
+    }
+    .slider-arrow:hover{color:var(--orange);transform:translateY(-50%) scale(1.08)}
+    .slider-arrow.prev{left:18px}
+    .slider-arrow.next{right:18px}
+    .slider-counter{
+      position:absolute;right:20px;bottom:12px;z-index:5;
+      font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.7);
+    }
+
+    /* SOLID BLACK MONOLITH */
+    .black-monolith{
+      background:var(--black);
+      color:#fff;
+      padding:clamp(60px, 7.5vw, 100px) 20px clamp(54px, 6.5vw, 86px);
+      text-align:center;
+    }
+    .monolith-inner{max-width:1080px;margin:0 auto}
+    .monolith-title{
+      margin:0;
+      font-family:var(--serif);
+      font-weight:600;
+      font-size:clamp(2.55rem, 7.4vw, 7.2rem);
+      line-height:.96;
+      text-transform:uppercase;
+      color:var(--orange);
+    }
+    .monolith-sub{
+      margin:20px auto 24px;
+      max-width:470px;
+      color:rgba(255,255,255,.74);
+      font-size:.88rem;
+      line-height:1.66;
+    }
+    .monolith-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .black-monolith .orange-btn{background:#fff;color:#000}
+    .black-monolith .orange-btn:hover{background:var(--orange);color:#fff}
+
+    /* PLATES INDEX */
+    .plates-section{
+      background:var(--white-pure);
+      padding:clamp(56px, 7vw, 90px) clamp(16px, 4.2vw, 56px);
+      border-top:1px solid var(--line-light);
+    }
+    .plates-inner{max-width:1240px;margin:0 auto}
+    .plates-head{
+      text-align:center;margin-bottom:28px;padding-bottom:16px;
+      border-bottom:1.5px solid var(--ink);
+    }
+    .plates-head h2{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,3.6vw,3rem);text-transform:uppercase}
+    .plates-hint{font-size:9.2px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+    .plates-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,54px);align-items:start}
+    .plate-preview-wrap{position:sticky;top:84px}
+    .plate-preview-box{
+      position:relative;aspect-ratio:4 / 3.15;overflow:hidden;
+      background:#e5dfd5;border:1px solid var(--line-light);
+    }
+    .plate-preview-box img{width:100%;height:100%;object-fit:cover}
+    .plate-preview-box.logo-preview{background:#fff}
+    .plate-preview-box.logo-preview img{object-fit:contain;padding:30px;mix-blend-mode:multiply}
+    .preview-badge{
+      position:absolute;top:10px;left:10px;background:#000;color:#fff;
+      font-size:8.8px;letter-spacing:.16em;padding:5px 8px;text-transform:uppercase;
+    }
+    .preview-caption{
+      display:flex;justify-content:space-between;padding-top:9px;
+      font-size:9.2px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    }
+    .preview-caption strong{color:var(--orange)}
+    .plate-rows{border-top:1px solid var(--ink)}
+    .plate-row{
+      display:grid;grid-template-columns:72px 1fr auto;gap:15px;align-items:center;
+      padding:14px 0;border-bottom:1px solid var(--line-light);
+      cursor:pointer;outline:none;transition:padding-left .25s var(--ease), background .25s;
+    }
+    .plate-row:hover,.plate-row.active,.plate-row:focus-visible{
+      padding-left:8px;background:rgba(240,81,18,.05);
+    }
+    .row-thumb{width:72px;height:52px;overflow:hidden;background:#e5dfd5;border:1px solid var(--line-light)}
+    .row-thumb img{width:100%;height:100%;object-fit:cover}
+    .plate-row[data-key="logo"] .row-thumb img{object-fit:contain;padding:4px;background:#fff;mix-blend-mode:multiply}
+    .row-info h3{margin:0 0 3px;font-family:var(--serif);font-size:1rem;font-weight:700;text-transform:uppercase}
+    .row-info p{margin:0;font-size:11.2px;line-height:1.46;color:var(--muted)}
+    .row-num{font-family:var(--serif);font-size:1.18rem;color:var(--ink)}
+
+    /* VISIT SECTION */
+    .visit-section{
+      background:var(--white);
+      padding:clamp(52px,6.5vw,86px) clamp(16px,4.2vw,56px);
+      border-top:1px solid var(--line-light);
+      text-align:center;
+    }
+    .visit-inner{max-width:740px;margin:0 auto}
+    .visit-kicker{font-size:9.2px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin:0 0 8px}
+    .visit-title{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.2vw,3.6rem);text-transform:uppercase}
+    .visit-lead{
+      margin:0 auto 20px;max-width:560px;font-family:var(--serif);
+      font-size:clamp(1.06rem,1.75vw,1.42rem);line-height:1.44;color:var(--ink);
+    }
+    .visit-phones{
+      display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+      font-family:var(--serif);font-size:1.08rem;font-weight:700;margin-bottom:18px;
     }
 
     /* FOOTER */
     .site-footer{background:#000;color:#f7f6f2;border-top:3px solid var(--orange)}
     .footer-top{
-      max-width:1200px;
-      margin:0 auto;
+      max-width:1200px;margin:0 auto;
       padding:clamp(42px,5.5vw,72px) clamp(16px,4.2vw,56px) clamp(30px,4vw,50px);
-      display:grid;
-      grid-template-columns:1.25fr .95fr .8fr;
-      gap:clamp(26px,3.8vw,48px);
-      align-items:start;
+      display:grid;grid-template-columns:1.25fr .95fr .8fr;
+      gap:clamp(26px,3.8vw,48px);align-items:start;
     }
     .footer-emblem-row{display:flex;align-items:center;gap:15px;margin-bottom:14px}
     .footer-emblem{
-      width:62px;
-      height:62px;
-      border-radius:50%;
-      background:#f7f6f2;
-      padding:8px;
-      display:grid;
-      place-items:center;
-      flex:0 0 auto;
+      width:62px;height:62px;border-radius:50%;background:#f7f6f2;
+      padding:8px;display:grid;place-items:center;flex:0 0 auto;
     }
     .footer-emblem img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-    .footer-title-stack strong{display:block;font-size:clamp(1.3rem,1.95vw,1.72rem);font-weight:700;color:#fff;text-transform:uppercase}
+    .footer-title-stack strong{display:block;font-family:var(--serif);font-size:clamp(1.3rem,1.95vw,1.72rem);font-weight:700;color:#fff;text-transform:uppercase}
     .footer-title-stack span{display:block;margin-top:4px;font-size:8.8px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:600}
     .footer-urdu-feature{
-      font-family:var(--urdu);
-      font-size:clamp(1.7rem,2.8vw,2.35rem);
-      color:var(--orange);
-      direction:rtl;
-      line-height:2;
-      margin:0 0 8px;
+      font-family:var(--urdu);font-size:clamp(1.7rem,2.8vw,2.35rem);
+      color:var(--orange);direction:rtl;line-height:2;margin:0 0 8px;
     }
     .footer-statement{margin:0;max-width:390px;color:rgba(247,246,242,.72);font-size:.88rem;line-height:1.7}
     .footer-col h4{margin:0 0 12px;font-size:9.2px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--orange)}
     .footer-address{
-      font-style:normal;
-      font-family:var(--serif);
-      font-size:clamp(1.05rem,1.6vw,1.32rem);
-      line-height:1.46;
-      color:#fff;
-      margin:0 0 14px;
+      font-style:normal;font-family:var(--serif);
+      font-size:clamp(1.05rem,1.6vw,1.32rem);line-height:1.46;color:#fff;margin:0 0 14px;
     }
     .footer-address small{display:block;font-family:var(--sans);font-size:9.2px;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,246,242,.55);margin-bottom:6px}
     .footer-maps-link{
-      display:inline-block;
-      font-size:9.2px;
-      font-weight:700;
-      letter-spacing:.18em;
-      text-transform:uppercase;
-      color:#fff;
-      padding-bottom:3px;
-      border-bottom:1px solid var(--orange);
+      display:inline-block;font-size:9.2px;font-weight:700;letter-spacing:.18em;
+      text-transform:uppercase;color:#fff;padding-bottom:3px;border-bottom:1px solid var(--orange);
     }
+    .footer-maps-link:hover{color:var(--orange)}
     .footer-hours-list{
-      list-style:none;
-      margin:0 0 14px;
-      padding:0;
-      display:flex;
-      flex-direction:column;
-      gap:7px;
-      font-size:11.6px;
-      color:rgba(247,246,242,.76);
-      line-height:1.5;
+      list-style:none;margin:0 0 14px;padding:0;
+      display:flex;flex-direction:column;gap:7px;
+      font-size:11.6px;color:rgba(247,246,242,.76);line-height:1.5;
     }
     .footer-hours-list strong{color:#fff}
     .footer-nav-links{display:flex;flex-wrap:wrap;gap:8px 15px}
     .footer-nav-links a{font-size:9.2px;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,246,242,.72)}
     .footer-nav-links a:hover{color:var(--orange)}
     .footer-wordmark-strip{
-      border-top:1px solid rgba(255,255,255,.12);
-      border-bottom:1px solid rgba(255,255,255,.12);
-      padding:clamp(14px,1.9vw,22px) 0;
-      background:#050404;
+      border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);
+      padding:clamp(14px,1.9vw,22px) 0;background:#050404;
     }
     .footer-wordmark-inner{
-      max-width:1200px;
-      margin:0 auto;
-      padding:0 clamp(16px,4.2vw,56px);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:14px;
+      max-width:1200px;margin:0 auto;padding:0 clamp(16px,4.2vw,56px);
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
     }
-    .footer-giant-name{margin:0;font-size:clamp(1.75rem,5vw,4.6rem);line-height:1;text-transform:uppercase;color:var(--orange)}
+    .footer-giant-name{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(1.75rem,5vw,4.6rem);line-height:1;text-transform:uppercase;color:var(--orange)}
     .footer-top-btn{
-      font-size:9.2px;
-      font-weight:700;
-      letter-spacing:.2em;
-      text-transform:uppercase;
-      color:#fff;
-      padding:9px 15px;
-      border:1px solid rgba(255,255,255,.3);
+      font-size:9.2px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+      color:#fff;padding:9px 15px;border:1px solid rgba(255,255,255,.3);
     }
     .footer-top-btn:hover{background:var(--orange);border-color:var(--orange)}
     .footer-bottom{
-      max-width:1200px;
-      margin:0 auto;
-      padding:14px clamp(16px,4.2vw,56px);
-      display:flex;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:8px;
-      font-size:8.8px;
-      letter-spacing:.18em;
-      text-transform:uppercase;
-      color:rgba(247,246,242,.55);
+      max-width:1200px;margin:0 auto;padding:14px clamp(16px,4.2vw,56px);
+      display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+      font-size:8.8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,246,242,.55);
     }
 
+    /* LIGHTBOX */
+    .lightbox{
+      position:fixed;inset:0;z-index:99990;background:rgba(8,7,6,.95);
+      display:grid;grid-template-rows:auto 1fr auto;
+      opacity:0;visibility:hidden;transition:opacity .26s ease, visibility .26s ease;
+    }
+    .lightbox.open{opacity:1;visibility:visible}
+    .lb-top{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:13px 22px;border-bottom:1px solid var(--line-dark);color:#fff;
+      font-size:9.2px;letter-spacing:.2em;text-transform:uppercase;
+    }
+    .lb-close{
+      color:#fff;font-size:9.2px;font-weight:600;letter-spacing:.2em;
+      text-transform:uppercase;padding:6px 11px;border:1px solid rgba(255,255,255,.32);
+    }
+    .lb-close:hover{background:var(--orange);border-color:var(--orange)}
+    .lb-stage{display:grid;place-items:center;padding:20px}
+    .lb-stage img{max-width:92vw;max-height:72vh;object-fit:contain;border:1px solid rgba(255,255,255,.18);background:#000}
+    .lb-stage img.logo-modal{background:#f7f6f2;padding:20px}
+    .lb-bottom{
+      display:flex;justify-content:space-between;padding:12px 22px;
+      border-top:1px solid var(--line-dark);color:rgba(255,255,255,.75);
+      font-size:9.2px;letter-spacing:.18em;text-transform:uppercase;
+    }
+
+    /* RESPONSIVE */
     @media (max-width: 1020px){
-      .menu-classics{grid-template-columns:repeat(2,1fr)}
+      .plates-layout{grid-template-columns:1fr}
+      .plate-preview-wrap{position:static}
       .footer-top{grid-template-columns:1fr 1fr}
       .footer-brand-col{grid-column:1 / -1}
     }
@@ -397,30 +588,73 @@
       .nav-urdu{display:none}
       .mobile-menu-btn{display:grid;place-items:center}
       .nav-links{
-        position:absolute;
-        top:58px;
-        left:0;
-        right:0;
-        background:#000;
-        flex-direction:column;
-        align-items:flex-start;
-        gap:0;
-        padding:6px 20px 18px;
-        border-bottom:1px solid var(--line-dark);
-        display:none;
+        position:absolute;top:58px;left:0;right:0;background:#000;
+        flex-direction:column;align-items:flex-start;gap:0;
+        padding:6px 20px 18px;border-bottom:1px solid var(--line-dark);display:none;
       }
       .nav-links.open{display:flex}
       .nav-links li{width:100%;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}
       .nav-links li:last-child{border-bottom:0;padding-top:14px}
     }
     @media (max-width: 720px){
-      .menu-grid{grid-template-columns:1fr}
-      .menu-classics{grid-template-columns:1fr 1fr;gap:10px}
+      .hero-banner{height:clamp(250px, 68vw, 330px)}
+      .hero-giant-type{padding:0 4px}
+      .hero-giant-type .line{font-size:clamp(2.65rem, 19.2vw, 5.6rem);line-height:.86}
+      .hero-giant-type .line + .line{margin-top:14px}
+      .hero-card-wrap{top:clamp(48px, 14vw, 78px);width:clamp(112px, 29.5vw, 146px)}
+      .hero-card{aspect-ratio:3 / 3.95}
+
+      .white-strip{padding:clamp(34px, 9.5vw, 52px) 12px 30px}
+      .strip-kicker{font-size:8px;letter-spacing:.18em;margin-bottom:8px}
+      .strip-headline{font-size:clamp(1.05rem, 5.45vw, 1.72rem);line-height:1.14;margin-bottom:12px}
+      .strip-copy{max-width:340px;font-size:11.4px;line-height:1.56;margin-bottom:16px}
+      .orange-btn{padding:9px 17px;font-size:8.5px}
+
+      .press-row{margin-top:22px;padding-top:12px;gap:4px;flex-wrap:nowrap;justify-content:space-between}
+      .pm-1{font-size:clamp(.52rem, 2.25vw, .72rem)}
+      .pm-2{font-size:clamp(.62rem, 2.75vw, .86rem)}
+      .pm-3{font-size:clamp(.68rem, 3vw, .95rem)}
+      .pm-4{font-size:clamp(.58rem, 2.55vw, .8rem)}
+      .pm-5{font-size:clamp(.52rem, 2.25vw, .72rem)}
+
+      .statement-slider{padding:44px 34px}
+      .slider-arrow.prev{left:6px}
+      .slider-arrow.next{right:6px}
       .footer-top{grid-template-columns:1fr}
+    }
+    @media (max-width: 390px){
+      .hero-giant-type .line{font-size:clamp(2.4rem, 18.6vw, 4.6rem)}
+      .hero-card-wrap{width:clamp(106px, 28.5vw, 132px)}
+      .strip-headline{font-size:clamp(.98rem, 5.3vw, 1.5rem)}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important}
     }
   </style>
 </head>
 <body>
+
+  <!-- PRELOADER -->
+  <div id="preloader" aria-label="Loading Nekzad Restaurant">
+    <div class="pre-wrap">
+      <svg class="pre-svg" viewBox="0 0 360 360" aria-hidden="true">
+        <defs>
+          <path id="preArc" d="M 180,180 m -132,0 a 132,132 0 1,1 264,0 a 132,132 0 1,1 -264,0" />
+        </defs>
+        <text>
+          <textPath href="#preArc" startOffset="0%">
+            NEKZAD RESTAURANT · GOOD FOOD, TASTY FOOD · HALAL ·
+          </textPath>
+        </text>
+      </svg>
+      <div class="pre-center">
+        <div class="pre-logo-box">
+          <img data-img="logo" alt="" />
+        </div>
+        <div class="pre-txt">NEKZAD RESTAURANT</div>
+      </div>
+    </div>
+  </div>
 
   <!-- TOP BLACK BAR -->
   <header class="top-nav">
@@ -433,212 +667,193 @@
 
     <ul class="nav-links" id="navLinks">
       <li><a href="./index.html">HOME</a></li>
-      <li><a href="./index.html#about">ABOUT</a></li>
+      <li><a href="#about">ABOUT</a></li>
       <li><a href="./menu.html">MENU</a></li>
-      <li><a href="./index.html#inside">INSIDE LOOK</a></li>
-      <li><a href="./index.html#visit">CONTACT</a></li>
-      <li><a href="./index.html#footer" class="nav-cta">VISIT US</a></li>
+      <li><a href="#inside">INSIDE LOOK</a></li>
+      <li><a href="#visit">CONTACT</a></li>
+      <li><a href="#footer" class="nav-cta">VISIT US</a></li>
     </ul>
   </header>
 
-  <main>
-    <!-- MENU HERO BANNER -->
-    <section class="menu-banner">
-      <p class="menu-banner-kicker">GOOD FOOD, TASTY FOOD · HALAL</p>
-      <h1>THE FULL MENU</h1>
-      <p>EVERY DISH PREPARED FRESH TO ORDER · PORTION COUNTS &amp; HALF / FULL TANDOORI MARKED</p>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero-banner">
+      <div class="hero-bg-wrap">
+        <img id="heroBg" data-img="corner" alt="" />
+      </div>
+
+      <div class="hero-giant-type" id="heroGiantType">
+        <span class="line">NEKZAD</span>
+        <span class="line">RESTAURANT</span>
+      </div>
+
+      <div class="hero-card-wrap">
+        <div class="hero-card" id="heroCardBtn" role="button" tabindex="0" title="Click to cycle plates">
+          <img id="heroCardImg" data-img="dining" alt="" />
+          <span class="hero-card-tag" id="heroCardTag">PLATE 06 · DINING HALL</span>
+        </div>
+      </div>
     </section>
 
-    <!-- MENU BODY -->
-    <section class="menu-section">
-      <div class="menu-inner">
-
-        <div class="menu-classics">
-          <div class="classic-card"><span>EVERYDAY THALI</span><strong>VEG THALI</strong><em>₹70</em></div>
-          <div class="classic-card"><span>HOUSE BIRYANI</span><strong>CHICKEN DUM BIRYANI</strong><em>₹70</em></div>
-          <div class="classic-card"><span>FRESH BREAD</span><strong>BUTTER NAAN</strong><em>₹15</em></div>
-          <div class="classic-card"><span>MUTTON SIGNATURE</span><strong>NEKZAD (5 PC)</strong><em>₹270</em></div>
+    <!-- WHITE STRIP -->
+    <section class="white-strip" id="about">
+      <div class="white-inner">
+        <p class="strip-kicker">GOOD FOOD, TASTY FOOD · HALAL · SINCE 1968</p>
+        <h1 class="strip-headline">
+          <span class="h-line">WE SERVE HUNGRY MUMBAI</span>
+          <span class="h-line">HEARTY PLATES &amp; BIRYANI</span>
+          <span class="h-line">WITHOUT THE HEAVY BILL</span>
+        </h1>
+        <p class="strip-copy">
+          Nekzad Restaurant has been the corner kitchen on P.B. Marg since 1968—serving generous
+          Mughlai curries, tandoori grills, biryani and Chinese staples at everyday neighbourhood prices.
+        </p>
+        <div class="strip-cta-row">
+          <a href="./menu.html" class="orange-btn">OPEN FULL MENU</a>
         </div>
 
-        <div class="menu-controls">
-          <div class="menu-tabs" id="menuTabs">
-            <button class="menu-tab active" data-filter="all">ALL SECTIONS</button>
-            <button class="menu-tab" data-filter="chicken">CHICKEN &amp; STARTERS</button>
-            <button class="menu-tab" data-filter="mutton">MUTTON &amp; BEEF</button>
-            <button class="menu-tab" data-filter="biryani">BIRYANI &amp; PULAO</button>
-            <button class="menu-tab" data-filter="paneer">PANEER</button>
-            <button class="menu-tab" data-filter="chinese">NOODLES &amp; SOUPS</button>
-            <button class="menu-tab" data-filter="rice">FRIED RICE &amp; RICE</button>
-          </div>
-          <input type="search" id="menuSearch" class="menu-search" placeholder="SEARCH DISH (E.G. BIRYANI, PANEER, NEKZAD)..." aria-label="Search menu" />
+        <div class="press-row" aria-label="Nekzad Restaurant highlights">
+          <span class="pm-1">EST. 1968</span>
+          <span class="pm-2">P.B. MARG</span>
+          <span class="pm-3">NEKZAD</span>
+          <span class="pm-4">HALAL</span>
+          <span class="pm-5">MUMBAI 400004</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK STATEMENT BANNER -->
+    <section class="statement-slider" id="house">
+      <div class="slider-bg" id="sliderBg">
+        <img id="sliderImg" data-img="stairs" alt="" />
+      </div>
+
+      <button class="slider-arrow prev" id="slidePrev" aria-label="Previous slide">←</button>
+      <button class="slider-arrow next" id="slideNext" aria-label="Next slide">→</button>
+
+      <div class="slider-content">
+        <p class="slider-kicker" id="sliderKicker">WHAT REGULARS COME BACK FOR...</p>
+        <h2 class="slider-quote" id="sliderQuote">
+          CHICKEN DUM BIRYANI AT ₹70<br />
+          AND NEKZAD MUTTON SPECIALTIES<br />
+          SERVED HOT EVERY DAY
+        </h2>
+      </div>
+
+      <div class="slider-counter" id="sliderCounter">01 / 06</div>
+    </section>
+
+    <!-- BLACK MONOLITH -->
+    <section class="black-monolith">
+      <div class="monolith-inner">
+        <h2 class="monolith-title">
+          GOOD FOOD<br />
+          TASTY FOOD
+        </h2>
+        <p class="monolith-sub">
+          Veg Thali at ₹70, Butter Naan at ₹15, and full Mughlai, Tandoori &amp; Chinese plates
+          cooked to order every day on P.B. Marg.
+        </p>
+        <div class="monolith-actions">
+          <a href="./menu.html" class="orange-btn">OPEN FULL MENU &amp; PRICES</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATES INDEX -->
+    <section class="plates-section" id="inside">
+      <div class="plates-inner">
+        <div class="plates-head">
+          <h2>THE INSIDE LOOK</h2>
+          <div class="plates-hint" id="routeStatus">HOVER TO PREVIEW · CLICK TO OPEN ROUTE</div>
         </div>
 
-        <div class="menu-grid" id="menuGrid">
-
-          <!-- CHICKEN -->
-          <div class="menu-category" data-cat="chicken">
-            <div class="cat-head"><h3>CHICKEN</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Stew</span><span class="item-price">₹50</span></li>
-              <li class="menu-item"><span class="item-name">Stew Fry</span><span class="item-price">₹60</span></li>
-              <li class="menu-item"><span class="item-name">Masala</span><span class="item-price">₹80</span></li>
-              <li class="menu-item"><span class="item-name">Korma</span><span class="item-price">₹80</span></li>
-              <li class="menu-item"><span class="item-name">Do Pyaza <span class="item-sub">3 pc</span></span><span class="item-price">₹100</span></li>
-              <li class="menu-item"><span class="item-name">Palak</span><span class="item-price">₹100</span></li>
-              <li class="menu-item"><span class="item-name">Rashida <span class="item-sub">3 pc</span></span><span class="item-price">₹100</span></li>
-              <li class="menu-item"><span class="item-name">Kabuli <span class="item-sub">3 pc</span></span><span class="item-price">₹110</span></li>
-              <li class="menu-item"><span class="item-name">Butter</span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Mughlai</span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Afghani <span class="item-sub">3 pc</span></span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Dhaba <span class="item-sub">3 pc</span></span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Kadhai <span class="item-sub">3 pc</span></span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Handi</span><span class="item-price">₹150</span></li>
-              <li class="menu-item"><span class="item-name">Chatpata <span class="item-sub">3 pc</span></span><span class="item-price">₹150</span></li>
-              <li class="menu-item"><span class="item-name">Pahadi <span class="item-sub">3 pc</span></span><span class="item-price">₹150</span></li>
-              <li class="menu-item"><span class="item-name">Haryali <span class="item-sub">3 pc</span></span><span class="item-price">₹150</span></li>
-              <li class="menu-item"><span class="item-name">Nekzad <span class="item-sub">5 pc</span></span><span class="item-price">₹170</span></li>
-              <li class="menu-item"><span class="item-name">Patiyala</span><span class="item-price">₹200</span></li>
-              <li class="menu-item"><span class="item-name">Laziz</span><span class="item-price">₹250</span></li>
-            </ul>
+        <div class="plates-layout">
+          <div class="plate-preview-wrap">
+            <div class="plate-preview-box" id="previewBox">
+              <img id="previewImg" data-img="dining" alt="" />
+              <span class="preview-badge" id="previewBadge">(06) DINING HALL</span>
+            </div>
+            <div class="preview-caption">
+              <span id="previewRoute">ROUTE: #/plate/dining</span>
+              <strong>CLICK ROW TO VIEW FULL</strong>
+            </div>
           </div>
 
-          <!-- CHICKEN STARTERS -->
-          <div class="menu-category" data-cat="chicken">
-            <div class="cat-head"><h3>CHICKEN STARTERS</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Lollipop, dry <span class="item-sub">6 pc</span></span><span class="item-price ask">Ask</span></li>
-              <li class="menu-item"><span class="item-name">Lollipop, gravy</span><span class="item-price">₹100</span></li>
-              <li class="menu-item"><span class="item-name">Leg Piece</span><span class="item-price">₹100</span></li>
-              <li class="menu-item"><span class="item-name">Chilli</span><span class="item-price">₹150</span></li>
-              <li class="menu-item"><span class="item-name">Garlic</span><span class="item-price">₹150</span></li>
-              <li class="menu-item"><span class="item-name">Tandoori, half*</span><span class="item-price">₹250</span></li>
-              <li class="menu-item"><span class="item-name">Tandoori, full*</span><span class="item-price">₹350</span></li>
-              <li class="menu-item"><span class="item-name">Dana</span><span class="item-price ask">Ask</span></li>
-            </ul>
-          </div>
+          <div class="plate-rows">
+            <article class="plate-row" data-key="logo" tabindex="0">
+              <div class="row-thumb"><img data-img="logo" alt="" /></div>
+              <div class="row-info">
+                <h3>THE HOUSE EMBLEM</h3>
+                <p>Architectural line sketch and circular street seal of the restaurant.</p>
+              </div>
+              <div class="row-num">(01)</div>
+            </article>
 
-          <!-- MUTTON -->
-          <div class="menu-category" data-cat="mutton">
-            <div class="cat-head"><h3>MUTTON</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Korma</span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Dal Gosht</span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Chap</span><span class="item-price">₹130</span></li>
-              <li class="menu-item"><span class="item-name">Paya</span><span class="item-price">₹130</span></li>
-        <li class="menu-item"><span class="item-name">Do Pyaza <span class="item-sub">3 pc</span></span><span class="item-price">₹150</span></li>
-              <li class="menu-item"><span class="item-name">Kadai <span class="item-sub">3 pc</span></span><span class="item-price">₹180</span></li>
-              <li class="menu-item"><span class="item-name">Rashida <span class="item-sub">3 pc</span></span><span class="item-price">₹180</span></li>
-              <li class="menu-item"><span class="item-name">Dabba Gosht <span class="item-sub">3 pc</span></span><span class="item-price">₹180</span></li>
-              <li class="menu-item"><span class="item-name">Handi <span class="item-sub">3 pc</span></span><span class="item-price">₹180</span></li>
-              <li class="menu-item"><span class="item-name">Afghani <span class="item-sub">3 pc</span></span><span class="item-price">₹180</span></li>
-              <li class="menu-item"><span class="item-name">Mughlai <span class="item-sub">3 pc</span></span><span class="item-price">₹180</span></li>
-              <li class="menu-item"><span class="item-name">Chatpata <span class="item-sub">3 pc</span></span><span class="item-price">₹190</span></li>
-              <li class="menu-item"><span class="item-name">Plain Fry <span class="item-sub">5 pc</span></span><span class="item-price">₹220</span></li>
-              <li class="menu-item"><span class="item-name">Nekzad <span class="item-sub">5 pc</span></span><span class="item-price">₹270</span></li>
-            </ul>
-          </div>
+            <article class="plate-row" data-key="corner" tabindex="0">
+              <div class="row-thumb"><img data-img="corner" alt="" /></div>
+              <div class="row-info">
+                <h3>THE CORNER LANDMARK</h3>
+                <p>Nekzad Restaurant glowing at dusk on P.B. Marg.</p>
+              </div>
+              <div class="row-num">(02)</div>
+            </article>
 
-          <!-- BIRYANI & PULAO -->
-          <div class="menu-category" data-cat="biryani">
-            <div class="cat-head"><h3>BIRYANI &amp; PULAO</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Chicken Dum Biryani</span><span class="item-price">₹70</span></li>
-              <li class="menu-item"><span class="item-name">Chicken Dum Pulao</span><span class="item-price">₹70</span></li>
-              <li class="menu-item"><span class="item-name">Mutton Biryani</span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Mutton Pulao</span><span class="item-price">₹110</span></li>
-            </ul>
-          </div>
+            <article class="plate-row" data-key="front" tabindex="0">
+              <div class="row-thumb"><img data-img="front" alt="" /></div>
+              <div class="row-info">
+                <h3>THE STREET FRONT</h3>
+                <p>Bilingual signboard and open glass entrance welcoming daily diners.</p>
+              </div>
+              <div class="row-num">(03)</div>
+            </article>
 
-          <!-- BEEF -->
-          <div class="menu-category" data-cat="mutton">
-            <div class="cat-head"><h3>BEEF</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Dal Gosht</span><span class="item-price">₹50</span></li>
-              <li class="menu-item"><span class="item-name">Lucknowi Bhuna</span><span class="item-price">₹50</span></li>
-            </ul>
-          </div>
+            <article class="plate-row" data-key="stairs" tabindex="0">
+              <div class="row-thumb"><img data-img="stairs" alt="" /></div>
+              <div class="row-info">
+                <h3>THE GRAND STAIRCASE</h3>
+                <p>Black stone treads, brass railings and checkered marble leading up.</p>
+              </div>
+              <div class="row-num">(04)</div>
+            </article>
 
-          <!-- PANEER -->
-          <div class="menu-category" data-cat="paneer">
-            <div class="cat-head"><h3>PANEER</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Palak Paneer</span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Paneer Masala</span><span class="item-price">₹120</span></li>
-              <li class="menu-item"><span class="item-name">Paneer Makhani</span><span class="item-price">₹130</span></li>
-              <li class="menu-item"><span class="item-name">Paneer Kabuli</span><span class="item-price">₹130</span></li>
-              <li class="menu-item"><span class="item-name">Paneer Tikka</span><span class="item-price">₹160</span></li>
-              <li class="menu-item"><span class="item-name">Paneer Handi</span><span class="item-price">₹160</span></li>
-              <li class="menu-item"><span class="item-name">Paneer Bhurji</span><span class="item-price">₹160</span></li>
-              <li class="menu-item"><span class="item-name">Paneer Chilli</span><span class="item-price">₹160</span></li>
-              <li class="menu-item"><span class="item-name">Paneer Kadai</span><span class="item-price">₹170</span></li>
-            </ul>
-          </div>
+            <article class="plate-row" data-key="kitchen" tabindex="0">
+              <div class="row-thumb"><img data-img="kitchen" alt="" /></div>
+              <div class="row-info">
+                <h3>THE MEZZANINE &amp; PASS</h3>
+                <p>Curved iron balcony overlooking the open kitchen and rose windows.</p>
+              </div>
+              <div class="row-num">(05)</div>
+            </article>
 
-          <!-- NOODLES -->
-          <div class="menu-category" data-cat="chinese">
-            <div class="cat-head"><h3>NOODLES</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Chicken Hakka</span><span class="item-price">₹75</span></li>
-              <li class="menu-item"><span class="item-name">Egg Hakka</span><span class="item-price">₹75</span></li>
-              <li class="menu-item"><span class="item-name">Veg Hakka</span><span class="item-price">₹75</span></li>
-              <li class="menu-item"><span class="item-name">Mix Hakka</span><span class="item-price">₹80</span></li>
-              <li class="menu-item"><span class="item-name">Chicken Schezwan</span><span class="item-price">₹80</span></li>
-              <li class="menu-item"><span class="item-name">Veg Schezwan</span><span class="item-price">₹80</span></li>
-              <li class="menu-item"><span class="item-name">Mix Schezwan</span><span class="item-price">₹80</span></li>
-              <li class="menu-item"><span class="item-name">Egg Schezwan</span><span class="item-price">₹85</span></li>
-              <li class="menu-item"><span class="item-name">Chicken Hong Kong</span><span class="item-price">₹140</span></li>
-              <li class="menu-item"><span class="item-name">Chicken Singapuri</span><span class="item-price">₹140</span></li>
-            </ul>
+            <article class="plate-row active" data-key="dining" tabindex="0">
+              <div class="row-thumb"><img data-img="dining" alt="" /></div>
+              <div class="row-info">
+                <h3>THE DINING HALL</h3>
+                <p>Symmetrical checkered ceiling, marble columns and full tables.</p>
+              </div>
+              <div class="row-num">(06)</div>
+            </article>
           </div>
-
-          <!-- SOUPS -->
-          <div class="menu-category" data-cat="chinese">
-            <div class="cat-head"><h3>SOUPS</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Chicken</span><span class="item-price">₹70</span></li>
-              <li class="menu-item"><span class="item-name">Chicken Hot &amp; Sour</span><span class="item-price">₹70</span></li>
-              <li class="menu-item"><span class="item-name">Chicken Manchow</span><span class="item-price">₹70</span></li>
-              <li class="menu-item"><span class="item-name">Chicken Clear</span><span class="item-price">₹70</span></li>
-              <li class="menu-item"><span class="item-name">Veg Manchow</span><span class="item-price">₹70</span></li>
-              <li class="menu-item"><span class="item-name">Veg Clear</span><span class="item-price">₹70</span></li>
-            </ul>
-          </div>
-
-          <!-- FRIED RICE -->
-          <div class="menu-category" data-cat="rice">
-            <div class="cat-head"><h3>FRIED RICE</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Veg</span><span class="item-price">₹70</span></li>
-              <li class="menu-item"><span class="item-name">Chicken</span><span class="item-price">₹70</span></li>
-              <li class="menu-item"><span class="item-name">Veg Noodles</span><span class="item-price">₹75</span></li>
-              <li class="menu-item"><span class="item-name">Veg Schezwan</span><span class="item-price">₹80</span></li>
-              <li class="menu-item"><span class="item-name">Egg Schezwan</span><span class="item-price">₹80</span></li>
-              <li class="menu-item"><span class="item-name">Combination</span><span class="item-price">₹80</span></li>
-              <li class="menu-item"><span class="item-name">Triple</span><span class="item-price">₹140</span></li>
-              <li class="menu-item"><span class="item-name">Manchurian</span><span class="item-price">₹140</span></li>
-            </ul>
-          </div>
-
-          <!-- RICE -->
-          <div class="menu-category" data-cat="rice">
-            <div class="cat-head"><h3>RICE</h3><span>₹</span></div>
-            <ul class="menu-list">
-              <li class="menu-item"><span class="item-name">Steam Rice</span><span class="item-price ask">Ask</span></li>
-              <li class="menu-item"><span class="item-name">Biryani Rice</span><span class="item-price ask">Ask</span></li>
-              <li class="menu-item"><span class="item-name">Zeera Rice</span><span class="item-price ask">Ask</span></li>
-              <li class="menu-item"><span class="item-name">Veg Pulao</span><span class="item-price ask">Ask</span></li>
-              <li class="menu-item"><span class="item-name">Veg Biryani</span><span class="item-price ask">Ask</span></li>
-              <li class="menu-item"><span class="item-name">Egg Biryani</span><span class="item-price ask">Ask</span></li>
-            </ul>
-          </div>
-
         </div>
+      </div>
+    </section>
 
-        <div class="menu-footnote">
-          <span>*Tandoori prices labelled Half / Full. Prices may change. Prepared by Chef Salman.</span>
-          <span>CALLS: 9172727253 · 022-23823631</span>
+    <!-- VISIT SECTION -->
+    <section class="visit-section" id="visit">
+      <div class="visit-inner">
+        <p class="visit-kicker">LUNCH &amp; DINNER SERVICE</p>
+        <h2 class="visit-title">COME HUNGRY</h2>
+        <p class="visit-lead">
+          Quick weekday lunches, family dinners and full group tables—walk in any day,
+          or call ahead so we keep the right table ready.
+        </p>
+        <div class="visit-phones">
+          <a href="tel:9172727253">9172727253</a>
+          <span>·</span>
+          <a href="tel:02223823631">022-23823631</a>
         </div>
-
+        <a href="#footer" class="orange-btn">JUMP TO LOCATION &amp; FOOTER ↓</a>
       </div>
     </section>
   </main>
@@ -649,7 +864,7 @@
       <div class="footer-brand-col">
         <div class="footer-emblem-row">
           <div class="footer-emblem">
-            <img data-img="logo" src="./logo.png" alt="" />
+            <img data-img="logo" alt="" />
           </div>
           <div class="footer-title-stack">
             <strong>NEKZAD RESTAURANT</strong>
@@ -688,9 +903,9 @@
         </ul>
         <div class="footer-nav-links">
           <a href="./index.html">HOME</a>
-          <a href="./index.html#about">ABOUT</a>
+          <a href="#about">ABOUT</a>
           <a href="./menu.html">MENU</a>
-          <a href="./index.html#inside">INSIDE LOOK</a>
+          <a href="#inside">INSIDE LOOK</a>
         </div>
       </div>
     </div>
@@ -708,7 +923,87 @@
     </div>
   </footer>
 
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lb-top">
+      <span id="lbTitle">PLATE</span>
+      <button class="lb-close" id="lbClose">CLOSE ×</button>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div class="lb-bottom">
+      <span id="lbFile"></span>
+      <span id="lbRoute"></span>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
   <script>
+    const IMAGES = {
+      logo: "./logo.png",
+      corner: "./exterior-corner.jpg",
+      front: "./exterior-front.jpg",
+      stairs: "./interior-stairs.jpg",
+      kitchen: "./interior-kitchen.jpg",
+      dining: "./dining-room.jpg"
+    };
+
+    const PLATE_INFO = {
+      logo: { num: "01", title: "THE HOUSE EMBLEM", file: "./logo.png", tag: "(01) HOUSE EMBLEM" },
+      corner: { num: "02", title: "THE CORNER LANDMARK", file: "./exterior-corner.jpg", tag: "(02) CORNER LANDMARK" },
+      front: { num: "03", title: "THE STREET FRONT", file: "./exterior-front.jpg", tag: "(03) STREET FRONT" },
+      stairs: { num: "04", title: "THE GRAND STAIRCASE", file: "./interior-stairs.jpg", tag: "(04) GRAND STAIRCASE" },
+      kitchen: { num: "05", title: "THE MEZZANINE & PASS", file: "./interior-kitchen.jpg", tag: "(05) MEZZANINE" },
+      dining: { num: "06", title: "THE DINING HALL", file: "./dining-room.jpg", tag: "(06) DINING HALL" }
+    };
+
+    const SLIDES = [
+      {
+        key: "stairs",
+        kicker: "WHAT REGULARS COME BACK FOR...",
+        quote: "CHICKEN DUM BIRYANI AT ₹70<br>AND NEKZAD MUTTON SPECIALTIES<br>SERVED HOT EVERY DAY"
+      },
+      {
+        key: "dining",
+        kicker: "FULL HOUSE EVERY EVENING...",
+        quote: "PANEER, TANDOOR &amp; CHINESE<br>FAIR PRICES WITHOUT<br>THE HEAVY BILL"
+      },
+      {
+        key: "front",
+        kicker: "DIRECT OFF P.B. MARG...",
+        quote: "QUICK LUNCH THALIS<br>LATE DINNER PLATES<br>OPEN EVERY DAY"
+      },
+      {
+        key: "kitchen",
+        kicker: "COOKED TO ORDER...",
+        quote: "FROM THE TANDOOR<br>AND HAKKA WOK<br>TO YOUR TABLE"
+      },
+      {
+        key: "corner",
+        kicker: "SINCE 1968 ON THE CORNER...",
+        quote: "A MUMBAI LANDMARK<br>BUILT FOR EVERYDAY<br>APPETITE"
+      },
+      {
+        key: "logo",
+        kicker: "NEKZAD RESTAURANT...",
+        quote: "GOOD FOOD, TASTY FOOD<br>HALAL KITCHEN<br>MUMBAI 400004"
+      }
+    ];
+
+    document.querySelectorAll("[data-img]").forEach((img) => {
+      const key = img.getAttribute("data-img");
+      if (IMAGES[key]) img.src = IMAGES[key];
+      img.addEventListener("error", () => {
+        img.classList.add("img-fallback");
+        img.alt = "";
+        if (img.id === "heroCardImg" || img.id === "previewImg") {
+          img.style.background = "linear-gradient(155deg, #d8d5cf 0%, #9c968e 48%, #2b2623 100%)";
+        }
+      }, { once: true });
+    });
+
     /* Mobile Menu */
     const mobileBtn = document.getElementById("mobileBtn");
     const navLinks = document.getElementById("navLinks");
@@ -726,36 +1021,141 @@
       if (navLinks.classList.contains("open") && !navLinks.contains(e.target) && e.target !== mobileBtn) setMenu(false);
     });
 
-    /* Menu Filter + Search */
-    const tabs = document.querySelectorAll(".menu-tab");
-    const categories = document.querySelectorAll(".menu-category");
-    const searchInput = document.getElementById("menuSearch");
-    let activeFilter = "all";
+    /* Hero Card Cycle + Preview Sync */
+    const HERO_CYCLE = ["dining", "stairs", "front", "kitchen", "corner", "logo"];
+    let heroIdx = 0;
 
-    function applyMenuFilter() {
-      const q = (searchInput.value || "").trim().toLowerCase();
-      categories.forEach((cat) => {
-        const group = cat.getAttribute("data-cat");
-        let count = 0;
-        cat.querySelectorAll(".menu-item").forEach((item) => {
-          const text = item.textContent.toLowerCase();
-          const show = (!q || text.includes(q)) && (activeFilter === "all" || group === activeFilter);
-          item.classList.toggle("hidden", !show);
-          if (show) count++;
-        });
-        cat.classList.toggle("hidden", count === 0);
-      });
+    const heroCardImg = document.getElementById("heroCardImg");
+    const heroCardTag = document.getElementById("heroCardTag");
+    const previewBox = document.getElementById("previewBox");
+    const previewImg = document.getElementById("previewImg");
+    const previewBadge = document.getElementById("previewBadge");
+    const previewRoute = document.getElementById("previewRoute");
+    const routeStatus = document.getElementById("routeStatus");
+    const plateRows = document.querySelectorAll(".plate-row");
+
+    function updatePreview(key, pushHash = false) {
+      if (!IMAGES[key]) return;
+      const info = PLATE_INFO[key];
+      const isLogo = key === "logo";
+      previewImg.classList.remove("img-fallback");
+      previewImg.src = IMAGES[key];
+      previewBox.classList.toggle("logo-preview", isLogo);
+      previewBadge.textContent = info.tag;
+      previewRoute.textContent = "ROUTE: #/plate/" + key;
+      plateRows.forEach((r) => r.classList.toggle("active", r.getAttribute("data-key") === key));
+      if (pushHash && location.hash !== "#/plate/" + key) history.replaceState(null, "", "#/plate/" + key);
     }
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        activeFilter = tab.getAttribute("data-filter");
-        applyMenuFilter();
-      });
+    function setHeroCard(key, pushHash = true) {
+      if (!IMAGES[key]) return;
+      heroCardImg.classList.remove("img-fallback");
+      heroCardImg.src = IMAGES[key];
+      heroCardTag.textContent = "PLATE " + PLATE_INFO[key].num + " · " + PLATE_INFO[key].title;
+      const isLogo = key === "logo";
+      heroCardImg.style.objectFit = isLogo ? "contain" : "cover";
+     heroCardImg.style.background = isLogo ? "#ffffff" : "";
+      heroCardImg.style.padding = isLogo ? "16px" : "0";
+      heroCardImg.style.mixBlendMode = isLogo ? "multiply" : "normal";
+      updatePreview(key, false);
+      if (pushHash && location.hash !== "#/plate/" + key) history.replaceState(null, "", "#/plate/" + key);
+    }
+
+    const heroCardBtn = document.getElementById("heroCardBtn");
+    heroCardBtn.addEventListener("click", () => {
+      heroIdx = (heroIdx + 1) % HERO_CYCLE.length;
+      setHeroCard(HERO_CYCLE[heroIdx]);
     });
-    searchInput.addEventListener("input", applyMenuFilter);
+
+    /* Statement Slider */
+    let slideIdx = 0;
+    const sliderBg = document.getElementById("sliderBg");
+    const sliderImg = document.getElementById("sliderImg");
+    const sliderKicker = document.getElementById("sliderKicker");
+    const sliderQuote = document.getElementById("sliderQuote");
+    const sliderCounter = document.getElementById("sliderCounter");
+
+    function renderSlide(idx) {
+      slideIdx = (idx + SLIDES.length) % SLIDES.length;
+      const s = SLIDES[slideIdx];
+      const isLogo = s.key === "logo";
+      sliderImg.classList.remove("img-fallback");
+      sliderImg.src = IMAGES[s.key];
+      sliderBg.classList.toggle("logo-mode", isLogo);
+      sliderImg.style.objectFit = isLogo ? "contain" : "cover";
+      sliderKicker.textContent = s.kicker;
+      sliderQuote.innerHTML = s.quote;
+      sliderCounter.textContent = String(slideIdx + 1).padStart(2, "0") + " / " + String(SLIDES.length).padStart(2, "0");
+    }
+    document.getElementById("slidePrev").addEventListener("click", () => renderSlide(slideIdx - 1));
+    document.getElementById("slideNext").addEventListener("click", () => renderSlide(slideIdx + 1));
+    renderSlide(0);
+
+    /* Lightbox */
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbFile = document.getElementById("lbFile");
+    const lbRoute = document.getElementById("lbRoute");
+
+    function openLightbox(key, pushHash = true) {
+      if (!IMAGES[key]) return;
+      const info = PLATE_INFO[key];
+      lbImg.src = IMAGES[key];
+      lbImg.classList.toggle("logo-modal", key === "logo");
+      lbTitle.textContent = "PLATE " + info.num + " · " + info.title;
+      lbFile.textContent = "FILE: " + info.file;
+      lbRoute.textContent = "#/plate/" + key;
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+      updatePreview(key, false);
+      if (pushHash) history.replaceState(null, "", "#/plate/" + key);
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    plateRows.forEach((row) => {
+      const key = row.getAttribute("data-key");
+      row.addEventListener("mouseenter", () => {
+        updatePreview(key, false);
+        routeStatus.textContent = "ROUTE: #/plate/" + key;
+      });
+      row.addEventListener("click", () => openLightbox(key, true));
+    });
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeLightbox(); setMenu(false); }
+    });
+
+    function syncHashOnLoad() {
+      if (location.hash.startsWith("#/plate/")) {
+        const key = location.hash.replace("#/plate/", "").trim();
+        if (IMAGES[key]) {
+          setHeroCard(key, false);
+          openLightbox(key, false);
+        }
+      }
+    }
+    window.addEventListener("hashchange", syncHashOnLoad);
+
+    window.addEventListener("load", () => {
+      const preloader = document.getElementById("preloader");
+      updatePreview("dining", false);
+      syncHashOnLoad();
+      setTimeout(() => {
+        preloader.classList.add("done");
+        if (typeof gsap !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          gsap.from(".hero-giant-type .line", { y: 32, opacity: 0, duration: .85, stagger: .09, ease: "expo.out" });
+          gsap.from(".hero-card", { y: 20, opacity: 0, duration: .85, ease: "expo.out", delay: .1 });
+          gsap.from(".white-inner > *", { y: 16, opacity: 0, duration: .55, stagger: .06, ease: "power3.out", delay: .14 });
+        }
+        setTimeout(() => { if (preloader.parentNode) preloader.remove(); }, 500);
+      }, 520);
+    });
   </script>
 </body>
-</html>
+</html> 
